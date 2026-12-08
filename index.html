@@ -156,7 +156,7 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .sadd{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:var(--pri)}
 .sdr.own{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:2px}
 .sdn{margin:0;padding:10px;font-size:13px;color:var(--ink3)}
-.tryk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.tryk>span{font-size:12px;color:var(--ink3);margin-right:2px}.tryk .chip{height:28px;font-weight:500;color:var(--ink2)}
+
 .lbl2{font-size:12px;font-weight:600;color:var(--ink3);margin:16px 0 2px}
 .dd.off{opacity:.45;pointer-events:none}
 .ddb{width:100%;height:44px;border:1px solid var(--line2);border-radius:12px;background:#fff;padding:0 12px 0 14px;display:flex;align-items:center;gap:8px;text-align:left;font-size:14px}
@@ -1119,7 +1119,7 @@ function srch(key,ph,pool,have,act,code,tries){const q=S[key].trim(),ql=q.toLowe
  const own=q&&!exact&&!hits.length?`<button class="sdr own" data-act="${act}" data-v="${esc(q)}|">${I('plus',14)}<span>Add “${esc(q)}” as your own</span></button>`:'';
  return`<div class="srch"><span class="si">${I('search',15)}</span><input class="in" id="${key}" data-in="${key}" value="${esc(S[key])}" placeholder="${ph}" autocomplete="off" aria-label="${ph}">${q?`<button class="sx" data-act="srchClear" data-v="${key}" aria-label="Clear search">${I('x',14)}</button>`:''}</div>
  ${q?`<div class="sdd" role="listbox">${hits.map(([n,c,cat])=>`<button class="sdr" role="option" data-act="${act}" data-v="${esc(n)}|${c}"><span class="sdt"><b>${esc(n)}</b><small>${esc(cat||'')}${cat?' · ':''}${code} ${c}</small></span><span class="sadd">${I('plus',13)}Add</span></button>`).join('')}${!hits.length?`<p class="sdn">No matches for “${esc(q)}”.${/^\d+$/.test(q)?` Try a product name or a keyword.`:''}</p>`:''}${own}</div>`
- :tries&&tries.length?`<div class="tryk"><span>Try</span>${tries.map(t=>`<button class="chip" data-act="trySrch" data-v="${key}|${t}">${t}</button>`).join('')}</div>`:''}`;}
+ :''}`;}
 function s4(){const i=S.intent;
  const picks=(arr,act)=>{const on=arr.map((b,k)=>[b,k]).filter(([b])=>b.on&&!b.k);return on.length?`<div class="chips">${on.map(([b,k])=>`<button class="chip on" data-act="${act}" data-v="${k}" aria-label="Remove ${esc(b.n)}">${esc(b.n)}${I('x',12)}</button>`).join('')}</div>`:'';};
  const togg=(arr,act)=>{const com=arr.map((b,k)=>[b,k]).filter(([b])=>b.k);return com.length?`<div><div class="lbl2" style="margin:0 0 8px">Common for weaving units</div><div class="chips">${com.map(([b,k])=>`<button class="chip ${b.on?'on':'add'}" role="checkbox" aria-checked="${!!b.on}" data-act="${act}" data-v="${k}">${I(b.on?'check':'plus',13)}${esc(b.n)}</button>`).join('')}</div></div>`:'';};
@@ -1345,7 +1345,7 @@ const A={
  undo(){if(S.undo){S.undo();S.undo=null;}S.toast=null;render();},
  /* step 4 */
  buyT(v){S.buys[+v].on=!S.buys[+v].on;render();},needT(v){S.needs[+v].on=!S.needs[+v].on;render();},
- buyMore(){S.addBuy=true;render();},trySrch(v){const[k,t]=v.split('|');S[k]=t;render();const n=document.getElementById(k);if(n){n.focus();n.setSelectionRange(t.length,t.length);}},srchClear(k){S[k]='';render();const n=document.getElementById(k);if(n)n.focus();},buyPick(v){let[n,c]=v.split('|');n=n.charAt(0).toUpperCase()+n.slice(1);const ex=S.buys.find(b=>b.n.toLowerCase()===n.toLowerCase());if(ex){ex.on=true;S.qb='';render();return;}S.buys.unshift({n,ev:c?'HSN '+c:'Added by you',on:true});S.qb='';render();},needPick(v){let[n,c]=v.split('|');n=n.charAt(0).toUpperCase()+n.slice(1);const ex=S.needs.find(b=>b.n.toLowerCase()===n.toLowerCase());if(ex){ex.on=true;S.qn='';render();return;}S.needs.unshift({n,ev:c?'SAC '+c:'Added by you',on:true});S.qn='';render();},buyAdd(v){S.buys.push({n:v,ev:'Added by you',on:true});S.addBuy=false;render();},
+ buyMore(){S.addBuy=true;render();},srchClear(k){S[k]='';render();const n=document.getElementById(k);if(n)n.focus();},buyPick(v){let[n,c]=v.split('|');n=n.charAt(0).toUpperCase()+n.slice(1);const ex=S.buys.find(b=>b.n.toLowerCase()===n.toLowerCase());if(ex){ex.on=true;S.qb='';render();return;}S.buys.unshift({n,ev:c?'HSN '+c:'Added by you',on:true});S.qb='';render();},needPick(v){let[n,c]=v.split('|');n=n.charAt(0).toUpperCase()+n.slice(1);const ex=S.needs.find(b=>b.n.toLowerCase()===n.toLowerCase());if(ex){ex.on=true;S.qn='';render();return;}S.needs.unshift({n,ev:c?'SAC '+c:'Added by you',on:true});S.qn='';render();},buyAdd(v){S.buys.push({n:v,ev:'Added by you',on:true});S.addBuy=false;render();},
  wantBuy(){S.intent.suppliers=true;S.done.s4=false;go('s4');},
 };
 function syncAbout(){const p=document.getElementById('pabout');if(p)p.textContent=S.about;const c=document.getElementById('cc');if(c&&!S.listening)c.textContent=S.about.length+' / 300';}
