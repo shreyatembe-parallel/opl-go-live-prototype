@@ -638,7 +638,7 @@ textarea,input{caret-color:var(--pri)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
-<option value="hub">Discovery Hub · first visit</option><option value="gate">Go-live gate</option><option value="s1">1 · Business details</option><option value="s2">2 · Locations</option><option value="s3">3 · Products &amp; services</option><option value="s4">4 · What you buy</option><option value="live">You're live</option><option value="repeat">Discovery Hub · repeat visit</option></select>
+<option value="hub">Discovery Hub · first visit</option><option value="gate">Go-live gate</option><option value="s1">1 · Business details</option><option value="s2">2 · Locations</option><option value="s3">3 · Products &amp; services</option><option value="s4">4 · What you buy</option><option value="s5">5 · Who sees what</option><option value="live">You're live</option><option value="repeat">Discovery Hub · repeat visit</option></select>
 <span class="sp"></span><span class="lbl">Side rail</span><div class="seg" id="railSw" role="group" aria-label="Side rail"><button data-v="sky">V1 · Sky</button><button data-v="plain">V2 · Plain</button></div>
 <span class="lbl">GST products</span><div class="seg" id="gstSw" role="group" aria-label="GST products"><button data-v="1">Found</button><button data-v="0">None found</button></div>
 <button class="pbtn" id="restart">Restart</button><button class="pbtn" id="nbtn">Notes</button></div>
@@ -743,7 +743,7 @@ function fresh(){return{
  done:{},progress:0,live:false,
  logo:null,logoFlow:null,crop:null,qr:false,callout:true,nudge:false,nudged:false,
  contacts:[{n:'Ankit Shah',ph:'+91 98765 43210',role:'Owner',lock:true}],cform:false,
- vis:{contacts:'conn',about:'conn',places:'conn',sell:'public',buy:'me'},
+ vis:{contacts:'conn',about:'conn',places:'conn',sell:'public',buy:'me',bmr:'conn',catalogue:'public',certs:'conn',badges:'public'},certs:[],viewAs:'any',
  about:ABOUT0,listening:false,
  places:[{n:'Ring Road, Surat',tag:'Principal place',a:'12, Textile Market, Ring Road, Surat 395002',on:true},
   {n:'Sachin GIDC, Surat',tag:'',a:'Plot 214, Sachin GIDC, Surat, Gujarat 394230',on:true},
@@ -757,7 +757,7 @@ function fresh(){return{
 let S=fresh();
 
 /* ---------- flow ---------- */
-function flow(){return[{k:'s1',t:'Business details'},{k:'s2',t:'Locations'},{k:'s3',t:'Products & services'},{k:'s4',t:'What you buy'}];}
+function flow(){return[{k:'s1',t:'Business details'},{k:'s2',t:'Locations'},{k:'s3',t:'Products & services'},{k:'s4',t:'What you buy'},{k:'s5',t:'Who sees what'}];}
 function nextOf(k){const f=flow(),i=f.findIndex(x=>x.k===k);return f[i+1]?f[i+1].k:'live';}
 function prevOf(k){const f=flow(),i=f.findIndex(x=>x.k===k);return i>0?f[i-1].k:'hub';}
 const prodCount=()=>S.gst?SUG0.length:0;
@@ -858,10 +858,10 @@ function gateLeft(liveMode){return`<div class="gl sky" style="background:linear-
  <div class="float" style="left:186px;top:438px"><span class="av"><img src="${IMG.av1}"></span>Send Quotation ${I('send',14)}</div>
  <div class="float" style="left:18px;top:500px"><span class="av"><img src="${IMG.av3}"></span>Request Catalog ${I('image',14)}</div></div>`;}
 function gate(){const f=flow();
- const meta={s1:'Prefilled from GST',s2:'Prefilled from GST',s3:S.gst?'Prefilled from GST':'Add your products',s4:'Optional'};const pre=x=>S.done[x.k]||(x.k!=='s4'&&(x.k!=='s3'||S.gst));
+ const meta={s1:'Prefilled from GST',s2:'Prefilled from GST',s3:S.gst?'Prefilled from GST':'Add your products',s4:'Optional',s5:'Privacy and certificates'};const pre=x=>S.done[x.k]||(x.k!=='s4'&&x.k!=='s5'&&(x.k!=='s3'||S.gst));
  return`<div class="scrim"><div class="modal gate">${gateLeft()}<button class="xbtn" data-act="closeGate">${I('x',16)}</button>
  <div class="gr"><div style="font-size:16px;color:var(--ink2)">Take your business live and get found by</div><div class="h" style="font-size:28px;font-weight:400;margin-top:2px">300+ garment makers</div>
-  <div class="chk" style="margin-top:28px"><div style="display:flex;justify-content:space-between;font-size:15px"><span class="h" style="font-weight:400">Check your details and catalogue to go live</span><span style="font-size:12px;color:var(--ink3)">About 4 min</span></div>
+  <div class="chk" style="margin-top:28px"><div style="display:flex;justify-content:space-between;font-size:15px"><span class="h" style="font-weight:400">Check your details and catalogue to go live</span><span style="font-size:12px;color:var(--ink3)">About 5 min</span></div>
    <div class="seg2">${f.map(x=>`<i class="${pre(x)?'on':''}"></i>`).join('')}</div>
    ${f.map(x=>{const on=pre(x);return`<div class="crw"><span class="c ${on?'on':''}">${on?I('check',10):''}</span>${x.t}<em>${S.done[x.k]?'Done':meta[x.k]}</em></div>`}).join('')}</div>
   <div style="margin-top:auto;padding-top:20px"><button class="btnP blk" data-act="startFlow">${S.progress?'Continue':'Finish and go live'} ${I('chevR',16)}</button>
@@ -891,12 +891,14 @@ function railSub(k,state){
  if(k==='s2')return state==='done'?`${S.places.filter(p=>p.on).length} places shown`:state==='cur'?'Pick what buyers see':'3 filled from your GST';
  if(k==='s3'){const n=S.cat.length;if(state==='done')return n?`${n} product${n>1?'s':''} listed`:'Skipped for now';if(state==='cur')return'Add what you sell';return S.gst?`${SUG0.length} products from your GST`:'Add your products';}
  if(k==='s4'){const n=S.buys.filter(b=>b.on).length+S.needs.filter(b=>b.on).length;if(state==='done')return S.skipped4?'Skipped for now':`${n} picked`;if(state==='cur')return'Pick what you need';return'Optional';}
+ if(k==='s5')return state==='done'?'Set':state==='cur'?'Privacy and certificates':'Privacy and certificates';
  return'';}
 function sections(k){
  if(k==='s1')return[['sec-contacts','Contacts'],['sec-about','About your business']];
  if(k==='s2')return[['sec-places','Places of business'],['sec-sell','Where you sell']];
  if(k==='s3'){if(!S.intent.buyers)return[];if(S.s3v==='table')return[['tab:products','Products'],['tab:services','Services']];if(S.s3v==='review')return[];
   const a=[['sec-add','Add products']];if(S.gst&&S.sug.length)a.push(['sec-gst','Found from your GST']);if(S.cat.length)a.push(['sec-cat','In your catalogue']);return a;}
+ if(k==='s5')return[['sec-bmr','Your BMR'],['sec-contact','Contact details'],['sec-catalogue','Catalogue'],['sec-certs','Certificates & licences'],['sec-badges','Badges']];
  if(k==='s4'){const a=[];if(S.intent.suppliers)a.push(['sec-buy','What you buy']);if(S.intent.hire)a.push(['sec-need','Services you need']);return a;}
  return[];}
 function curSec(list){if(!list.length)return null;if(S.screen==='s3'&&S.s3v==='table')return'tab:'+S.tab;return list.some(x=>x[0]===S.sec)?S.sec:list[0][0];}
@@ -912,7 +914,7 @@ function shell(k,title,sub,body,foot,note){
  <div class="pfoot">${note?`<span class="note">${note}</span>`:''}<span class="sp"></span>${foot||contBtn(k)}</div></section></div>`;}
 function contBtn(k,dis){const last=nextOf(k)==='live';return`<button class="btnP" data-act="next" data-v="${k}" ${dis?'disabled':''}>${last?'Finish and go live':'Continue'}${I('chevR',16)}</button>`;}
 function skipCont(k,dis){return`<button class="btnS" data-act="skip" data-v="${k}">Skip for now</button>`+contBtn(k,dis);}
-function radios(key,opts=[['public','Public'],['conn','Connections only'],['req','On request']]){
+function radios(key,opts=[['public','Public'],['conn','Connections only'],['none','No one']]){
  return`<div class="radios" role="radiogroup" aria-label="Who can see this"><span class="lead">Who can see this</span>${opts.map(([v,l])=>`<label><input type="radio" name="${key}" data-act="vis" data-v="${key}:${v}" ${S.vis[key]===v?'checked':''}>${l}</label>`).join('')}</div>`;}
 
 /* profile preview, shared by steps 1 and 2 */
@@ -1084,6 +1086,45 @@ function s4(){const i=S.intent,nb=i.suppliers?S.buys.filter(b=>b.on).length:0,nn
   <p class="hint2" style="margin:12px 0 0">These show up in Discovery Hub once you're live.</p></div></div></div>`;
  return shell('s4','What you buy','We picked these from your GST purchases. Choose what you want suppliers for, and we\'ll show you matches.',body,skipCont('s4'));}
 
+/* ---------- step 5 · who sees what ---------- */
+const PCN=[['public','Public'],['conn','Connections only'],['none','No one']];
+const CERT_SAMPLE=[{n:'ISO 9001:2015 Quality Management',v:'Valid until 18 Aug 2027'},{n:'OEKO-TEX Standard 100',v:'Valid until 12 Jan 2026'}];
+function seeAs(val,viewer){if(val==='public')return'shown';if(val==='conn')return viewer==='conn'?'shown':'hidden';if(val==='req')return'req';return'hidden';}
+function s5(){const v=S.vis,c=S.contacts[0],n=S.cat.length,who=S.viewAs;
+ const mand=[['Experience','9+ years'],['Enterprise type','Small'],['Sector','Weaving of textiles'],['Constitution','Pvt. Ltd. company']];
+ const row=(ic,label,val,extra='')=>{const st=seeAs(val,who);const t=st==='shown'?`<span class="src">${I('eye',14)}Shown</span>`:st==='req'?`<span class="src" style="color:var(--ink2)">${I('clock',14)}On request</span>`:`<span class="src" style="color:var(--sub)">${I('lock',14)}Hidden</span>`;
+  return`<div class="pvp" style="align-items:center;padding:8px 0;margin:0;justify-content:space-between"><span style="display:flex;gap:10px;align-items:center"><span class="pt sm ${st==='shown'?'on':''}">${I(ic,12)}</span><b style="font:500 13px/18px var(--ui)">${label}</b>${extra}</span>${t}</div>`;};
+ const body=`<div class="pbody"><div class="form">
+  <section class="card sec" id="sec-bmr" data-sec><div class="sgr"><div class="sech"><h3>Your BMR</h3><span class="bmr" style="height:26px;font-size:13px">${BMRI}2 - Excellent</span></div>
+   <p class="hint2" style="margin:0 0 4px">Your business health score, updated every month from your GST, ITR and bank data.</p>
+   ${v.bmr==='req'?`<p class="hint2" style="margin:0">Businesses ask to see it. You approve each request from My Network.</p>`:''}</div>
+   ${radios('bmr',[['public','Public'],['conn','Connections only'],['req','On request']])}</section>
+  <section class="card sec" id="sec-contact" data-sec><div class="sgr"><div class="sech"><h3>Contact details</h3><span class="hint2">${S.contacts.length} contact${S.contacts.length>1?'s':''}</span></div>
+   <div class="ct"><span class="av">${esc(c.n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())}</span><div class="ctx"><div class="ctn"><b>${esc(c.n)}</b><span class="bdg">${esc(c.role)}</span></div><div class="ctp">${esc(c.ph)}</div></div></div>
+   ${v.contacts==='none'?`<p class="hint2" style="margin:10px 0 0">Businesses can still reach you with a connection request and a short note.</p>`:''}</div>
+   ${radios('contacts',PCN)}</section>
+  <section class="card sec" id="sec-catalogue" data-sec><div class="sgr"><div class="sech"><h3>Catalogue</h3>${n?`<span class="src">${I('check',14)}${n} product${n>1?'s':''} listed</span>`:`<button class="link" data-act="go" data-v="s3">Add products</button>`}</div>
+   <p class="hint2" style="margin:0">${n?'Covers every product, service and catalogue file on your listing.':'No products yet. This setting applies once you add them.'}</p></div>
+   ${radios('catalogue',PCN)}</section>
+  <section class="card sec" id="sec-certs" data-sec><div class="sgr"><div class="sech"><h3>Certificates &amp; licences</h3><span class="hint2">Optional</span></div>
+   <div class="sgr12">${S.certs.map((x,i)=>`<div class="ct"><span class="pt on">${I('file',16)}</span><div class="ctx"><div class="ctn"><b>${esc(x.n)}</b></div><div class="ctp">${esc(x.v)}</div></div><button class="ibtn gi" data-act="certRm" data-v="${i}" aria-label="Remove ${esc(x.n)}">${I('trash',15)}</button></div>`).join('')}
+   ${S.certs.length<CERT_SAMPLE.length?`<button class="dash" data-act="certAdd">${I('upload',16)}Upload a certificate or licence</button><p class="hint2" style="margin:0">ISO, ZED, trade licence and others. PDF, JPG or PNG up to 5 MB.</p>`:''}</div></div>
+   ${radios('certs',PCN)}</section>
+  <section class="card sec" id="sec-badges" data-sec><div class="sgr"><div class="sech"><h3>Badges</h3></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tagg">${I('shield',12)}Silver Tier</span></div>
+   <p class="hint2" style="margin:10px 0 0">Badges you earn on OPL appear on your listing card.</p></div>
+   ${radios('badges',PCN)}</section></div>
+ <div class="pwrap"><div class="pcard2 mcard"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font:400 16px/22px var(--head)">What others see</b></div>
+   <div class="seg" role="group" aria-label="Preview as" style="margin:14px 0 6px;display:flex"><button data-act="viewAs" data-v="any" class="${who==='any'?'on':''}" style="flex:1">Any business</button><button data-act="viewAs" data-v="conn" class="${who==='conn'?'on':''}" style="flex:1">A connection</button></div>
+   ${row('bmr','BMR',v.bmr)}${row('phone','Contact details',v.contacts)}${row('box','Catalogue',n?v.catalogue:'none',n?'':'<span class="hint2">None yet</span>')}${row('file','Certificates',S.certs.length?v.certs:'none',S.certs.length?'':'<span class="hint2">None yet</span>')}${row('shield','Badges',v.badges)}
+   <hr class="dv" style="margin:12px -20px">
+   <p class="hint2" style="margin:0">Your name, sector, size, places and About are always shown once you're live.</p></div>
+  <div class="pcard2 mcard"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font:400 16px/22px var(--head)">Ready to go live</b><span class="st ok">All set</span></div>
+   <div style="margin-top:10px">${mand.map(([k,val])=>`<div class="crw" style="height:36px"><span class="c on">${I('check',10)}</span>${k}<em style="margin-left:auto;font-style:normal;color:var(--ink2)">${val}</em></div>`).join('')}
+   <div class="crw" style="height:36px"><span class="c on">${I('check',10)}</span>A contact for enquiries<em style="margin-left:auto;font-style:normal;color:var(--ink2)">${esc(c.n)}</em></div></div>
+   <div class="lk2" style="padding:10px 0 0">${I('lock',14)}Fetched from your GST and Udyam.</div></div></div></div>`;
+ return shell('s5','Who sees what','Choose what other businesses can see before you go live.',body,null,'You can change these any time from My business.');}
+
 /* ---------- notes ---------- */
 function notesFor(){const k=S.screen;
  const N={
@@ -1096,6 +1137,7 @@ function notesFor(){const k=S.screen;
   ['Is a price required, or is “Price on request” fine?','How many products must be ready before a business can go live?','Do services sit on this page as a second section, or as their own step?']]
   :['3 · Services you offer','Services come from SAC codes in GST sales. Owners say how they charge.',['Switch services on or off. Add a suggested one.'],[]],
  s4:['4 · What you buy','Optional for everyone. We pick items from GST purchases so this takes seconds. It powers supplier matches.',['Untick an item. The match count updates.','Add something that is not in GST.','Skip goes live without it.'],['Can we read GSTR-2B at onboarding?','Should what a business buys ever show on its public listing?']],
+ s5:['5 · Who sees what','The last step before going live. One place for every visibility choice, plus certificates. On request is offered for BMR only; everything else is Public, Connections only or No one.',['Switch the preview between Any business and A connection.','Set BMR to On request to see how approval works.','Set Contact details to No one.','Upload a certificate, then change who sees it.'],['What should the defaults be? Drafted: BMR and contacts Connections only; catalogue and badges Public; certificates Connections only.','If Udyam has no Constitution or Sector, can the owner enter it, or is going live blocked?','Where do BMR requests land: My Network, notifications, or both?']],
  live:['You\'re live','Going live does not wait for photos, prices or a logo. Those move to listing strength.',['Each Add link goes back to the right step.','“See your matches” opens the repeat visit.'],['What is the minimum needed to go live?']],
  repeat:['Discovery Hub · repeat visit','How the hub looks a few days after going live. The profile card now carries the logo and About from onboarding.',['Edit listing takes the owner back to Business details.'],[]]};
  return N[k];}
@@ -1106,11 +1148,11 @@ function renderNotes(){const n=notesFor(),el=document.getElementById('notes');if
  <h4>Sample data</h4><p>Ratan Fabrics, Surat. Names, numbers and matches are samples.</p>`;}
 
 /* ---------- render ---------- */
-const VIEW={hub:hubFirst,gate:()=>`<div style="height:1024px;overflow:hidden">${hubFirst()}</div>`+gate(),s1,s2,s3,s4,live:liveScreen,repeat:hubRepeat};
+const VIEW={hub:hubFirst,gate:()=>`<div style="height:1024px;overflow:hidden">${hubFirst()}</div>`+gate(),s1,s2,s3,s4,s5,live:liveScreen,repeat:hubRepeat};
 const app=document.getElementById('app');
 /* motion bookkeeping: entrance classes are set only on the render where the scene changes */
 const M={key:null,rail:null,sheet:false,toast:null};
-const inFlow=k=>/^s[1-4]$/.test(k);
+const inFlow=k=>/^s[1-5]$/.test(k);
 function render(){const sc0=app.querySelector('.pscroll'),keep=sc0&&S._last===S.screen?sc0.scrollTop:0;
  const key=S.screen+(S.screen==='s3'?'/'+S.s3v+'/'+(S.s3v==='table'?S.tab:''):''),was=M.key,e=[];
  if(was!==key){const a=was&&was.split('/')[0];e.push(!was||a!==S.screen?(inFlow(a)&&inFlow(S.screen)?'e-step':'e-screen'):'e-view');}
@@ -1141,7 +1183,7 @@ function fit(){const w=document.getElementById('stageWrap'),st=document.getEleme
 window.addEventListener('resize',fit);
 let tt;function toast(html,undo){S.toast={html:html+(undo?` <button class="link" data-act="undo">${I('undo',13)}Undo</button>`:'')};S.undo=undo||null;clearTimeout(tt);tt=setTimeout(()=>{S.toast=null;render();},undo?5000:2600);}
 function go(k){const f=flow(),ix=f.findIndex(x=>x.k===k);if(ix>0)f.slice(0,ix).forEach(x=>S.done[x.k]=true);S.screen=k;S.menu=null;S.pop=null;S.edit=null;S.nudge=false;S.sec=null;S._last=null;S.sheet=null;
- if(['s1','s2','s3','s4'].includes(k))S.progress=1;if(k==='live'){S.live=true;f.forEach(x=>S.done[x.k]=true);}document.getElementById('stageWrap').scrollTop=0;render();}
+ if(['s1','s2','s3','s4','s5'].includes(k))S.progress=1;if(k==='live'){S.live=true;f.forEach(x=>S.done[x.k]=true);}document.getElementById('stageWrap').scrollTop=0;render();}
 
 /* ---------- step 3 helpers ---------- */
 const UN={m:'metre',kg:'kg',pc:'piece'};
@@ -1184,7 +1226,7 @@ const A={
  next(v){if(v==='s1'&&!S.logo&&!S.nudged){S.nudge=true;S.nudged=true;render();return;}S.done[v]=true;if(v==='s4')S.skipped4=false;go(nextOf(v));},
  skip(v){if(v==='s3'&&S.intent.buyers&&!S.cat.length){S.skipAsk=true;render();return;}if(v==='s4')S.skipped4=true;S.done[v]=true;go(nextOf(v));},
  skipYes(){S.skipAsk=false;S.done.s3=true;go(nextOf('s3'));},skipNo(){S.skipAsk=false;render();},
- vis(v){const[k,val]=v.split(':');S.vis[k]=val;},
+ vis(v){const[k,val]=v.split(':');S.vis[k]=val;if(S.screen==='s5')render();},viewAs(v){S.viewAs=v;render();},certAdd(){const x=CERT_SAMPLE[S.certs.length];if(!x)return;S.certs.push(x);toast(`${I('check',14,'color:#047857')}Uploaded ${esc(x.n)}`);render();},certRm(v){S.certs.splice(+v,1);render();},
  secGo(v){if(v.startsWith('tab:')){A.tab(v.slice(4));return;}const sc=app.querySelector('.pscroll'),el=document.getElementById(v);if(!el||!sc)return;setSec(v);
   sc.scrollTo({top:Math.max(0,el.offsetTop-24),behavior:'smooth'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),900);},
  /* step 1 */
