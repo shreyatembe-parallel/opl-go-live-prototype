@@ -238,7 +238,7 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 
 /* step 3 table */
 .tbl{border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.tr{display:grid;grid-template-columns:36px 1fr 120px 120px 140px 150px 40px;align-items:center;min-height:52px;border-top:1px solid var(--line);font-size:12.5px;padding-right:6px}
+.tr{display:grid;grid-template-columns:36px 1fr 150px 200px 150px 40px;align-items:center;min-height:52px;border-top:1px solid var(--line);font-size:12.5px;padding-right:6px}
 .tr.th{min-height:38px;font-size:11.5px;color:var(--ink3);border-top:0;background:#fff}
 .tr.gp{min-height:38px;background:#FAFAFA;font-weight:600}
 .tr.selr{background:#F1F6FE}
@@ -534,7 +534,8 @@ textarea,input{caret-color:var(--pri)}
 .fchips{display:flex;gap:8px}
 .fchip{height:36px;font-size:13px;transition:background-color .15s}
 .rvt{margin-top:12px}
-.rvt .tr{grid-template-columns:1fr 180px 120px 150px 160px;padding:0 12px 0 16px}
+.rvt .tr{grid-template-columns:36px 1fr 160px 160px 140px 40px;padding:0 12px 0 16px}
+.cb:disabled{opacity:.35;cursor:not-allowed}
 .rvt .tr>div:first-child{display:flex;align-items:center;justify-content:flex-start;place-items:initial}
 .rvt .tr:not(.th){min-height:64px;padding-top:8px;padding-bottom:8px}
 .iss{color:#B45309 !important}
@@ -714,11 +715,11 @@ const GROUPS={cot:'Cotton fabrics',yarn:'Yarn',prt:'Printed fabrics',oth:'Other'
 const grpOf=h=>h==='5205'?'yarn':(h==='5208'||h==='5209')?'cot':'oth';
 /* what AI Mitra "finds" in an uploaded catalogue */
 function mkUp(){const out=[];let k=0;
- const add=(n,hsn,p,u,moq,d,g)=>{k++;out.push({id:'u'+k,n,hsn,p,u,moq,d,g,ph:PH[k%PH.length],pos:`${(k*37)%100}% ${(k*53)%100}%`});};
- out.push({id:'u91',n:'Cotton voile 60s',hsn:'5208',p:null,u:'m',moq:'500 m',d:'92 GSM · 58 in',g:'cot',ph:'f2',pos:'center',issue:{k:'price',why:'Page 4 · Two prices on the page. Pick one.',opts:[78,87]}},
-  {id:'u92',n:'Linen blend shirting',hsn:'',p:140,u:'m',moq:'150 m',d:'150 GSM · 58 in',g:'oth',ph:'shirts',pos:'20% 40%',issue:{k:'hsn',why:'Page 9 · No HSN on the page. We suggest 5309.',act:'Use 5309'}},
-  {id:'u93',n:'Dobby check, navy',hsn:'5209',p:96,u:'m',moq:'300 m',d:'118 GSM · 58 in',g:'cot',ph:'f1',pos:'center',issue:{k:'photo',why:'Page 13 · The photo is blurry. Keep it, or add a new one later.',act:'Keep photo'}},
-  {id:'u94',n:'Cambric, white',hsn:'5208',p:64,u:'m',moq:'1,000 m',d:'90 GSM · 44 in',g:'cot',ph:'racks',pos:'center',issue:{k:'dup',why:'Page 19 · Looks like Cotton poplin 40s, white on page 3.',act:'Keep both'}});
+ const add=(n,hsn,p,u,moq,d,g)=>{k++;out.push({id:'u'+k,n,hsn,p,u,moq,d,g,pg:k+(k>=4)+(k>=8)+(k>=11)+(k>=16)+2,ph:PH[k%PH.length],pos:`${(k*37)%100}% ${(k*53)%100}%`});};
+ out.push({id:'u91',pg:4,n:'Cotton voile 60s',hsn:'5208',p:null,u:'m',moq:'',d:'92 GSM · 58 in',g:'cot',ph:'f2',pos:'center',issue:{k:'moq',why:'Page 4 · Two minimum orders on the page. Pick one.',opts:['300 m','500 m']}},
+  {id:'u92',pg:9,n:'Linen blend shirting',hsn:'',p:140,u:'m',moq:'150 m',d:'150 GSM · 58 in',g:'oth',ph:'shirts',pos:'20% 40%',issue:{k:'hsn',why:'Page 9 · No HSN on the page. We suggest 5309.',act:'Use 5309'}},
+  {id:'u93',pg:13,n:'Dobby check, navy',hsn:'5209',p:96,u:'m',moq:'300 m',d:'118 GSM · 58 in',g:'cot',ph:'f1',pos:'center',issue:{k:'photo',why:'Page 13 · The photo is blurry. Keep it, or add a new one later.',act:'Keep photo'}},
+  {id:'u94',pg:19,n:'Cambric, white',hsn:'5208',p:64,u:'m',moq:'1,000 m',d:'90 GSM · 44 in',g:'cot',ph:'racks',pos:'center',issue:{k:'dup',why:'Page 19 · Looks like Cotton poplin 40s, white on page 3.',act:'Keep both'}});
  const cot=[['Cotton poplin 40s','5208',78,'120 GSM · 58 in'],['Cotton poplin 60s','5208',96,'105 GSM · 58 in'],['Shirting check','5209',92,'110 GSM · 58 in'],['Oxford','5209',110,'140 GSM · 58 in'],['Twill','5209',118,'210 GSM · 58 in']],col=['white','sky blue','navy','natural'];
  cot.forEach(([n,h,p,d])=>col.forEach((c,i)=>add(`${n}, ${c}`,h,p+i*4,'m',i%2?'300 m':'500 m',d,'cot')));
  [['Cotton yarn 30s, carded',232,'30s'],['Cotton yarn 40s, combed',268,'40s'],['Cotton yarn 60s, combed',312,'60s'],['Cotton yarn 2/40s',290,'2/40s']].forEach(([n,p,c])=>add(n,'5205',p,'kg','100 kg','Count '+c,'yarn'));
@@ -776,7 +777,7 @@ function flow(){return[{k:'s1',t:'Business details'},{k:'s2',t:'Locations'},{k:'
 function nextOf(k){const f=flow(),i=f.findIndex(x=>x.k===k);return f[i+1]?f[i+1].k:'live';}
 function prevOf(k){const f=flow(),i=f.findIndex(x=>x.k===k);return i>0?f[i-1].k:'hub';}
 const prodCount=()=>S.gst?SUG0.length:0;
-const missing=r=>[!r.ph&&'photo',r.p==null&&'price'].filter(Boolean);
+const missing=r=>[!r.ph&&'photo'].filter(Boolean);
 function counts(){const c={all:S.cat.length,ready:0,photo:0,price:0};S.cat.forEach(r=>{const m=missing(r);if(m.includes('photo'))c.photo++;if(m.includes('price'))c.price++;if(!m.length)c.ready++;});return c;}
 const strong=()=>!!S.logo;
 
@@ -887,7 +888,7 @@ function liveScreen(){const c=counts(),i=S.intent,todo=[];
  if(!S.logo)todo.push(['camera','Add a logo or a photo','Buyers recognise you faster','s1']);
  if(i.buyers){const ph=c.photo,pr=c.price;if(!S.cat.length)todo.push(['box','Add your products','Buyers find sellers by what they sell','s3']);
   if(ph)todo.push(['image',`Add photos to ${ph} product${ph>1?'s':''}`,'Buyers ask about products with photos first','s3']);
-  if(pr)todo.push(['tag',`Add prices to ${pr} product${pr>1?'s':''}`,'Or mark them as price on request','s3']);}
+}
  if(!i.suppliers&&!i.hire)todo.push(['cart','Tell us what you buy','Get supplier matches too','gate']);
  else if(S.skipped4)todo.push(['cart','Pick what you buy','We will find suppliers for you','s4']);
  const lvl=strong()?'Strong':'Good',n=lvl==='Strong'?4:3;
@@ -1009,82 +1010,87 @@ const S3T='List your products';
 function s3(){
  if(!S.intent.buyers)return shell('s3','Services you offer','Add the services you offer and how you charge for each. Search by name or SAC code.',`<div class="mt40">${svcTable()}</div>`,skipCont('s3'))+skipModal();
  const n=S.cat.length;
- if(S.s3v==='review')return shell('s3',S3T,reviewSub(),s3Review(),skipCont('s3',true),'Nothing from your file is added until you choose.')+sheet()+skipModal();
- if(S.s3v==='table'){const c=counts();return shell('s3',S3T,c.photo+c.price?`${n} products in your catalogue. Add photos and prices to the ones buyers ask for most.`:`All ${n} products have photos and prices. Buyers can ask for a quote on any of them.`,s3Table(),skipCont('s3',!n))+sheet()+skipModal();}
+ if(S.s3v==='review')return shell('s3',S3T,reviewSub(),s3Review(),skipCont('s3',true))+sheet()+skipModal();
+ if(S.s3v==='table'){const c=counts();return shell('s3',S3T,c.photo?`${n} products in your catalogue. Add photos to the ones buyers ask about most.`:`All ${n} products have photos. Buyers can ask for a quote on any of them.`,s3Table(),skipCont('s3',!n))+sheet()+skipModal();}
  return shell('s3',S3T,'List the products you sell for interested buyers to reach out to you.',s3Entry(),skipCont('s3',!n),n?`${n} product${n>1?'s':''} in your catalogue`:'Add at least one product to continue')+sheet()+skipModal();}
 function s3Entry(){const sug=S.gst?S.sug:[];
- const dz=S.cStage==='reading'?`<div class="dz busy" id="sec-add" data-sec>${orb('xl')}<div class="dzh">AI Mitra is reading ${esc(S.file)}</div><p>Names, prices, photos and HSN codes</p><div class="prog" role="progressbar" aria-label="Reading your file" aria-valuenow="${S.cPct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${S.cPct}%"></i></div><button class="lnk" data-act="cCancel">Cancel</button></div>`
-  :`<div class="dz" id="sec-add" data-sec data-drop>${orb('xl')}<div class="dzh">Drop product photos, a catalogue PDF or an Excel price list</div><p>AI Mitra reads names, prices and photos, and drafts each product for you.</p><button class="btnO" data-act="pickFile">${I('upload',16)}Upload files</button><input type="file" id="upl" multiple accept="image/*,.pdf,.xls,.xlsx,.csv" hidden></div>`;
+ const dz=S.cStage==='reading'?`<div class="dz busy" id="sec-add" data-sec>${orb('xl')}<div class="dzh">AI Mitra is reading ${esc(S.file)}</div><p>Names, photos and HSN codes</p><div class="prog" role="progressbar" aria-label="Reading your file" aria-valuenow="${S.cPct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${S.cPct}%"></i></div><button class="lnk" data-act="cCancel">Cancel</button></div>`
+  :`<div class="dz" id="sec-add" data-sec data-drop>${orb('xl')}<div class="dzh">Drop product photos, a catalogue PDF or an Excel product list</div><p>AI Mitra reads names and photos, and drafts each product for you.</p><button class="btnO" data-act="pickFile">${I('upload',16)}Upload files</button><input type="file" id="upl" multiple accept="image/*,.pdf,.xls,.xlsx,.csv" hidden></div>`;
  return`<div class="s3e">${dz}
   <button class="manual" data-act="addManual">${I('plusc',18)}Add product manually</button>
   ${sug.length?`<section id="sec-gst" data-sec><div class="shd"><h4>Found from your GST</h4><span class="hint2">From the HSN codes on your sales returns. Nothing is listed until you add it.</span></div><div class="gg">${sug.map(gCard).join('')}</div></section>`:''}
   ${S.cat.length?catList():''}</div>`;}
-function gCard(p){const inc=p.p==null||!p.ph;
+function gCard(p){const inc=!p.ph;
  return`<div class="gc" id="g-${p.id}"><div class="gtop">${p.ph?`<span class="gph photo" style="background-image:${im(p.ph)};background-position:${p.pos||'center'}"></span>`:`<span class="gph no">${I('camera',18)}</span>`}
-  <div class="gt"><b>${esc(p.n)}</b><small>HSN ${p.hsn}${p.p!=null?` · ${rupee(p.p)} / ${UN[p.u]}`:''}</small><button class="lnk" data-act="review" data-v="${p.id}">${inc?'Add details':'Review'}</button></div>
+  <div class="gt"><b>${esc(p.n)}</b><small>HSN ${p.hsn}</small><button class="lnk" data-act="review" data-v="${p.id}">${inc?'Add details':'Review'}</button></div>
   <button class="ibtn gi del" data-act="sugRemove" data-v="${p.id}" aria-label="Remove ${esc(p.n)} from suggestions">${I('trash',16)}</button></div>
   <button class="btnO full" data-act="sugAdd" data-v="${p.id}">Add to catalogue</button></div>`;}
 function catList(){const n=S.cat.length,show=S.cat.slice(-5).reverse();
  return`<section id="sec-cat" data-sec><div class="shd"><h4>In your catalogue</h4><span class="cnt">${n}</span><span class="sp"></span>${n>5?`<button class="lnk" data-act="toTable">See all ${n} in a table</button>`:''}</div>
- <div class="clist2">${show.map(r=>`<div class="cr ${S.flashId===r.id?'new':''}">${thumb(r)}<div class="ctx"><b>${esc(r.n)}</b><small>${r.p!=null?`${rupee(r.p)} / ${r.u}`:'Price on request'}${r.moq?` · MOQ ${esc(r.moq)}`:''}</small></div>${statusOf(r)}<button class="ghost sm" data-act="edit" data-v="${r.id}">Edit</button><button class="ibtn gi" data-act="dRemove" data-v="${r.id}" aria-label="Remove ${esc(r.n)}">${I('trash',15)}</button></div>`).join('')}</div>${n>5?`<p class="hint2" style="margin:8px 0 0">Showing the latest 5.</p>`:''}</section>`;}
+ <div class="clist2">${show.map(r=>`<div class="cr ${S.flashId===r.id?'new':''}">${thumb(r)}<div class="ctx"><b>${esc(r.n)}</b><small>${r.moq?`MOQ ${esc(r.moq)}`:'No minimum order'}${r.hsn?` · HSN ${r.hsn}`:''}</small></div>${statusOf(r)}<button class="ghost sm" data-act="edit" data-v="${r.id}">Edit</button><button class="ibtn gi" data-act="dRemove" data-v="${r.id}" aria-label="Remove ${esc(r.n)}">${I('trash',15)}</button></div>`).join('')}</div>${n>5?`<p class="hint2" style="margin:8px 0 0">Showing the latest 5.</p>`:''}</section>`;}
 
 /* review what AI Mitra found */
 const upStats=()=>{const look=S.up.filter(r=>r.issue&&!r.ok),ready=S.up.filter(r=>!r.merged&&(!r.issue||r.ok)),merged=S.up.filter(r=>r.merged);return{look,ready,merged};};
-function reviewSub(){const{look}=upStats();return S.upAdded?`${look.length} products from ${esc(S.file)} still need a look.`:look.length?`AI Mitra found ${S.up.length} products in ${esc(S.file)}. Check the ${look.length} it wasn't sure about.`:`AI Mitra found ${S.up.length} products in ${esc(S.file)}. All of them are ready to add.`;}
-function s3Review(){const{look,ready,merged}=upStats(),f=S.rf;
- const rows=f==='look'?S.up.filter(r=>r.issue):f==='ready'?ready:S.up;
- return`<div class="banner"><span class="okt">${I('check',16)}</span><div><b>${S.upAdded?`${look.length} left to check`:`${S.up.length} products found in ${esc(S.file)}`}</b><small>${ready.length} ready · ${look.length} need a look${merged.length?` · ${merged.length} were already in your list, so we merged them`:''}</small></div><span class="sp"></span><button class="btnP sm" data-act="addReady" ${ready.length?'':'disabled'}>${ready.length?`Add ${ready.length} ready product${ready.length>1?'s':''}`:'Nothing ready yet'}</button></div>
-  <div class="tools"><div class="fchips">${[['look','Needs a look',look.length],['all','All',S.up.length],['ready','Ready',ready.length]].map(([k,l,n])=>`<button class="fchip ${f===k?'on':''}" data-act="rf" data-v="${k}">${l} <i>${n}</i></button>`).join('')}</div><span class="sp"></span><button class="ghost sm" data-act="toEntry">${I('chevL',14)}Back to adding products</button></div>
-  <div class="tbl rvt"><div class="tr th"><div>Product</div><div>Price</div><div>Minimum order</div><div>Details</div><div>Status</div></div>
-  ${rows.map(r=>{const open=r.issue&&!r.ok;return`<div class="tr"><div class="pn">${thumb(r)}<span><b>${esc(r.n)}</b>${open?`<small class="iss">${r.issue.why}</small>`:`<small>HSN ${r.hsn}${r.issue?' · Checked by you':''}</small>`}</span></div>
-   <div class="price">${open&&r.issue.k==='price'?r.issue.opts.map(o=>`<button class="pick" data-act="fix" data-v="${r.id}:${o}">${rupee(o)} <small>/ ${r.u}</small></button>`).join(''):`<b>${rupee(r.p)}</b><small>/ ${r.u}</small>`}</div>
-   <div>${esc(r.moq)}</div><div>${esc(r.d)}</div><div>${r.merged?'<span class="tagg">Merged with your list</span>':open?(r.issue.k==='price'?'<span class="st w">Pick a price</span>':`<button class="fixb" data-act="fix" data-v="${r.id}">${r.issue.act}</button>`):'<span class="st ok">Ready</span>'}</div></div>`}).join('')}
-  ${!rows.length?`<div class="c hint2" style="padding:32px">Nothing here.</div>`:''}</div>${f==='look'&&!look.length?`<p class="hint2 c" style="margin-top:16px">All checked. Add them to your catalogue above.</p>`:''}`;}
+function reviewSub(){const{look}=upStats();return S.upAdded?`${look.length} products from ${esc(S.file)} still need a look.`:`AI Mitra found ${S.up.filter(r=>!r.merged).length} products in ${esc(S.file)}. Check the list, then add the ones you want on your listing.`;}
+function s3Review(){const{look,merged}=upStats(),f=S.rf,cand=S.up.filter(r=>!r.merged),pickable=cand.filter(r=>!(r.issue&&!r.ok)),sel=pickable.filter(r=>r.sel);
+ const allOn=pickable.length&&pickable.every(r=>r.sel);
+ const row=r=>{const open=r.issue&&!r.ok,on=!!r.sel&&!open;return`<div class="tr ${on?'selr':''}"><div><button class="cb ${on?'on':''}" data-act="upSel" data-v="${r.id}" ${open?'disabled':''} aria-label="${open?'Sort this out before adding':on?'Leave out':'Include'} ${esc(r.n)}">${on?I('check',11):''}</button></div>
+   <div class="pn">${thumb(r)}<span><b>${esc(r.n)}</b>${open?`<small class="iss">${r.issue.why}</small>`:`<small>Page ${r.pg} · HSN ${r.hsn||'not set'}${r.issue?' · Checked by you':''}</small>`}</span></div>
+   <div>${open&&r.issue.k==='moq'?r.issue.opts.map(o=>`<button class="pick" data-act="fix" data-v="${r.id}:${o}">${esc(o)}</button>`).join(''):r.moq?esc(r.moq):'<span class="muted">Not set</span>'}</div><div>${esc(r.d)}</div>
+   <div>${open?(r.issue.k==='moq'?'<span class="st w">Pick one</span>':`<button class="fixb" data-act="fix" data-v="${r.id}">${r.issue.act}</button>`):on?'<span class="st ok">Adding</span>':'<span class="tagg">Left out</span>'}</div>
+   <div><button class="ibtn gi" style="width:30px;height:30px" data-act="upEdit" data-v="${r.id}" aria-label="Edit ${esc(r.n)}">${I('edit',15)}</button></div></div>`;};
+ const grp=(key,label,rs)=>{if(!rs.length)return'';const pk=rs.filter(r=>!(r.issue&&!r.ok)),gOn=pk.length&&pk.every(r=>r.sel);
+  return`<div class="tr gp"><div>${pk.length&&key!=='look'?`<button class="cb ${gOn?'on':''}" data-act="upSelG" data-v="${key}" aria-label="${gOn?'Leave out':'Include'} all in ${label}">${gOn?I('check',11):''}</button>`:''}</div><div style="font-weight:600">${label} <span class="muted" style="font-weight:500">${rs.length}</span></div><div></div><div></div><div></div><div></div></div>${rs.map(row).join('')}`;};
+ const flagged=cand.filter(r=>r.issue);
+ const body=f==='look'?grp('look','Needs a look',look):grp('look',look.length?'Needs a look':'Checked by you',flagged)+Object.keys(GROUPS).map(g=>grp(g,GROUPS[g],cand.filter(r=>!r.issue&&r.g===g))).join('');
+ return`<div class="banner"><span class="okt">${I('check',16)}</span><div><b>${S.upAdded?`${cand.length} left from ${esc(S.file)}`:`${cand.length} products found in ${esc(S.file)}`}</b><small>Untick anything you don't want on your listing.${look.length?` ${look.length} need a look before they can be added.`:''}${merged.length?` ${merged.length} were already in your list, so we merged them.`:''}</small></div><span class="sp"></span><button class="btnP sm" data-act="addReady" ${sel.length?'':'disabled'}>${sel.length?`Add ${sel.length} product${sel.length>1?'s':''}`:'Nothing selected'}</button></div>
+  <div class="tools"><div class="fchips">${[['all','All',cand.length],['look','Needs a look',look.length]].map(([k,l,n])=>`<button class="fchip ${f===k?'on':''}" data-act="rf" data-v="${k}">${l} <i>${n}</i></button>`).join('')}</div><span class="sp"></span><button class="ghost sm" data-act="toEntry">${I('chevL',14)}Back to adding products</button></div>
+  <div class="tbl rvt"><div class="tr th"><div>${pickable.length?`<button class="cb ${allOn?'on':''}" data-act="upSelAll" aria-label="${allOn?'Leave out all':'Include all'}">${allOn?I('check',11):''}</button>`:''}</div><div>Product</div><div>Minimum order</div><div>Details</div><div>Status</div><div></div></div>
+  ${body}
+  ${!cand.length||(f==='look'&&!look.length)?`<div class="c hint2" style="padding:32px">${f==='look'?'Nothing needs a look. Every product can be added.':'Nothing here.'}</div>`:''}</div>`;}
+
 
 /* the catalogue as a table, for hundreds of products */
 function rowsFiltered(){const q=S.q.trim().toLowerCase();return S.cat.filter(r=>{const m=missing(r);
- if(S.filter==='ready'&&m.length)return false;if(S.filter==='photo'&&!m.includes('photo'))return false;if(S.filter==='price'&&!m.includes('price'))return false;
+ if(S.filter==='ready'&&m.length)return false;if(S.filter==='photo'&&!m.includes('photo'))return false;
  return!q||r.n.toLowerCase().includes(q);});}
 function statusOf(r){const m=missing(r);return m.length?`<span class="st w">Needs ${m.join(', ')}</span>`:'<span class="st ok">Ready</span>';}
 const SRC={gst:'From GST',file:'From your file',you:'Added by you'};
-function s3Table(){const c=counts(),rows=rowsFiltered(),pend=S.up.filter(r=>r.issue&&!r.ok).length,all=c.photo+c.price===0;
+function s3Table(){const c=counts(),rows=rowsFiltered(),pend=S.up.filter(r=>r.issue&&!r.ok).length,all=c.photo===0;
  const tools=`<div class="tools mt32"><div class="tabs" role="tablist">${[['products','Products',c.all],['services','Services',S.svc.filter(s=>s.on).length]].map(([k,l,n])=>`<button role="tab" aria-selected="${S.tab===k}" class="${S.tab===k?'on':''}" data-act="tab" data-v="${k}">${l} <span class="tagg">${n}</span></button>`).join('')}</div><span class="sp"></span><button class="ai" data-act="toEntry">${orb()}Import catalogue or photos</button><button class="pill" data-act="addManual">${I('plus',15)}Add product</button></div>`;
  if(S.tab==='services')return tools+`<div class="mt16">${svcTable()}</div>`;
  const strip=pend?`<div class="strip2">${I('file',16)}<span><b>${pend} products from ${esc(S.file)}</b> still need a look before they are added.</span><span class="sp"></span><button class="ghost sm" data-act="toReview">Review them</button></div>`:'';
- const fl=all?'':[['all','All',c.all],['ready','Ready',c.ready],['photo','Needs photo',c.photo],['price','Needs price',c.price]].map(([k,l,n])=>`<button class="fchip ${S.filter===k?'on':''}" data-act="filter" data-v="${k}">${l} <i>${n}</i></button>`).join('');
+ const fl=all?'':[['all','All',c.all],['ready','Ready',c.ready],['photo','Needs photo',c.photo]].map(([k,l,n])=>`<button class="fchip ${S.filter===k?'on':''}" data-act="filter" data-v="${k}">${l} <i>${n}</i></button>`).join('');
  const bar=`<div class="tools" style="margin:16px 0 12px"><label class="search" style="width:250px;height:36px;padding:0 6px 0 12px">${I('search',14)}<input id="q" data-in="q" value="${esc(S.q)}" placeholder="Search ${c.all} products" aria-label="Search products" style="border:0;outline:0;font-size:13px;flex:1;background:transparent"></label>${fl}<span class="sp"></span><span class="pill" style="font-size:13px">${I('sort',14)}Most sold</span>
   <div class="vsw"><button class="${S.view==='list'?'on':''}" data-act="view" data-v="list" aria-label="List view">${I('list',15)}</button><button class="${S.view==='grid'?'on':''}" data-act="view" data-v="grid" aria-label="Grid view">${I('grid',15)}</button></div></div>`;
- if(S.view==='grid')return tools+strip+bar+`<div class="gridv">${rows.map(r=>`<div class="pcard">${r.ph?`<div class="ph photo" style="background-image:${im(r.ph)};background-position:${r.pos||'center'};height:130px"></div>`:`<button class="ph no" style="height:130px;width:100%" data-act="dPhoto" data-v="${r.id}"><span>${I('camera',18)}<br>Add photos</span></button>`}<div class="bd"><b style="font-size:13px">${esc(r.n)}</b><div class="mt">${esc(r.d||'')}</div><div class="pr">${r.p!=null?`<span><b>${rupee(r.p)}</b> / ${r.u}</span><span>${r.moq?'MOQ '+esc(r.moq):''}</span>`:`<button class="link" data-act="dPriceEdit" data-v="${r.id}" style="font-size:12px">${I('plus',13)}Add price</button>`}</div></div></div>`).join('')}</div>`;
+ if(S.view==='grid')return tools+strip+bar+`<div class="gridv">${rows.map(r=>`<div class="pcard">${r.ph?`<div class="ph photo" style="background-image:${im(r.ph)};background-position:${r.pos||'center'};height:130px"></div>`:`<button class="ph no" style="height:130px;width:100%" data-act="dPhoto" data-v="${r.id}"><span>${I('camera',18)}<br>Add photos</span></button>`}<div class="bd"><b style="font-size:13px">${esc(r.n)}</b><div class="mt">${esc(r.d||'')}</div><div class="pr"><span>${r.moq?'MOQ '+esc(r.moq):'No minimum order'}</span></div></div></div>`).join('')}</div>`;
  const vis=rows.filter(r=>!S.coll[r.g]).map(r=>r.id),selN=S.sel.size,allSel=vis.length&&vis.every(id=>S.sel.has(id));
- const head=selN?`<div class="bulk"><div><button class="cb ${allSel?'on':'mid'}" data-act="selAll" aria-label="Select all">${allSel?I('check',11):''}</button></div><span>${selN} selected</span>${[['setPrice','Set price'],['setMoq','Set minimum order'],['bulkPhoto','Add photos'],['moveGrp','Move to group']].map(([a,l])=>`<button data-act="${a}">${l}</button>`).join('')}<button data-act="bulkRemove" style="color:var(--ink2)">Remove</button>
+ const head=selN?`<div class="bulk"><div><button class="cb ${allSel?'on':'mid'}" data-act="selAll" aria-label="Select all">${allSel?I('check',11):''}</button></div><span>${selN} selected</span>${[['setMoq','Set minimum order'],['bulkPhoto','Add photos'],['moveGrp','Move to group']].map(([a,l])=>`<button data-act="${a}">${l}</button>`).join('')}<button data-act="bulkRemove" style="color:var(--ink2)">Remove</button>
    ${S.pop==='setPrice'||S.pop==='setMoq'?`<div class="pop" style="left:120px;top:44px"><b style="font-size:14px">${S.pop==='setPrice'?'Set price for '+selN+' products':'Set minimum order for '+selN+' products'}</b><div style="display:flex;gap:8px;margin-top:12px">${S.pop==='setPrice'?'<input class="in" id="bulkV" placeholder="₹ 0" inputmode="numeric" aria-label="Price"><select class="in" id="bulkU" style="width:110px" aria-label="Unit"><option value="m">per m</option><option value="kg">per kg</option></select>':'<input class="in" id="bulkV" placeholder="e.g. 300 m" aria-label="Minimum order">'}</div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="btnS sm" data-act="popX">Cancel</button><button class="btnP sm" data-act="${S.pop}Apply">Apply</button></div></div>`:''}</div>`
-  :`<div class="tr th"><div><button class="cb" data-act="selAll" aria-label="Select all"></button></div><div>Product</div><div>Price</div><div>Minimum order</div><div>Details</div><div>Status</div><div></div></div>`;
+  :`<div class="tr th"><div><button class="cb" data-act="selAll" aria-label="Select all"></button></div><div>Product</div><div>Minimum order</div><div>Details</div><div>Status</div><div></div></div>`;
  let body='';for(const g of Object.keys(GROUPS)){const total=S.cat.filter(r=>r.g===g).length;if(!total)continue;const gr=rows.filter(r=>r.g===g);if(!gr.length)continue;const col=S.coll[g];
-  body+=`<div class="tr gp"><div></div><div><button data-act="coll" data-v="${g}" aria-expanded="${!col}" style="display:flex;gap:6px;align-items:center;font-weight:600">${I(col?'chevR':'chevD',14)}${GROUPS[g]} <span class="muted" style="font-weight:500">${total}</span></button></div><div></div><div></div><div></div><div></div><div></div></div>`;
+  body+=`<div class="tr gp"><div></div><div><button data-act="coll" data-v="${g}" aria-expanded="${!col}" style="display:flex;gap:6px;align-items:center;font-weight:600">${I(col?'chevR':'chevD',14)}${GROUPS[g]} <span class="muted" style="font-weight:500">${total}</span></button></div><div></div><div></div><div></div><div></div></div>`;
   if(!col)body+=gr.map(r=>{const s=S.sel.has(r.id);return`<div class="tr ${s?'selr':''}"><div><button class="cb ${s?'on':''}" data-act="sel" data-v="${r.id}" aria-label="Select ${esc(r.n)}">${s?I('check',11):''}</button></div>
    <div class="pn">${r.ph?thumb(r):`<button class="thumb no" data-act="dPhoto" data-v="${r.id}" aria-label="Add a photo to ${esc(r.n)}">${I('camera',14)}</button>`}<span><b>${esc(r.n)}</b><small>HSN ${r.hsn||'not set'} · ${SRC[r.src]||''}</small></span></div>
-   <div class="price">${r.p!=null?`<b>${rupee(r.p)}</b><small>/ ${r.u}</small>`:S.edit==='d'+r.id?`<input class="in" id="dPrice" data-key="${r.id}" placeholder="₹" style="height:30px;width:90px" aria-label="Price">`:`<button class="link" data-act="dPriceEdit" data-v="${r.id}" style="font-size:12px">${I('plus',13)}Add price</button>`}</div>
    <div class="${r.moq?'':'muted'}">${esc(r.moq)||'Not set'}</div><div>${esc(r.d||'')}</div><div>${statusOf(r)}</div>
    <div style="position:relative"><button class="ibtn gi" style="width:30px;height:30px" data-act="dMenu" data-v="${r.id}" aria-label="More for ${esc(r.n)}">${I('more',15)}</button>${S.menu==='d'+r.id?`<div class="pop" style="right:0;top:34px;width:190px;padding:6px"><button class="crw" style="width:100%;padding:0 10px" data-act="edit" data-v="${r.id}">${I('edit',14)}Edit</button><button class="crw" style="width:100%;padding:0 10px;color:var(--red)" data-act="dRemove" data-v="${r.id}">${I('trash',14)}Remove</button></div>`:''}</div></div>`}).join('');}
  if(!rows.length)body+=`<div style="padding:40px;text-align:center;color:var(--ink3)">No products match. <button class="link" data-act="filter" data-v="all">Show all</button></div>`;
  return tools+strip+bar+`<div class="tbl" style="position:relative">${head}${body}<div class="tfoot">${rows.length} of ${c.all} products · grouped by HSN</div></div>`;}
-function svcTable(){return`<div class="tbl"><div class="tr th" style="grid-template-columns:1fr 160px 170px 140px 60px;padding-left:16px"><div style="display:block">Service</div><div>How you charge</div><div>Price</div><div>Status</div><div>Show</div></div>
- ${S.svc.map((s,i)=>`<div class="tr" style="grid-template-columns:1fr 160px 170px 140px 60px;padding-left:16px"><div class="pn" style="display:flex;place-items:unset"><span class="thumb no">${I('tag',15)}</span><span><b>${s.n}</b><small>SAC ${s.sac}</small></span></div><div>${s.how}</div><div class="${s.p.startsWith('₹')?'':'muted'}">${s.p}</div><div>${s.on?'<span class="st ok">Listed</span>':'<span class="tagg">Not listed</span>'}</div><div><button class="tog ${s.on?'on':''}" role="switch" aria-checked="${s.on}" aria-label="List ${s.n}" data-act="svcT" data-v="${i}"></button></div></div>`).join('')}
+function svcTable(){return`<div class="tbl"><div class="tr th" style="grid-template-columns:1fr 200px 140px 60px;padding-left:16px"><div style="display:block">Service</div><div>How you charge</div><div>Status</div><div>Show</div></div>
+ ${S.svc.map((s,i)=>`<div class="tr" style="grid-template-columns:1fr 200px 140px 60px;padding-left:16px"><div class="pn" style="display:flex;place-items:unset"><span class="thumb no">${I('tag',15)}</span><span><b>${s.n}</b><small>SAC ${s.sac}</small></span></div><div>${s.how}</div><div>${s.on?'<span class="st ok">Listed</span>':'<span class="tagg">Not listed</span>'}</div><div><button class="tog ${s.on?'on':''}" role="switch" aria-checked="${s.on}" aria-label="List ${s.n}" data-act="svcT" data-v="${i}"></button></div></div>`).join('')}
  <div style="padding:12px 16px;border-top:1px solid var(--line)">${srch('qs','Search services by name or SAC code',SERV_POOL,S.svc,'svcPick','SAC')}</div></div>`;}
 
 /* add, review and edit a product */
-function sheet(){const sh=S.sheet;if(!sh)return'';const d=sh.d,rv=sh.mode==='review',ed=sh.mode==='edit',inc=d.p===''||d.p==null||!d.ph;
+function sheet(){const sh=S.sheet;if(!sh)return'';const d=sh.d,rv=sh.mode==='review',ed=sh.mode==='edit'||sh.mode==='upedit',inc=!d.ph;
  const title=rv?(inc?'Add details':'Review product'):ed?'Edit product':'Add a product';
- const sub=rv?`Found in your GST sales. It is not listed until you add it.`:ed?'Changes show on your listing right away.':'Buyers see this on your listing once you go live.';
+ const sub=rv?`Found in your GST sales. It is not listed until you add it.`:ed?(sh.mode==='upedit'?'From your file. Changes apply when you add it.':'Changes show on your listing right away.'):'Buyers see this on your listing once you go live.';
  return`<div class="shs" data-act="sheetClose"></div><aside class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
  <div class="shh"><div class="sp"><h3 id="shT">${title}</h3><p>${sub}</p></div><button class="ibtn gi" data-act="sheetClose" aria-label="Close">${I('x',18)}</button></div>
  <div class="shb">
   <div class="fl"><span>Photo</span><div class="phs">${d.ph?`<span class="photo phx" style="background-image:${im(d.ph)};background-position:${d.pos||'center'}"><button class="ibtn" data-act="shPhotoRm" aria-label="Remove photo">${I('x',12)}</button></span>`:`<button class="add" data-act="shPhoto">${I('camera',18)}</button>`}</div><small>${d.ph?'Buyers see this photo first.':'Buyers ask about products with photos first. In the prototype this adds a sample photo.'}</small></div>
   <label class="fl">Product name<input class="in ${sh.err?'bad':''}" data-sh="n" value="${esc(d.n)}" placeholder="e.g. Cotton poplin 40s, white">${sh.err?'<small class="err">Add a product name</small>':''}</label>
-  <div class="g2"><label class="fl">Price<span class="inu">₹<input data-sh="p" value="${esc(d.p??'')}" inputmode="numeric" placeholder="Price on request"><select data-sh="u" aria-label="Unit">${[['m','per m'],['kg','per kg'],['pc','per piece']].map(([v,l])=>`<option value="${v}" ${d.u===v?'selected':''}>${l}</option>`).join('')}</select></span></label>
-   <label class="fl">Minimum order<input class="in" data-sh="moq" value="${esc(d.moq)}" placeholder="e.g. 300 m"></label></div>
-  <small class="hlp" style="margin-top:-8px">Leave the price empty to show “Price on request”.</small>
-  <label class="fl">Details buyers look for<input class="in" data-sh="d" value="${esc(d.d)}" placeholder="GSM, width, count or blend"></label>
+  <div class="g2"><label class="fl">Minimum order<input class="in" data-sh="moq" value="${esc(d.moq)}" placeholder="e.g. 300 m"></label>
+   <label class="fl">Details buyers look for<input class="in" data-sh="d" value="${esc(d.d)}" placeholder="GSM, width, count or blend"></label></div>
   <label class="fl">HSN code${rv?`<input class="in ro" value="${esc(d.hsn)}" readonly><small style="display:flex;gap:5px;align-items:center">${I('lock',12)}From your GST returns</small>`:`<input class="in" data-sh="hsn" value="${esc(d.hsn)}" inputmode="numeric" placeholder="e.g. 5208">`}</label>
  </div>
  <div class="shf">${rv?`<button class="btnS" data-act="sheetLater">Save for later</button><span class="sp"></span>`:`<span class="sp"></span><button class="btnS" data-act="sheetClose">Cancel</button>`}<button class="btnP" data-act="sheetSave">${ed?'Save changes':'Add to catalogue'}</button></div></aside>`;}
@@ -1153,8 +1159,8 @@ function notesFor(){const k=S.screen;
  s1:['1 · Business details','Contacts and About are editable. Industry, enterprise type, GSTIN and year come locked from OPL. No separate logo step (8 Dec): the photo on the profile card opens upload.',['Switch the side rail at the top. V1 Sky lists the sections of the current step. V2 Plain keeps one line per step.','In V1, click a section in the rail to jump to it.','Add a logo from the camera on the profile card.'],['Send from phone: WhatsApp link, QR code, or both?','Many units have no logo. Is a shop or owner photo fine, or do we show initials?','Which roles can a contact have?']],
  s2:['2 · Locations','Places come from each GSTIN. The owner picks which ones buyers see, and where they sell.',['Switch places on and off. The profile card updates.','Hide addresses keeps the place names and drops the street lines from the listing.','Open the states dropdown, tick or untick states. The profile card updates.','Switch on pan India.'],['Do places from another GSTIN belong on this listing?']],
  s3:S.intent.buyers?['3 · Products & services','Two ways in: AI Mitra reads photos, a PDF or an Excel file, or the owner adds products by hand. Products are not read from GST or HSN (ruled out 8 Dec).',
-  ['Upload any file, or drop one on the blue area, to see AI Mitra read a catalogue. It asks about the 4 products it was not sure of.','After adding from a file, the catalogue opens as a table built for hundreds of products.'],
-  ['Is a price required, or is “Price on request” fine?','How many products must be ready before a business can go live?','Do services sit on this page as a second section, or as their own step?']]
+  ['Upload any file, or drop one on the blue area, to see AI Mitra read a catalogue. Every product it finds is listed, ticked if it is ready. Untick what you do not sell, or edit a row first. The 4 it was not sure of stay unticked until you sort them out.','After adding from a file, the catalogue opens as a table built for hundreds of products.'],
+  ['No prices in Phase 1 (OPL, 4 and 9 Dec): buyers ask for a quote instead.','How many products must be ready before a business can go live?','Do services sit on this page as a second section, or as their own step?']]
   :['3 · Services you offer','Owners add the services they offer and say how they charge.',['Switch services on or off.','Search for a service by name or SAC code, or add your own.'],[]],
  s4:['4 · What you buy','Optional for everyone. Nothing is read from GST. Owners search by name or HSN, or tick a common item. No match count here (8 Dec): suggestions show in Discovery Hub after going live.',['Search for yarn or 5205 and add a result.','Type something not in the list and add it as your own.','Skip goes live without it.'],['Should what a business buys ever show on its public listing?']],
  s5:['5 · Who sees what','The last step before going live. One place for every visibility choice, plus certificates. On request is offered for BMR only; everything else is Public, Connections only or No one.',['Switch the preview between Any business and A connection.','Set BMR to On request to see how approval works.','Set Contact details to No one.','Upload a certificate, then change who sees it.'],['What should the defaults be? Drafted: BMR and contacts Connections only; catalogue and badges Public; certificates Connections only.','If Udyam has no Constitution or Sector, can the owner enter it, or is going live blocked?','Where do BMR requests land: My Network, notifications, or both?']],
@@ -1212,7 +1218,7 @@ const fromDraft=d=>{const p=String(d.p??'').replace(/\D/g,'');return{n:d.n.trim(
 function addToCat(r,quiet){r.g=r.g||grpOf(r.hsn);S.cat.push(r);S.flashId=r.id;
  if(!quiet)toast(`${I('check',14,'color:#047857')}Added ${esc(r.n)} to your catalogue`,()=>{S.cat=S.cat.filter(x=>x.id!==r.id);if(r.from&&S.gst&&!S.sug.some(x=>x.id===r.from))S.sug.push({...r,id:r.from});});}
 function startRead(name){S.file=name||'Ratan_catalogue_2026.pdf';S.cStage='reading';S.cPct=4;S.sec='sec-add';render();clearInterval(S.ci);
- S.ci=setInterval(()=>{S.cPct=Math.min(100,S.cPct+12);if(S.cPct>=100){clearInterval(S.ci);S.cStage='idle';S.up=mkUp();S.upAdded=false;S.s3v='review';S.rf='look';}render();},280);}
+ S.ci=setInterval(()=>{S.cPct=Math.min(100,S.cPct+12);if(S.cPct>=100){clearInterval(S.ci);S.cStage='idle';S.up=mkUp().map(r=>({...r,sel:!r.issue&&!r.merged}));S.upAdded=false;S.s3v='review';S.rf='all';}render();},280);}
 function shErr(){S.sheet.err=true;render();const n=app.querySelector('[data-sh="n"]');if(n)n.focus();}
 function resetS3(){S.cat=[];S.sug=S.gst?JSON.parse(JSON.stringify(SUG0)):[];S.up=[];S.s3v='entry';S.cStage='idle';clearInterval(S.ci);S.sheet=null;S.sel.clear();S.filter='all';S.tab='products';S.done.s3=false;}
 
@@ -1280,6 +1286,7 @@ const A={
  shPhotoRm(){S.sheet.d.ph=null;render();},
  sheetLater(){const sh=S.sheet,d=sh.d;if(!d.n.trim())return shErr();const p=S.sug.find(x=>x.id===sh.id);Object.assign(p,fromDraft(d));S.sheet=null;toast(`${I('check',14,'color:#047857')}Saved. ${esc(p.n)} is not listed yet.`);render();},
  sheetSave(){const sh=S.sheet,d=sh.d;if(!d.n.trim())return shErr();const v=fromDraft(d);
+  if(sh.mode==='upedit'){const r=S.up.find(x=>x.id===sh.id);Object.assign(r,{n:v.n,moq:v.moq,d:v.d,hsn:v.hsn,ph:v.ph,pos:v.pos});if(r.issue&&!r.ok)r.ok=true;r.sel=true;S.sheet=null;toast(`${I('check',14,'color:#047857')}Saved ${esc(v.n)}`);render();return;}
   if(sh.mode==='edit'){const r=S.cat.find(x=>x.id==sh.id);Object.assign(r,v);r.g=grpOf(r.hsn)==='oth'&&r.g&&r.g!=='oth'?r.g:grpOf(r.hsn);S.sheet=null;toast(`${I('check',14,'color:#047857')}Saved ${esc(v.n)}`);render();return;}
   let src='you',from=null;if(sh.mode==='review'){S.sug=S.sug.filter(x=>x.id!==sh.id);src='gst';from=sh.id;}
   S.sheet=null;addToCat({...v,id:'c'+(++S.uid),src,from});render();},
@@ -1287,11 +1294,15 @@ const A={
  sugRemove(v){const i=S.sug.findIndex(x=>x.id===v),p=S.sug[i];S.sug.splice(i,1);toast(`Removed ${esc(p.n)} from suggestions`,()=>{S.sug.splice(i,0,p);});render();},
  toTable(){S.s3v='table';S.tab='products';S.filter='all';render();},
  toEntry(){S.s3v='entry';S.tab='products';S.sec='sec-add';render();const sc=app.querySelector('.pscroll');if(sc)sc.scrollTop=0;},
- toReview(){S.s3v='review';S.rf='look';render();},
+ toReview(){S.s3v='review';S.rf='all';render();},
  /* step 3 · review */
  rf(v){S.rf=v;render();},
- fix(v){const[id,o]=v.split(':');const r=S.up.find(x=>x.id===id);if(r.issue.k==='price')r.p=+o;if(r.issue.k==='hsn'){r.hsn='5309';}r.ok=true;render();},
- addReady(){const{ready}=upStats();ready.forEach(r=>{const{issue,ok,...rest}=r;addToCat({...rest,id:'c'+(++S.uid),src:'file'},true);});
+ fix(v){const[id,o]=v.split(':');const r=S.up.find(x=>x.id===id);if(r.issue.k==='moq')r.moq=o;if(r.issue.k==='hsn'){r.hsn='5309';}r.ok=true;r.sel=true;render();},
+ upSel(v){const r=S.up.find(x=>x.id===v);if(r&&!(r.issue&&!r.ok))r.sel=!r.sel;render();},
+ upSelAll(){const pk=S.up.filter(r=>!r.merged&&!(r.issue&&!r.ok)),on=!pk.every(r=>r.sel);pk.forEach(r=>r.sel=on);render();},
+ upSelG(g){const pk=S.up.filter(r=>!r.merged&&!(r.issue&&!r.ok)&&(g==='look'?!!r.issue:!r.issue&&r.g===g)),on=!pk.every(r=>r.sel);pk.forEach(r=>r.sel=on);render();},
+ upEdit(v){const r=S.up.find(x=>x.id===v);S.sheet={mode:'upedit',id:v,d:{n:r.n,p:'',u:r.u,moq:r.moq||'',d:r.d||'',hsn:r.hsn||'',ph:r.ph,pos:r.pos||'center'}};render();},
+ addReady(){const ready=S.up.filter(r=>!r.merged&&r.sel&&!(r.issue&&!r.ok));if(!ready.length)return;ready.forEach(r=>{const{issue,ok,sel,pg,...rest}=r;addToCat({...rest,id:'c'+(++S.uid),src:'file'},true);});
   S.up=S.up.filter(r=>r.issue&&!r.ok);S.upAdded=true;S.s3v='table';S.tab='products';S.filter='all';S.sel.clear();
   toast(`${I('check',14,'color:#047857')}Added ${ready.length} products to your catalogue`);render();const sc=app.querySelector('.pscroll');if(sc)sc.scrollTop=0;},
  /* step 3 · table */
