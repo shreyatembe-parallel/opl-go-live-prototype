@@ -150,8 +150,15 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .pbody{display:flex;gap:41px;margin-top:40px;align-items:flex-start}
 .srch{position:relative}.srch .si{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink3);display:flex}.srch .in{padding-left:36px}
 .srch .sx{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--ink3)}.srch .sx:hover{background:var(--soft)}
-.pk-sel{margin:-2px 0 14px}.pk-cloud .lbl2{margin:16px 0 10px}.pk-none{margin:0 0 10px;font-size:13px;color:var(--ink3)}
-.chip.sug{color:var(--ink)}.chip.sug svg{color:var(--ink3)}.chip .cc{font-size:11.5px;font-weight:500;color:var(--ink3);margin-left:2px}.chip.on .cc{color:inherit;opacity:.7}
+.tokwrap{position:relative}
+.tokf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:44px;padding:6px 10px;border:1px solid var(--line2);border-radius:12px;background:#fff;cursor:text;transition:border-color .15s,box-shadow .15s}
+.tokf:focus-within{border-color:var(--pri);box-shadow:0 0 0 3px var(--pc)}
+.tokf input{flex:1;min-width:160px;border:0;outline:0;background:transparent;font:400 14px/20px var(--ui);color:var(--ink);padding:4px 2px}
+.tokf input::placeholder{color:var(--ink3)}
+.tok{display:inline-flex;align-items:center;gap:2px;height:28px;padding:0 4px 0 10px;border-radius:8px;background:var(--pc);color:var(--onpc);font:500 13px/18px var(--ui)}
+.tok button{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:inherit;opacity:.7}.tok button:hover{opacity:1;background:rgba(0,0,0,.06)}
+.tokwrap .pk-dd{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;margin:0}
+.pk-cloud .lbl2{margin:16px 0 10px}.chip.sug{color:var(--ink)}.chip.sug svg{color:var(--ink3)}
 .sdd{margin-top:8px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--card);padding:4px;max-height:300px;overflow:auto}
 .sdr{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:8px;text-align:left}.sdr:hover{background:var(--soft)}
 .sdt{flex:1;display:flex;flex-direction:column}.sdt b{font:600 13.5px/18px var(--ui)}.sdt small{font-size:11.5px;color:var(--ink3)}
@@ -1113,24 +1120,23 @@ function skipModal(){if(!S.skipAsk)return'';return`<div class="scrim"><div class
  <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btnS" data-act="skipYes">Skip for now</button><button class="btnP" data-act="skipNo">Add products</button></div></div></div>`;}
 
 /* ---------- step 4 ---------- */
-function pickBox(key,ph,pool,arr,tog,pick,code){const q=S[key].trim(),ql=q.toLowerCase();
- const all=arr.map((b,k)=>[b,k]),idx=n=>arr.findIndex(b=>b.n.toLowerCase()===n.toLowerCase());
- const chip=(n,on,attrs,sub)=>`<button class="chip ${on?'on':'sug'}" role="checkbox" aria-checked="${on}" ${attrs}>${I(on?'check':'plus',12)}${esc(n)}${sub?`<span class="cc">${sub}</span>`:''}</button>`;
- const sel=all.filter(([b])=>b.on);
- let head,cloud='',empty='';
- if(!q){head='Common for weaving units';cloud=all.filter(([b])=>b.k).map(([b,k])=>chip(b.n,!!b.on,`data-act="${tog}" data-v="${k}"`)).join('');}
- else{const toks=ql.split(/\s+/).filter(Boolean).map(t=>t.length>3&&t.endsWith('s')?t.slice(0,-1):t);
-  const hay=([n,c,cat,kw])=>(n+' '+c+' '+(cat||'')+' '+(kw||'')).toLowerCase();
-  const hits=pool.filter(p=>toks.every(t=>hay(p).includes(t))).sort((a,b)=>(b[0].toLowerCase().startsWith(ql))-(a[0].toLowerCase().startsWith(ql))).slice(0,10);
-  const mine=all.filter(([b])=>!pool.some(p=>p[0].toLowerCase()===b.n.toLowerCase())&&toks.every(t=>b.n.toLowerCase().includes(t)));
-  head=`Matches for “${esc(q)}”`;
-  cloud=mine.map(([b,k])=>chip(b.n,!!b.on,`data-act="${tog}" data-v="${k}"`)).join('')+hits.map(([n,c])=>{const k=idx(n),on=k>-1&&!!arr[k].on;return chip(n,on,on?`data-act="${tog}" data-v="${k}"`:`data-act="${pick}" data-v="${esc(n)}|${c}"`,`${code} ${c}`);}).join('');
-  const numeric=/^\d+$/.test(q),exact=hits.some(([n])=>n.toLowerCase()===ql)||mine.some(([b])=>b.n.toLowerCase()===ql);
-  if(!hits.length&&!mine.length)empty=`<p class="pk-none">No match for “${esc(q)}”.${numeric?' Try a name or a keyword.':''}</p>`;
-  if(!numeric&&!exact&&!hits.length&&!mine.length)cloud+=`<button class="chip add" data-act="${pick}" data-v="${esc(q)}|">${I('plus',12)}Add “${esc(q)}”</button>`;}
- return`${sel.length?`<div class="chips pk-sel" aria-label="Added">${sel.map(([b,k])=>`<button class="chip on" data-act="${tog}" data-v="${k}" aria-label="Remove ${esc(b.n)}">${esc(b.n)}${I('x',12)}</button>`).join('')}</div>`:''}
- <div class="srch"><span class="si">${I('search',15)}</span><input class="in" id="${key}" data-in="${key}" value="${esc(S[key])}" placeholder="${ph}" autocomplete="off" aria-label="${ph}">${q?`<button class="sx" data-act="srchClear" data-v="${key}" aria-label="Clear search">${I('x',14)}</button>`:''}</div>
- <div class="pk-cloud"><div class="lbl2">${head}</div>${empty}${cloud?`<div class="chips">${cloud}</div>`:''}</div>`;}
+function pickBox(key,ph,pool,arr,tog,pick,code,sugLbl){const q=S[key].trim(),ql=q.toLowerCase();
+ const all=arr.map((b,k)=>[b,k]),sel=all.filter(([b])=>b.on),got=new Set(sel.map(([b])=>b.n.toLowerCase()));
+ const toks=ql.split(/\s+/).filter(Boolean).map(t=>t.length>3&&t.endsWith('s')?t.slice(0,-1):t);
+ const hay=([n,c,cat,kw])=>(n+' '+c+' '+(cat||'')+' '+(kw||'')).toLowerCase();
+ let dd='';
+ if(q&&S.pkOpen===key){
+  const hits=pool.filter(p=>!got.has(p[0].toLowerCase())&&toks.every(t=>hay(p).includes(t))).sort((a,b)=>(b[0].toLowerCase().startsWith(ql))-(a[0].toLowerCase().startsWith(ql))).slice(0,6);
+  const mine=all.filter(([b])=>!b.on&&!pool.some(p=>p[0].toLowerCase()===b.n.toLowerCase())&&toks.every(t=>b.n.toLowerCase().includes(t)));
+  const numeric=/^\d+$/.test(q),exact=got.has(ql)||hits.some(([n])=>n.toLowerCase()===ql)||mine.some(([b])=>b.n.toLowerCase()===ql);
+  const rows=mine.map(([b,k])=>`<button class="sdr" role="option" data-act="${tog}" data-v="${k}"><span class="sdt"><b>${esc(b.n)}</b><small>Added by you</small></span></button>`).join('')
+   +hits.map(([n,c,cat])=>`<button class="sdr" role="option" data-act="${pick}" data-v="${esc(n)}|${c}"><span class="sdt"><b>${esc(n)}</b><small>${esc(cat||'')}${cat?' · ':''}${code} ${c}</small></span></button>`).join('');
+  const own=!numeric&&!exact&&!hits.length&&!mine.length?`<button class="sdr own" data-act="${pick}" data-v="${esc(q)}|">${I('plus',14)}<span>Add “${esc(q)}”</span></button>`:'';
+  dd=`<div class="sdd pk-dd" role="listbox">${rows||`<p class="sdn">No match for “${esc(q)}”.${numeric?' Try a name or a keyword.':''}</p>`}${own}</div>`;}
+ const sug=all.filter(([b])=>b.k&&!b.on).map(([b,k])=>`<button class="chip sug" data-act="${tog}" data-v="${k}">${esc(b.n)}${I('plus',12)}</button>`)
+  .concat(pool.filter(p=>!got.has(p[0].toLowerCase())&&!arr.some(b=>b.k&&b.n.toLowerCase()===p[0].toLowerCase())).map(([n,c])=>`<button class="chip sug" data-act="${pick}" data-v="${esc(n)}|${c}">${esc(n)}${I('plus',12)}</button>`)).slice(0,6);
+ return`<div class="tokwrap"><label class="tokf" for="${key}">${sel.map(([b,k])=>`<span class="tok">${esc(b.n)}<button data-act="${tog}" data-v="${k}" aria-label="Remove ${esc(b.n)}">${I('x',12)}</button></span>`).join('')}<input id="${key}" data-in="${key}" value="${esc(S[key])}" placeholder="${sel.length?'Add more':ph}" autocomplete="off" aria-label="${ph}"></label>${dd}</div>
+ ${sug.length?`<div class="pk-cloud"><div class="lbl2">${sugLbl}</div><div class="chips">${sug.join('')}</div></div>`:''}`;}
 function srch(key,ph,pool,have,act,code,tries){const q=S[key].trim(),ql=q.toLowerCase(),got=new Set(have.map(x=>x.n.toLowerCase()));
  const toks=ql.split(/\s+/).filter(Boolean).map(t=>t.length>3&&t.endsWith('s')?t.slice(0,-1):t);
  const hay=([n,c,cat,kw])=>(n+' '+c+' '+(cat||'')+' '+(kw||'')).toLowerCase();
@@ -1144,8 +1150,8 @@ function s4(){const i=S.intent;
  const picks=(arr,act)=>{const on=arr.map((b,k)=>[b,k]).filter(([b])=>b.on&&!b.k);return on.length?`<div class="chips">${on.map(([b,k])=>`<button class="chip on" data-act="${act}" data-v="${k}" aria-label="Remove ${esc(b.n)}">${esc(b.n)}${I('x',12)}</button>`).join('')}</div>`:'';};
  const togg=(arr,act)=>{const com=arr.map((b,k)=>[b,k]).filter(([b])=>b.k);return com.length?`<div><div class="lbl2" style="margin:0 0 8px">Common for weaving units</div><div class="chips">${com.map(([b,k])=>`<button class="chip ${b.on?'on':'add'}" role="checkbox" aria-checked="${!!b.on}" data-act="${act}" data-v="${k}">${I(b.on?'check':'plus',13)}${esc(b.n)}</button>`).join('')}</div></div>`:'';};
  const body=`<div class="pbody"><div class="form" style="width:100%">
-  ${i.suppliers?`<section class="card sec" id="sec-buy" data-sec><div class="sgr"><div class="sech"><h3>Products you buy</h3><span class="hint2">Optional</span></div>${pickBox('qb','Search by keyword, product name or HSN code',BUY_POOL,S.buys,'buyT','buyPick','HSN')}</div>${radios('buy')}</section>`:''}
-  ${i.hire?`<section class="card sec" id="sec-need" data-sec><div class="sgr"><div class="sech"><h3>Services you need</h3><span class="hint2">Optional</span></div>${pickBox('qn','Search by keyword, service or SAC code',NEED_POOL,S.needs,'needT','needPick','SAC')}</div></section>`:''}</div></div>`;
+  ${i.suppliers?`<section class="card sec" id="sec-buy" data-sec><div class="sgr"><div class="sech"><h3>Products you buy</h3><span class="hint2">Optional</span></div>${pickBox('qb','Search by keyword, product name or HSN code',BUY_POOL,S.buys,'buyT','buyPick','HSN','Suggested for weaving units')}</div>${radios('buy')}</section>`:''}
+  ${i.hire?`<section class="card sec" id="sec-need" data-sec><div class="sgr"><div class="sech"><h3>Services you need</h3><span class="hint2">Optional</span></div>${pickBox('qn','Search by keyword, service or SAC code',NEED_POOL,S.needs,'needT','needPick','SAC','Suggested for weaving units')}</div></section>`:''}</div></div>`;
  return shell('s4','What you buy','Tell us what you buy and the services you need. We\'ll suggest suppliers once you\'re live.',body,skipCont('s4'));}
 
 /* ---------- step 5 · who sees what ---------- */
@@ -1364,15 +1370,17 @@ const A={
  shareWa(){toast('Opens WhatsApp with your invite link');render();},
  undo(){if(S.undo){S.undo();S.undo=null;}S.toast=null;render();},
  /* step 4 */
- buyT(v){S.buys[+v].on=!S.buys[+v].on;render();},needT(v){S.needs[+v].on=!S.needs[+v].on;render();},
- buyMore(){S.addBuy=true;render();},srchClear(k){S[k]='';render();const n=document.getElementById(k);if(n)n.focus();},buyPick(v){let[n,c]=v.split('|');n=n.charAt(0).toUpperCase()+n.slice(1);const ex=S.buys.find(b=>b.n.toLowerCase()===n.toLowerCase());if(ex){ex.on=true;render();return;}S.buys.push({n,ev:c?'HSN '+c:'Added by you',on:true});if(!c)S.qb='';render();},needPick(v){let[n,c]=v.split('|');n=n.charAt(0).toUpperCase()+n.slice(1);const ex=S.needs.find(b=>b.n.toLowerCase()===n.toLowerCase());if(ex){ex.on=true;render();return;}S.needs.push({n,ev:c?'SAC '+c:'Added by you',on:true});if(!c)S.qn='';render();},buyAdd(v){S.buys.push({n:v,ev:'Added by you',on:true});S.addBuy=false;render();},
+ buyT(v,t){S.buys[+v].on=!S.buys[+v].on;if(t&&t.closest('.pk-dd'))pkDone('qb');else render();},needT(v,t){S.needs[+v].on=!S.needs[+v].on;if(t&&t.closest('.pk-dd'))pkDone('qn');else render();},
+ buyMore(){S.addBuy=true;render();},srchClear(k){S[k]='';render();const n=document.getElementById(k);if(n)n.focus();},buyPick(v){let[n,c]=v.split('|');n=n.charAt(0).toUpperCase()+n.slice(1);const ex=S.buys.find(b=>b.n.toLowerCase()===n.toLowerCase());if(ex)ex.on=true;else S.buys.push({n,ev:c?'HSN '+c:'Added by you',on:true});pkDone('qb');},needPick(v){let[n,c]=v.split('|');n=n.charAt(0).toUpperCase()+n.slice(1);const ex=S.needs.find(b=>b.n.toLowerCase()===n.toLowerCase());if(ex)ex.on=true;else S.needs.push({n,ev:c?'SAC '+c:'Added by you',on:true});pkDone('qn');},buyAdd(v){S.buys.push({n:v,ev:'Added by you',on:true});S.addBuy=false;render();},
  wantBuy(){S.intent.suppliers=true;S.done.s4=false;go('s4');},
 };
+function pkDone(k){S[k]='';S.pkOpen=k;render();const n=document.getElementById(k);if(n)n.focus();}
 function syncAbout(){const p=document.getElementById('pabout');if(p)p.textContent=S.about;const c=document.getElementById('cc');if(c&&!S.listening)c.textContent=S.about.length+' / 300';}
 function stopMic(){clearTimeout(S.mt);if(!S.listening)return;S.listening=false;if(S.about.length+MIC_TEXT.length<=300)S.about+=MIC_TEXT;render();}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
+ if(S.pkOpen&&!e.target.closest('.tokwrap')){S.pkOpen=null;if(!e.target.closest('[data-act]'))render();}
  const t=e.target.closest('[data-act]');
  if(t){const a=t.dataset.act;if(A[a]){if(t.tagName!=='INPUT')e.preventDefault();A[a](t.dataset.v,t,e);}return;}
  const sx=e.target.closest('[data-sec]');if(sx)setSec(sx.id);
@@ -1380,12 +1388,15 @@ document.addEventListener('click',e=>{
   if(S.menu||S.pop){S.menu=null;S.pop=null;render();return;}flash();}
 });
 document.addEventListener('focusin',e=>{const sx=e.target.closest&&e.target.closest('[data-sec]');if(sx)setSec(sx.id);});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(S.sheet){S.sheet=null;render();}else if(S.skipAsk){S.skipAsk=false;render();}else if(S.logoFlow){A.logoClose();}else if(S.menu||S.pop){S.menu=null;S.pop=null;render();}});
+document.addEventListener('keydown',e=>{const pk=e.target.dataset&&e.target.dataset.in;
+ if((pk==='qb'||pk==='qn')&&e.key==='Backspace'&&!e.target.value){const arr=pk==='qb'?S.buys:S.needs,l=[...arr].reverse().find(b=>b.on);if(l){l.on=false;render();const n=document.getElementById(pk);if(n)n.focus();}return;}
+ if((pk==='qb'||pk==='qn')&&e.key==='Enter'){const f=document.querySelector('.pk-dd .sdr');if(f){e.preventDefault();f.click();}return;}
+ if(e.key!=='Escape')return;if(S.pkOpen){S.pkOpen=null;render();return;}if(S.sheet){S.sheet=null;render();}else if(S.skipAsk){S.skipAsk=false;render();}else if(S.logoFlow){A.logoClose();}else if(S.menu||S.pop){S.menu=null;S.pop=null;render();}});
 document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.sh&&S.sheet){S.sheet.d[t.dataset.sh]=t.value;if(t.dataset.sh==='n'&&S.sheet.err&&t.value.trim()){S.sheet.err=false;t.classList.remove('bad');const er=t.parentNode.querySelector('.err');if(er)er.remove();}return;}
  const k=t.dataset.in;if(!k)return;
  if(k==='about'){S.about=t.value;syncAbout();}
- if(['qb','qn','qs','stQ'].includes(k)){S[k]=t.value;const pos=t.selectionStart;render();const n=document.getElementById(k);if(n){n.focus();n.setSelectionRange(pos,pos);}return;}
+ if(['qb','qn','qs','stQ'].includes(k)){S[k]=t.value;if(k==='qb'||k==='qn')S.pkOpen=k;const pos=t.selectionStart;render();const n=document.getElementById(k);if(n){n.focus();n.setSelectionRange(pos,pos);}return;}
  if(k==='q'){S.q=t.value;const pos=t.selectionStart;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(pos,pos);}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.sh&&S.sheet)S.sheet.d[t.dataset.sh]=t.value;});
 function flash(){const s=+document.getElementById('stage').dataset.s||1,ar=app.getBoundingClientRect();let h=document.querySelector('.hint');if(h)h.remove();h=document.createElement('div');h.className='hint';
