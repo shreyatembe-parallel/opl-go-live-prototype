@@ -768,7 +768,7 @@ function fresh(){return{
  cat:[],sug:JSON.parse(JSON.stringify(SUG0)),up:[],upAdded:false,s3v:'entry',rf:'look',file:'',sheet:null,filter:'all',sel:new Set(),coll:{},view:'list',tab:'products',q:'',pop:null,edit:null,menu:null,
  svc:JSON.parse(JSON.stringify(SERV0)),aServ:['Job work','Sampling'],
  cStage:'idle',cPct:0,skipAsk:false,
- buys:JSON.parse(JSON.stringify(BUYS0)),needs:JSON.parse(JSON.stringify(NEEDS0)),addBuy:false,qb:'',qn:'',qs:'',
+ buys:JSON.parse(JSON.stringify(BUYS0)),needs:NEEDS0.map(x=>({...x,k:1})),addBuy:false,qb:'',qn:'',qs:'',
  toast:null};}
 let S=fresh();
 
@@ -1104,12 +1104,12 @@ function srch(key,ph,pool,have,act,code){const q=S[key].trim(),ql=q.toLowerCase(
  const exact=/^\d+$/.test(q)||pool.some(([n])=>n.toLowerCase()===ql)||got.has(ql);
  return`<div class="srch"><span class="si">${I('search',15)}</span><input class="in" id="${key}" data-in="${key}" value="${esc(S[key])}" placeholder="${ph}" autocomplete="off" aria-label="${ph}"></div>
  ${q?`<div class="sres">${hits.map(([n,c])=>`<button class="chip add" data-act="${act}" data-v="${esc(n)}|${c}">${I('plus',13)}${esc(n)}<small>${code} ${c}</small></button>`).join('')}${exact?'':`<button class="chip add" data-act="${act}" data-v="${esc(q)}|">${I('plus',13)}Add “${esc(q)}”</button>`}</div>`:''}`;}
-function s4(){const i=S.intent,bOn=S.buys.filter(b=>b.on),nOn=S.needs.filter(b=>b.on);
- const list=(arr,key)=>arr.map((b,k)=>`<button class="ck" role="checkbox" aria-checked="${b.on}" data-act="${key}" data-v="${k}"><span class="cb ${b.on?'on':''}">${b.on?I('check',11):''}</span><span><b>${esc(b.n)}</b><small>${b.ev}</small></span></button>`).join('');
- const body=`<div class="pbody"><div class="form">
-  ${i.suppliers?`<section class="card sec" id="sec-buy" data-sec><div class="sgr"><div class="sech"><h3>What you buy</h3><span class="hint2">Optional</span></div>${srch('qb','Search by product name or HSN code',BUY_POOL,S.buys,'buyPick','HSN')}<div><div class="lbl2">Common for weaving units</div>${list(S.buys,'buyT')}</div></div>${radios('buy')}</section>`:''}
-  ${i.hire?`<section class="card sec" id="sec-need" data-sec><div class="sgr"><div class="sech"><h3>Services you need</h3><span class="hint2">Optional</span></div>${srch('qn','Search services by name or SAC code',NEED_POOL,S.needs,'needPick','SAC')}<div class="chips">${S.needs.map((b,k)=>`<button class="chip ${b.on?'on':''}" aria-pressed="${b.on}" data-act="needT" data-v="${k}">${b.on?I('check',12):''}${esc(b.n)}</button>`).join('')}</div></div></section>`:''}</div>
- ${profCard('Weaving of textiles · Surat, Gujarat',`<div class="pv">${i.suppliers?`<h5>Buys</h5><div class="tg">${bOn.length?bOn.map(b=>`<span class="tagg">${esc(b.n)}</span>`).join(''):'<span class="hint2">Nothing picked yet</span>'}</div>`:''}${i.hire?`<h5>Needs</h5><div class="tg">${nOn.length?nOn.map(b=>`<span class="tagg">${esc(b.n)}</span>`).join(''):'<span class="hint2">Nothing picked yet</span>'}</div>`:''}<p class="hint2" style="margin:14px 0 0">We use this to suggest suppliers in Discovery Hub. ${S.vis.buy==='public'?'Anyone can see it on your listing.':S.vis.buy==='conn'?'Only your connections see it on your listing.':'It is not shown on your listing.'}</p></div>`)}</div>`;
+function s4(){const i=S.intent;
+ const picks=(arr,act,empty)=>{const on=arr.map((b,k)=>[b,k]).filter(([b])=>b.on);return on.length?`<div class="chips">${on.map(([b,k])=>`<button class="chip on" data-act="${act}" data-v="${k}" aria-label="Remove ${esc(b.n)}">${esc(b.n)}${I('x',12)}</button>`).join('')}</div>`:`<p class="hint2" style="margin:0">${empty}</p>`;};
+ const sugg=(arr,act)=>{const off=arr.map((b,k)=>[b,k]).filter(([b])=>!b.on&&b.k);return off.length?`<div><div class="lbl2" style="margin:0 0 8px">Common for weaving units</div><div class="chips">${off.map(([b,k])=>`<button class="chip add" data-act="${act}" data-v="${k}">${I('plus',13)}${esc(b.n)}</button>`).join('')}</div></div>`:'';};
+ const body=`<div class="pbody"><div class="form" style="width:100%">
+  ${i.suppliers?`<section class="card sec" id="sec-buy" data-sec><div class="sgr"><div class="sech"><h3>What you buy</h3><span class="hint2">Optional</span></div>${srch('qb','Search by product name or HSN code',BUY_POOL,S.buys.filter(b=>b.on||b.k),'buyPick','HSN')}${picks(S.buys,'buyT','Nothing added yet. Search above, or pick from the common ones below.')}${sugg(S.buys,'buyT')}</div>${radios('buy')}</section>`:''}
+  ${i.hire?`<section class="card sec" id="sec-need" data-sec><div class="sgr"><div class="sech"><h3>Services you need</h3><span class="hint2">Optional</span></div>${srch('qn','Search services by name or SAC code',NEED_POOL,S.needs.filter(b=>b.on||b.k),'needPick','SAC')}${picks(S.needs,'needT','Nothing added yet. Search above, or pick from the common ones below.')}${sugg(S.needs,'needT')}</div></section>`:''}</div></div>`;
  return shell('s4','What you buy','Tell us what you buy and the services you need. We\'ll suggest suppliers once you\'re live.',body,skipCont('s4'));}
 
 /* ---------- step 5 · who sees what ---------- */
