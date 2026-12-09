@@ -1435,10 +1435,25 @@ textarea,input{caret-color:var(--pri)}
 .ms-lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ms-lg::after{content:'';position:absolute;inset:0;border:3px solid #F9EDCE;border-radius:50%}
 
+.s5g{margin:12px 0 0}.s5g:first-child{margin-top:0}
+.s5h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.s5t{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.s5p{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 6px;border-radius:999px;font:500 14px/20px var(--ui);white-space:nowrap}
+.s5p.bmr{background:#ECFDF5;color:#065F46}
+.s5p.bmr i{font-style:normal;width:20px;height:22px;display:grid;place-items:center;background:#065F46;color:#fff;font:500 11px/1 var(--ui);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.s5p.gold{background:#FEF3C7;color:#92400E;padding-left:10px}
+.s5p.gold svg{color:#D97706}
+.s5l{padding:4px 20px}
+.s5r{display:flex;align-items:center;gap:20px;padding:16px 0}
+.s5r+.s5r{border-top:1px solid var(--line)}
+.s5rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.s5rt b{font:500 14px/20px var(--ui);color:var(--ink)}
+.s5rt span{font:400 12px/16px var(--ui);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s5r .radios{flex:none}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
-<option value="hub">Discovery Hub · first visit</option><option value="gate">Go-live gate</option><option value="s1">1 · Business details</option><option value="s2">2 · Locations</option><option value="s3">3 · Products &amp; services</option><option value="s4">4 · What you buy</option><option value="s5">5 · Trust and credentials</option><option value="live">You're live</option><option value="repeat">Discovery Hub · repeat visit</option><option value="mybiz">My business</option><option value="mybizEdit">My business · edit</option><option value="bizSundar">Business profile · buyer/seller</option><option value="bizPatel">Business profile · service</option><option value="network">My network</option><option value="messages">Messages</option></select>
+<option value="hub">Discovery Hub · first visit</option><option value="gate">Go-live gate</option><option value="s1">1 · Business details</option><option value="s2">2 · Locations</option><option value="s3">3 · Products &amp; services</option><option value="s4">4 · What you buy</option><option value="s5">5 · Review privacy and visibility</option><option value="live">You're live</option><option value="repeat">Discovery Hub · repeat visit</option><option value="mybiz">My business</option><option value="mybizEdit">My business · edit</option><option value="bizSundar">Business profile · buyer/seller</option><option value="bizPatel">Business profile · service</option><option value="network">My network</option><option value="messages">Messages</option></select>
 <span class="sp"></span><span class="lbl">Side rail</span><div class="seg" id="railSw" role="group" aria-label="Side rail"><button data-v="sky">V1 · Sky</button><button data-v="plain">V2 · Plain</button></div><span class="lbl">Trust</span><div class="seg" id="trustSw" role="group" aria-label="Where trust and credentials sit"><button data-v="s5">Step 5</button><button data-v="s1">In step 1</button></div>
 
 <button class="pbtn" id="restart">Restart</button><button class="pbtn" id="nbtn">Notes</button></div>
@@ -1571,7 +1586,7 @@ function fresh(){return{
 let S=fresh();
 
 /* ---------- flow ---------- */
-function flow(){return[{k:'s1',t:'Business details'},{k:'s2',t:'Locations'},{k:'s3',t:'Products & services'},{k:'s4',t:'What you buy'},...(S.trustAt==='s1'?[]:[{k:'s5',t:'Trust and credentials'}])];}
+function flow(){return[{k:'s1',t:'Business details'},{k:'s2',t:'Locations'},{k:'s3',t:'Products & services'},{k:'s4',t:'What you buy'},...(S.trustAt==='s1'?[]:[{k:'s5',t:'Review privacy and visibility'}])];}
 function nextOf(k){const f=flow(),i=f.findIndex(x=>x.k===k);return f[i+1]?f[i+1].k:'live';}
 function prevOf(k){const f=flow(),i=f.findIndex(x=>x.k===k);return i>0?f[i-1].k:'hub';}
 const prodCount=()=>S.gst?SUG0.length:0;
@@ -1729,7 +1744,7 @@ function gateLeft(liveMode){if(!liveMode)return`<div class="gl sky" style="backg
  <div class="float" style="left:186px;top:438px"><span class="av"><img src="${IMG.av1}"></span>Send Quotation ${I('send',14)}</div>
  <div class="float" style="left:18px;top:500px"><span class="av"><img src="${IMG.av3}"></span>Request Catalog ${I('image',14)}</div></div>`;}
 function gate(){const f=flow();
- const meta={s1:'Filled in from OPL',s2:'Filled in from GST',s3:'Optional',s4:'Optional',s5:'BMR, badge and certificates'};const pre=x=>S.done[x.k]||x.k==='s1'||x.k==='s2';
+ const meta={s1:'Filled in from OPL',s2:'Filled in from GST',s3:'Optional',s4:'Optional',s5:'Trust and who sees what'};const pre=x=>S.done[x.k]||x.k==='s1'||x.k==='s2';
  return`<div class="scrim"><div class="modal gate">${gateLeft()}<button class="xbtn" data-act="closeGate" aria-label="Close">${I('x',16)}</button>
  <div class="gr"><div class="gsub">Take your business live and get found by</div><div class="h" style="font-size:32px;line-height:40px;margin-top:2px">300+ garment makers</div>
   <div class="gdiv"></div>
@@ -1758,14 +1773,14 @@ function railSub(k,state){
  if(k==='s2')return state==='done'?`${S.places.filter(p=>p.on).length} places shown`:state==='cur'?'Pick what buyers see':'3 filled from your GST';
  if(k==='s3'){const n=S.cat.length;if(state==='done')return n?`${n} product${n>1?'s':''} listed`:'Skipped for now';if(state==='cur')return'Add what you sell';return S.gst?`${SUG0.length} products from your GST`:'Add your products';}
  if(k==='s4'){const n=S.buys.filter(b=>b.on).length+S.needs.filter(b=>b.on).length;if(state==='done')return S.skipped4?'Skipped for now':`${n} picked`;if(state==='cur')return'Pick what you need';return'Optional';}
- if(k==='s5')return'BMR, badge and certificates';
+ if(k==='s5')return'Trust and who sees what';
  return'';}
 function sections(k){
  if(k==='s1')return[['sec-contacts','Contacts'],['sec-about','About your business'],...(S.trustAt==='s1'?[['sec-bmr','BMR score'],['sec-badge','OPL badge'],['sec-certs','Certificates']]:[])];
  if(k==='s2')return[['sec-places','Places of business'],['sec-sell','Where you sell']];
  if(k==='s3'){if(!S.intent.buyers)return[];if(S.s3v==='table')return[['tab:products','Products'],['tab:services','Services']];if(S.s3v==='review')return[];
   const a=[['sec-add','Add products']];if(S.gst&&S.sug.length)a.push(['sec-gst','Found from your GST']);if(S.cat.length)a.push(['sec-cat','In your catalogue']);return a;}
- if(k==='s5')return[['sec-bmr','BMR score'],['sec-badge','OPL badge'],['sec-certs','Certificates']];
+ if(k==='s5')return[['sec-trust','Trust & credentials'],['sec-listing','Your listing']];
  if(k==='s4'){const a=[];if(S.intent.suppliers)a.push(['sec-buy','Products you buy']);if(S.intent.hire)a.push(['sec-need','Services you need']);return a;}
  return[];}
 function curSec(list){if(!list.length)return null;if(S.screen==='s3'&&S.s3v==='table')return'tab:'+S.tab;return list.some(x=>x[0]===S.sec)?S.sec:list[0][0];}
@@ -2006,11 +2021,30 @@ function trustCards(){const v=S.vis,cs=S.certs,rv=!S.badgeSeen;S.badgeSeen=true;
    ${radios('certs')}</section>`;}
 function trustPreview(){const v=S.vis,cs=S.certs;
  const lock=(ic,t)=>`<span class="pvlock">${I(ic,12)}${t}</span>`;
- return`<div class="pvb"><h5>Badge</h5>${v.badges==='public'?`<span class="tier sm">${I('shield',12)}Silver</span>`:v.badges==='conn'?lock('lock','Connections only'):lock('lock','Hidden')}</div>
+ return`<div class="pvb"><h5>Badge</h5>${v.badges==='public'?`<span class="tier sm">${I('shield',12)}${S.trustAt==='s1'?'Silver':'Gold'}</span>`:v.badges==='conn'?lock('lock','Connections only'):v.badges==='req'?lock('clock','On request'):lock('lock','Hidden')}</div>
   <div class="pvb"><h5>BMR score</h5>${v.bmr==='public'?`<span class="pvl">${I('bmr',12)}2 · Excellent</span>`:v.bmr==='req'?lock('clock','On request'):lock('lock','Connections only')}</div>
   <div class="pvb"><h5>Certificates and licences</h5>${!cs.length?'<span class="pvl" style="color:var(--ink3)">None yet</span>':v.certs==='public'?cs.map(x=>`<span class="pvl">${I('file',12)}${esc(x.n)}</span>`).join(''):lock('lock',v.certs==='conn'?'Connections only':'Hidden')}</div>`;}
-function s5(){const body=`<div class="pbody"><div class="form">${trustCards()}</div>${profCard('Weaving of textiles · Surat, Gujarat',trustPreview())}</div>`;
- return shell('s5','Trust and credentials','Show other businesses they can rely on you. Choose who sees your score and badge, and add any certificates.',body,null,'You can change all of this later from My business.');}
+function s5Cards(){const v=S.vis,cs=S.certs,c0=S.contacts[0]||{n:'',ph:''};
+ const rq=[['public','Public'],['conn','Connections only'],['req','On request']];
+ const bare=k=>radios(k).replace('<span class="lead">Who can see this</span>','');
+ const rows=[['contacts','Contacts',`${esc(c0.n)} · ${esc(c0.ph)}${S.contacts.length>1?` +${S.contacts.length-1} more`:''}`],
+  ['about','About your business','We make cotton poplin and shirting at our unit in Surat, Gujarat.'],
+  ['places','Locations','2 places · sells in 4 states'],
+  ['catalogue','Products &amp; services','28 products in your catalogue'],
+  ['buy','What you buy','4 products · 2 services']];
+ return`<div class="grph s5g" id="sec-trust" data-sec><h3>Trust &amp; credentials</h3></div>
+  <section class="card sec"><div class="s5h"><div class="s5t"><h3>Your BMR score</h3><span class="s5p bmr"><i>2</i>Excellent</span></div><span class="hint2">Updated 25 Sep 2026</span></div>
+   <div class="sgr12">${radios('bmr',rq)}${v.bmr==='req'?`<p class="hint2" style="margin:0">Businesses ask to see it, and you approve each request.</p>`:''}</div></section>
+  <section class="card sec"><div class="s5h"><div class="s5t"><h3>Customer Concentration Badge</h3><span class="s5p gold">${I('shield',14)}Gold</span></div><span class="hint2">Updated 25 Sep 2026</span></div>
+   ${radios('badges',rq)}</section>
+  <section class="card sec" id="sec-certs"><div class="sgr"><div class="sech"><h3>Certificates and licences</h3><span class="hint2">Optional</span></div>
+   <div class="sgr12">${cs.map((x,i)=>`<div class="ct"><span class="pt on">${I('file',16)}</span><div class="ctx"><div class="ctn"><b>${esc(x.n)}</b></div><div class="ctp">${esc(x.v)}</div></div><button class="ibtn gi" data-act="certRm" data-v="${i}" aria-label="Remove ${esc(x.n)}">${I('trash',15)}</button></div>`).join('')}
+   ${cs.length<CERT_SAMPLE.length?`<button class="dash" data-act="certAdd">${I('upload',16)}Upload a certificate or licence</button><p class="hint2" style="margin:0">ISO, ZED, trade licence and others. PDF, JPG or PNG up to 5 MB.</p>`:''}</div></div>
+   ${radios('certs')}</section>
+  <div class="grph s5g" id="sec-listing" data-sec><h3>Your listing</h3></div>
+  <section class="card s5l">${rows.map(([k,t,d])=>`<div class="s5r"><div class="s5rt"><b>${t}</b><span>${d}</span></div>${bare(k)}</div>`).join('')}</section>`;}
+function s5(){const body=`<div class="pbody"><div class="form">${s5Cards()}</div>${profCard('Weaving of textiles · Surat, Gujarat',trustPreview())}</div>`;
+ return shell('s5','Review privacy and visibility','Choose what other businesses can see. You can change any of this later from My business.',body,`<button class="btnP" data-act="next" data-v="s5">Go live${I('chevR',16)}</button>`);}
 
 /* ---------- notes ---------- */
 function notesFor(){const k=S.screen;
@@ -2024,7 +2058,7 @@ function notesFor(){const k=S.screen;
   ['No prices in Phase 1 (OPL, 4 and 9 Dec): buyers ask for a quote instead.','How many products must be ready before a business can go live?','Do services sit on this page as a second section, or as their own step?']]
   :['3 · Services you offer','Owners add the services they offer and say how they charge.',['Switch services on or off.','Search for a service by name or SAC code, or add your own.'],[]],
  s4:['4 · What you buy','Optional for everyone. Nothing is read from GST. Owners search by name or HSN, or tick a common item. No match count here (8 Dec): suggestions show in Discovery Hub after going live.',['Search for yarn or 5205 and add a result.','Type something not in the list and add it as your own.','Skip goes live without it.'],['Should what a business buys ever show on its public listing?']],
- s5:['5 · Trust and credentials','No review step (9 Dec): each step already sets who sees its own part. This step keeps only what no other step covers: who sees the BMR score, whether the OPL badge shows, and certificates. BMR and the badge are two different things (client call, 18 Nov): BMR ranks 01 to 10, the badge is overall financial strength from the OPL BMR team. Both cards now share one layout: a tile with the visual and its scale, the value, one line on what it is, and who can see it. The badge appears for the first time here, so it is marked New and the medal fills in from grey once. Refs: Pinterest Gold Club member and Silver overall rating pins, and the Upwork Job Success Score. Use Trust in the top bar to compare it as its own step with it as part of step 1.',['Set BMR to On request.','Set the badge to No one. The preview updates.','Upload a certificate, then change who sees it.','Switch Trust to In step 1 to see the other option.'],['Own step or part of step 1?','What should the defaults be? Drafted: BMR Connections only, badge Public, certificates Connections only.','If Udyam has no Constitution or Sector, can the owner enter it, or is going live blocked?','Where do BMR requests land: My Network, notifications, or both?','Only Bronze, Silver and Gold for now. What does a business with no tier yet (or High Risk) see here?','Can the badge be Connections only, like BMR? Drafted with the same three choices for consistency.','Is Updated 25 Sep 2026 right for a new account, or does a first BMR take time to arrive?']],
+ s5:['5 · Review privacy and visibility','Matches Figma 534:3847 (9 Dec). Trust and credentials sit at the end: the BMR score, the Customer Concentration Badge and certificates. Below them, Your listing repeats the who-can-see choice for each earlier step as one last check before going live. The choices stay inline in each step too (9 Dec), and changing one here changes it there. BMR and the badge are two different things (client call, 18 Nov).',['Set BMR to On request.','Set the badge to No one. The preview updates.','Upload a certificate, then change who sees it.','Switch Trust to In step 1 to see the other option.'],['Own step or part of step 1?','What should the defaults be? Drafted: BMR Connections only, badge Public, certificates Connections only.','If Udyam has no Constitution or Sector, can the owner enter it, or is going live blocked?','Where do BMR requests land: My Network, notifications, or both?','Only Bronze, Silver and Gold for now. What does a business with no tier yet (or High Risk) see here?','Can the badge be Connections only, like BMR? Drafted with the same three choices for consistency.','Is Updated 25 Sep 2026 right for a new account, or does a first BMR take time to arrive?']],
  live:['You\'re live','No listing strength here (8 Dec). Profile completeness moves to My business, and the hub reminds owners about skipped steps later.',['“See your matches” opens the repeat visit.'],['What is the minimum needed to go live?']],
  repeat:['Discovery Hub · repeat visit','How the hub looks a few days after going live. The profile card now carries the logo and About from onboarding.',['Edit listing takes the owner back to Business details.'],[]]};
  return N[k];}
