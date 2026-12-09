@@ -1450,6 +1450,9 @@ textarea,input{caret-color:var(--pri)}
 .s5rt b{font:500 14px/20px var(--ui);color:var(--ink)}
 .s5rt span{font:400 12px/16px var(--ui);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s5r .radios{flex:none}
+.s5tr{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0}
+.s5p.mute{background:var(--soft);color:var(--ink2);padding-left:10px}
+.s5p.mute svg{color:var(--ink3)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
@@ -1800,12 +1803,12 @@ function radios(key,opts=[['public','Public'],['conn','Connections only'],['none
  return`<div class="radios" role="radiogroup" aria-label="Who can see this"><span class="lead">Who can see this</span>${opts.map(([v,l])=>`<label><input type="radio" name="${key}" data-act="vis" data-v="${key}:${v}" ${S.vis[key]===v?'checked':''}>${l}</label>`).join('')}</div>`;}
 
 /* profile preview, shared by steps 1 and 2 */
-function profCard(sub,inner){
+function profCard(sub,inner,cap){
  const L=S.logo;
  return`<div class="pwrap"><div class="pcard2"><div class="cov2" aria-hidden="true"><i class="glow"></i><img class="cl" src="${IMG.cloud}" alt="" style="width:560px;left:-120px;top:-40px"></div><span class="nl">Not live yet</span>
   <button class="pav2" data-act="logo" aria-label="${L?'Change your logo':'Add your logo'}" ${L?`style="background:url(${L.src}) ${L.x}% ${L.y}%/${L.z*100}% no-repeat #fff"`:''}>${L?'':'RF'}<span class="cam2">${I('camera',13)}</span></button>
   <div class="idn"><div class="nm">Ratan Fabrics Pvt. Ltd. ${vchk}</div><div class="ds">${sub}</div></div>${inner}</div>
-  <p class="cap">This is how buyers will see you once you go live.</p></div>`;}
+  <p class="cap">${cap||'This is how buyers will see you once you go live.'}</p></div>`;}
 function nudge(){if(!S.nudge)return'';return`<div class="card nudge2" role="dialog" aria-label="Add a logo"><div style="display:flex;gap:14px"><span class="pt on" style="width:44px;height:44px;border-radius:50%">${I('camera',18)}</span><div><b style="font:600 14px/20px var(--ui)">Add a logo before you go on?</b><p style="font:400 13px/18px var(--ui);color:var(--ink2);margin:4px 0 14px">A logo or shop photo helps buyers tell you apart in search. It takes a minute.</p>
  <div style="display:flex;gap:8px"><button class="btnP sm" data-act="logo">Add logo</button><button class="btnS sm" data-act="nudgeNo">Not now</button></div></div></div></div>`;}
 
@@ -2043,7 +2046,12 @@ function s5Cards(){const v=S.vis,cs=S.certs,c0=S.contacts[0]||{n:'',ph:''};
    ${radios('certs')}</section>
   <div class="grph s5g" id="sec-listing" data-sec><h3>Your listing</h3></div>
   <section class="card s5l">${rows.map(([k,t,d])=>`<div class="s5r"><div class="s5rt"><b>${t}</b><span>${d}</span></div>${bare(k)}</div>`).join('')}</section>`;}
-function s5(){const body=`<div class="pbody"><div class="form">${s5Cards()}</div>${profCard('Weaving of textiles · Surat, Gujarat',trustPreview())}</div>`;
+function s5Preview(){const v=S.vis,n=S.certs.length,see=x=>x==='public'||x==='conn';
+ const pills=[see(v.bmr)?`<span class="s5p bmr"><i>2</i>Excellent</span>`:v.bmr==='req'?`<span class="s5p mute">${I('clock',14)}BMR on request</span>`:'',
+  see(v.badges)?`<span class="s5p gold">${I('shield',14)}Gold</span>`:v.badges==='req'?`<span class="s5p mute">${I('clock',14)}Badge on request</span>`:'',
+  n&&see(v.certs)?`<span class="s5p mute">${I('file',14)}${n} certificate${n>1?'s':''}</span>`:''].join('');
+ return`${pills?`<div class="s5tr">${pills}</div>`:''}<div class="facts2"><div><span>Industry</span><b>Weaving of textiles</b></div><div><span>Enterprise type</span><b>Small</b></div><div><span>GSTIN</span><b>24AAECR····1Z5</b></div><div><span>In business since</span><b>2017</b></div></div><div class="lk2">${I('lock',14)}Fetched from your OPL account.</div>${v.about!=='none'?`<hr class="dv"><div class="pab2"><h5>About</h5><p>${esc(S.about)}</p></div>`:''}`;}
+function s5(){const body=`<div class="pbody"><div class="form">${s5Cards()}</div>${profCard('Surat, Gujarat',s5Preview(),'How your connections will see you once you go live.')}</div>`;
  return shell('s5','Review privacy and visibility','Choose what other businesses can see. You can change any of this later from My business.',body,`<button class="btnP" data-act="next" data-v="s5">Go live${I('chevR',16)}</button>`);}
 
 /* ---------- notes ---------- */
