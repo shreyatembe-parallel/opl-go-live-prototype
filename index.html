@@ -949,7 +949,7 @@ textarea,input{caret-color:var(--pri)}
 .dh-tab.dh-on{padding-left:0;border-bottom:2px solid var(--ink);font-weight:600;color:var(--ink)}
 .dh-tab em{font:500 11px/16px var(--ui);letter-spacing:.22px;font-style:normal;background:#F5F5F5;border-radius:999px;padding:2px 6px}
 .dh-tabs .dh-bl{flex:1;border-bottom:1px solid var(--line)}
-.dh-hero{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(180deg,#C0D9FF,#fff);padding:32px 264px 16px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.dh-hero{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(180deg,#98C0FB 0%,#E6F0FF 49%,#FFFFFF 100%);padding:32px 264px 16px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .dh-hero>img{position:absolute;max-width:none;object-fit:cover;opacity:.8;mix-blend-mode:color-dodge;pointer-events:none}
 .dh-hero .dh-tt{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;white-space:nowrap}
 .dh-hero .dh-tt b{font:400 24px/29px var(--head);color:#161E33}
@@ -1048,11 +1048,11 @@ textarea,input{caret-color:var(--pri)}
 .pf-sub .dh-tab{cursor:default}
 .pf-body{position:relative;display:flex;flex-direction:column;gap:24px;padding-bottom:48px}
 /* sky header */
-.pf-hero{position:relative;height:193px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#C0D9FF,#F5F9FF)}
+.pf-hero{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#98C0FB 0%,#E6F0FF 49%,#FFFFFF 100%);padding:40px 32px 24px;display:flex;flex-direction:column;gap:20px}
 .pf-hero>img{position:absolute;max-width:none;object-fit:cover;mix-blend-mode:color-dodge;pointer-events:none}
 .pf-cl1{width:867.854px;height:376px;right:334.82px;top:80px;opacity:.4;transform:scaleX(-1)}
 .pf-cl2{width:811px;height:351px;right:-279px;top:33px;opacity:.8}
-.pf-hid{position:absolute;left:0;right:0;top:40px;padding:0 32px;display:flex;gap:16px;align-items:flex-start;justify-content:flex-end}
+.pf-hid{position:relative;display:flex;gap:16px;align-items:flex-start;justify-content:flex-end}
 .pf-hb{display:flex;gap:12px;align-items:center;flex:none}
 .dh-bp.pf-bp40{height:40px;padding:0 20px;gap:8px}
 /* identity */
@@ -1190,7 +1190,7 @@ textarea,input{caret-color:var(--pri)}
 .bp-bk img,.bp-ci img,.bp-fb img,.bp-ct div img{width:16px;height:16px;display:block}
 /* header card */
 .bp-hd{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:20px}
-.bp-hd.bp-sky{background:linear-gradient(0deg,#F5F9FF,#C0D9FF)}
+.bp-hd.bp-sky{background:linear-gradient(180deg,#98C0FB 0%,#E6F0FF 49%,#FFFFFF 100%)}
 .bp-cl{position:absolute;max-width:none;object-fit:cover;mix-blend-mode:color-dodge;pointer-events:none}
 .bp-idr{position:relative;display:flex;align-items:center;gap:16px}
 .bp-av{position:relative;width:72px;height:72px;flex:none;border-radius:50%;background:#fff;box-shadow:0 0 0 12px #fff}
@@ -1451,6 +1451,31 @@ textarea,input{caret-color:var(--pri)}
 .s5tr{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0}
 .s5p.mute{background:var(--soft);color:var(--ink2);padding-left:10px}
 .s5p.mute svg{color:var(--ink3)}
+
+/* My business: facts row on the sky + list/tile view */
+.pf-hhr{position:relative;height:1px;background:rgba(12,20,22,.06)}
+.pf-facts{position:relative}
+.pf-hero .dh-fig .dh-fi{background:#fff;box-shadow:0 1px 3px rgba(12,20,22,.04)}
+.pf-tbr{display:flex;align-items:center;gap:16px;height:40px}
+.pf-vt{display:flex;gap:6px}
+.pf-vb{width:36px;height:36px;box-sizing:border-box;border-radius:999px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);box-shadow:0 1px 3px rgba(12,20,22,.04);color:var(--ink2);cursor:pointer}
+.pf-vb.pf-von{background:#262626;border-color:#262626;color:#FAFAFA;box-shadow:none}
+.pf-vb .i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pf-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pf-tile{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(12,20,22,.03),0 6px 20px -8px rgba(12,20,22,.05)}
+.pf-tph{position:relative;height:184px;border-radius:12px;background-size:cover;background-position:center}
+.pf-off .pf-tph{filter:grayscale(.6);opacity:.6}
+.pf-tph em{position:absolute;left:8px;top:8px;font:500 12px/16px var(--ui);font-style:normal;color:#fff;background:rgba(0,0,0,.55);border-radius:999px;padding:4px 8px}
+.pf-tph.pf-tnone{background:#FAFAFA;border:1px dashed var(--line);display:grid;place-items:center}
+.pf-tnone span{display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px/16px var(--ui);color:var(--ink3)}
+.pf-tph .i,.pf-tvw .i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pf-tbd{display:flex;flex-direction:column;gap:2px;padding:0 4px}
+.pf-tbd b{font:500 14px/20px var(--ui);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-tbd span{font:400 12px/16px var(--ui);color:var(--ink2)}
+.pf-tbd span.pf-bad{color:#DC2626}
+.pf-tft{display:flex;align-items:center;gap:8px;padding:0 0 0 4px}
+.pf-tvw{flex:1;display:flex;align-items:center;gap:6px;font:400 12px/16px var(--ui);color:var(--ink2)}
+.pf-tmore{width:32px;height:32px;cursor:pointer}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
@@ -2085,6 +2110,7 @@ const PF_PRODS=[
  ['hVr1','Grey cotton fabric','HSN 5209','1,000 m','12'],
  ['hAmb1','Printed rayon','HSN 5516','200 m','11'],
  [null,'Cotton voile','HSN 5208 · No photo','300 m','4']];
+const PF_FACTS=[['bpExp','Experience','09 years'],['bpEnt','Enterprise type','Small'],['bpInd','Industry','Fabric weaving'],['bpAct','Activity type','Manufacturing'],['hPin','Sells in','Gujarat, Maharashtra']];
 const PF_STATS=[['Profile views','214','+38 vs last month'],['Catalogue views','96','+12 vs last month'],['Search appearances','1,340','−60 vs last month',1],['Connections','48','+1 vs last month']];
 function pfEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function pfTabs(){
@@ -2096,16 +2122,22 @@ function pfIdent(){return`<div class="pf-idl">${pfAvatar(1)}<div class="pf-nm"><
 function pfStats(){return`<div class="pf-stats">${PF_STATS.map(([k,v,d,bad])=>`<div class="pf-stat"><span>${k}</span><b>${v}</b><i class="${bad?'pf-bad':''}">${d}</i></div>`).join('')}</div>`;}
 function pfPage(inner){return`<div class="dh pf-page">${sidebar()}<main class="dh-main"><div class="dh-content">${topbar()}${inner}</div></main></div>`;}
 function pgMyBiz(){
- const vis=S.pfVis??[1,1,1,1,1,0];
+ const vis=S.pfVis??[1,1,1,1,1,0],tile=(S.pfView??'list')==='tile';
+ const tiles=PF_PRODS.map(([im,n,h,moq,vw],i)=>`<article class="pf-tile${vis[i]?'':' pf-off'}">
+  <div class="pf-tph${im?'':' pf-tnone'}"${im?` style="background-image:url(${IMG[im]})"`:''}>${im?'':`<span>${I('camera',20)}Add photo</span>`}${vis[i]?'':'<em>Hidden</em>'}</div>
+  <div class="pf-tbd"><b>${n}</b><span>${h.replace(' · No photo','')} · MOQ ${moq}</span></div>
+  <div class="pf-tft"><span class="pf-tvw">${I('eye',16)}${vw} views</span><img class="pf-sw" src="${vis[i]?IMG.pfTogOn:IMG.pfTogOff}" alt="${vis[i]?'Visible':'Hidden'}" role="switch" aria-checked="${!!vis[i]}" data-act="pfTog" data-v="${i}"><span class="pf-ib pf-tmore" aria-label="More"><img src="${IMG.pfMore}" alt=""></span></div></article>`).join('');
  const rows=PF_PRODS.map(([im,n,h,moq,vw],i)=>`<div class="pf-tr"><div class="pf-prod">${im?`<span class="pf-th" style="background-image:url(${IMG[im]})"></span>`:'<span class="pf-th pf-noph"></span>'}<div><b>${n}</b><span class="${im?'':'pf-bad'}">${h}</span></div></div>
   <span class="pf-c1">${moq}</span><span class="pf-c2">${vw}</span><span class="pf-c3"><img class="pf-sw" src="${vis[i]?IMG.pfTogOn:IMG.pfTogOff}" alt="${vis[i]?'Visible':'Hidden'}" role="switch" aria-checked="${!!vis[i]}" data-act="pfTog" data-v="${i}"></span><span class="pf-c4 pf-ib" aria-label="More"><img src="${IMG.pfMore}" alt=""></span></div>`).join('');
  return pfPage(`<div class="pf-wrap">${pfTabs()}
  <div class="pf-body">
   <div class="pf-hero"><img src="${IMG.cloud}" alt="" class="pf-cl1"><img src="${IMG.cloud}" alt="" class="pf-cl2">
-   <div class="pf-hid">${pfIdent()}<div class="pf-hb"><span class="dh-ob">Privacy &amp; Visibility</span><span class="dh-bp pf-bp40" data-act="go" data-v="mybizEdit">Edit profile</span></div></div></div>
+   <div class="pf-hid">${pfIdent()}<div class="pf-hb"><span class="dh-ob">Privacy &amp; Visibility</span><span class="dh-bp pf-bp40" data-act="go" data-v="mybizEdit">Edit profile</span></div></div>
+   <div class="pf-hhr"></div>
+   <div class="dh-facts pf-facts">${PF_FACTS.map(([i,k,v])=>`<div class="dh-fig"><span class="dh-fi"><img src="${IMG[i]}" alt=""></span><div><span>${k}</span><b>${v}</b></div></div>`).join('')}</div></div>
   ${pfStats()}
-  <div class="pf-cat"><div class="pf-tb"><div class="pf-tbl"><div class="dh-fld" style="width:360px"><img src="${IMG.hSrch}" alt="">Search for businesses or a product...</div><div class="pf-tbb"><span class="dh-ob"><img src="${IMG.hFilt}" alt="">Filters</span><span class="dh-ob"><img src="${IMG.hSort}" alt="">Sort</span></div></div><span class="pf-link"><img src="${IMG.pfPlus}" alt="">Add Product</span></div>
-   <div class="pf-tbl-list"><div class="pf-th-row"><span class="pf-c0">Product</span><span class="pf-c1">MOQ</span><span class="pf-c2">Views</span><span class="pf-c3">Visible</span><span class="pf-c4"></span></div>${rows}</div></div>
+  <div class="pf-cat"><div class="pf-tb"><div class="pf-tbl"><div class="dh-fld" style="width:360px"><img src="${IMG.hSrch}" alt="">Search for businesses or a product...</div><div class="pf-tbb"><span class="dh-ob"><img src="${IMG.hFilt}" alt="">Filters</span><span class="dh-ob"><img src="${IMG.hSort}" alt="">Sort</span></div></div><div class="pf-tbr"><div class="pf-vt" role="group" aria-label="Product view"><span class="pf-vb${tile?'':' pf-von'}" role="button" aria-label="List view" aria-pressed="${!tile}" data-act="pfView" data-v="list">${I('list',16)}</span><span class="pf-vb${tile?' pf-von':''}" role="button" aria-label="Tile view" aria-pressed="${tile}" data-act="pfView" data-v="tile">${I('grid',16)}</span></div><span class="pf-link"><img src="${IMG.pfPlus}" alt="">Add Product</span></div></div>
+   ${tile?`<div class="pf-tiles">${tiles}</div>`:`<div class="pf-tbl-list"><div class="pf-th-row"><span class="pf-c0">Product</span><span class="pf-c1">MOQ</span><span class="pf-c2">Views</span><span class="pf-c3">Visible</span><span class="pf-c4"></span></div>${rows}</div>`}</div>
  </div></div>`);}
 function pfField(l,v,ro){return`<div class="pf-fd${ro?' pf-ro':''}"><span>${l}</span><div>${v}</div></div>`;}
 // Figma shows 142 / 300 for the seeded text; keep that baseline and count edits from it
@@ -2510,6 +2542,7 @@ Object.assign(A,{
  pfTab(v){if(S.screen==='mybizEdit'&&S.pfDirty){S.pfNext=v;S.pfModal=true;render();return;}
   if(S.screen==='mybizEdit'){S.pfDraft=null;S.pfDirty=false;}
   if(v!=='repeat'&&!VIEW[v])return;A.go(v);},
+ pfView(v){S.pfView=v;render();},
  pfTog(v){const a=[...(S.pfVis??[1,1,1,1,1,0])];a[+v]=a[+v]?0:1;S.pfVis=a;render();},
  pfCancel(){if(S.pfDirty){S.pfNext='mybiz';S.pfModal=true;render();return;}S.pfDraft=null;go('mybiz');},
  pfKeep(){S.pfModal=false;render();const t=document.getElementById('pfAbout');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length);}},
