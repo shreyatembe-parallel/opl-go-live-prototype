@@ -1284,12 +1284,12 @@ textarea,input{caret-color:var(--pri)}
 .nw-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px}
 .nw-rail{width:360px;flex:none}
 /* segmented control: only Connections is designed */
-.nw-seg{align-self:flex-start;display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:#F1F5F9;white-space:nowrap}
-.nw-sg{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;cursor:default}
-.nw-sg b{font:500 13px/normal var(--ui);color:#525252}
-.nw-sg i{font:500 12px/16px var(--ui);font-style:normal;color:#94A3B8}
-.nw-sg.nw-sgon{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.nw-sg.nw-sgon b{font-size:12px;line-height:16px;color:#0F172A}
+.nw-seg{align-self:flex-start;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.nw-sg{height:36px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:6px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 3px rgba(12,20,22,.04);cursor:default}
+.nw-sg b{font:500 14px/20px var(--ui);color:var(--ink)}
+.nw-sg i{font:500 12px/16px var(--ui);font-style:normal;color:var(--ink3)}
+.nw-sg.nw-sgon{background:#262626;border-color:#262626;box-shadow:none}
+.nw-sg.nw-sgon b{color:#FAFAFA}.nw-sg.nw-sgon i{color:rgba(250,250,250,.6)}
 .nw-fld{height:40px;padding:0 16px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;font:400 14px/20px var(--ui);color:var(--ink3)}
 .nw-fld img{display:block;flex:none}
 /* avatar + rank badge */
@@ -1308,7 +1308,7 @@ textarea,input{caret-color:var(--pri)}
 .nw-tx b{font:500 14px/20px var(--ui);color:var(--ink)}
 .nw-tx span{font:400 12px/16px var(--ui);color:var(--ink2)}
 .nw-st{font:400 12px/16px var(--ui);color:var(--ink3);white-space:nowrap}
-.nw-msg{height:36px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:999px;font:500 14px/20px var(--ui);color:var(--ink);white-space:nowrap;cursor:pointer;flex:none}
+.nw-msg{flex:none;cursor:pointer}
 .nw-more{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
 .nw-more img{display:block}
 /* requests */
@@ -1322,9 +1322,8 @@ textarea,input{caret-color:var(--pri)}
 .nw-rn span{font:400 12px/16px var(--ui);color:#737373}
 .nw-note{height:56px;padding:12px 14px;border-radius:12px;background:#FAFAFA;font:400 13px/16px var(--ui);color:#171717}
 .nw-ra{display:flex;align-items:center;justify-content:flex-end;gap:8px}
-.nw-ign,.nw-acc{height:36px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font:500 14px/20px var(--ui);white-space:nowrap;cursor:pointer}
-.nw-ign{color:var(--ink)}
-.nw-acc{background:#171717;color:#fff}
+.nw-ign,.nw-acc{cursor:pointer}
+
 /* messages dock: pinned to the bottom-right of the first 1024px, as in the frame */
 .nw-dkw{position:absolute;left:1047px;top:0;width:360px;height:1024px;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none;z-index:5}
 .nw-dk{pointer-events:auto;height:416px;display:flex;flex-direction:column;padding-bottom:8px;overflow:hidden;background:#fff;border:1px solid #E5E5E5;border-radius:16px 16px 0 0;box-shadow:0 6px 16px -6px rgba(12,20,22,.05),0 1px 2px rgba(12,20,22,.03)}
@@ -1355,7 +1354,7 @@ textarea,input{caret-color:var(--pri)}
 .nw-dk-mt span{font:500 12px/16px var(--ui);color:#737373;white-space:nowrap}
 .nw-dk-mt i{width:18px;height:18px;border-radius:50%;background:#262626;display:grid;place-items:center;font:500 12px/16px var(--ui);font-style:normal;color:#FAFAFA}
 .nw-dk-ft{flex:none;height:46px;padding:12px 0 16px 16px;display:flex;align-items:center;justify-content:center;background:#fff;border-top:1px solid #E5E5E5;cursor:pointer}
-.nw-dk-ft span{font:500 12px/16px var(--ui);color:#0F172A;white-space:nowrap}
+.nw-dk-ft span{font:500 12px/16px var(--ui);color:var(--ink);white-space:nowrap}
 
 /* ---------- Messages (Figma 506:9077 / 517:10420) ---------- */
 .ms-pg{height:1024px;overflow:hidden}
@@ -1374,7 +1373,7 @@ textarea,input{caret-color:var(--pri)}
 .ms-srch img{width:11px;height:11px;display:block}
 .ms-row{flex:none;display:flex;align-items:center;gap:12px;padding:14px 12px;border-radius:12px;cursor:pointer}
 .ms-row:not(.ms-on):hover{background:#F8FAFC}
-.ms-row.ms-on{background:#F1F5F9;border-bottom:1px solid #F5F5F5}
+.ms-row.ms-on{background:#F5F5F5;border-bottom:1px solid #F5F5F5}
 .ms-av{position:relative;width:40px;height:40px;flex:none;border-radius:50%;background:#F5F5F5;display:grid;place-items:center}
 .ms-av .ms-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .ms-av.ms-ini{background:#EAF1FC;font:500 12px/16px var(--ui);color:#1F5FBF}
@@ -1411,7 +1410,7 @@ textarea,input{caret-color:var(--pri)}
 .ms-in{flex:1;min-width:0;height:40px;box-sizing:border-box;border:0;border-radius:999px;background:#F5F5F5;padding:0 16px;font:400 14px/21px var(--ui);color:#171717;outline:none}
 .ms-in::placeholder{color:#737373;opacity:1}
 .ms-in:focus{box-shadow:inset 0 0 0 1px #D4D4D4}
-.ms-send{height:40px;flex:none;box-sizing:border-box;padding:0 18px;border-radius:999px;background:#171717;display:flex;align-items:center;font:500 14px/20px var(--ui);color:#fff;cursor:pointer}
+.ms-send{height:40px;flex:none;box-sizing:border-box;padding:0 18px;border-radius:999px;background:linear-gradient(180deg,#263A59,#10151E);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);display:flex;align-items:center;font:600 14px/20px var(--ui);color:#fff;cursor:pointer}
 /* business panel */
 .ms-panel{width:340px;flex:none;box-sizing:border-box;border-left:1px solid #E5E5E5;padding:24px 20px}
 .ms-snip{background:#fff;border:1px solid #E5E5E5;border-radius:20px;overflow:hidden}
@@ -2260,11 +2259,11 @@ function pgNetwork(){
  const gone=S.nwGone??[];
  const reqs=NW_REQ.filter(r=>!gone.includes(r.id));
  const row=c=>`<div class="nw-row">${nwAv(c,nwRank(c.rk))}<div class="nw-tx"><b>${c.n}</b><span>${c.s}</span></div>
-  <span class="nw-st">${c.t}</span><span class="nw-msg" role="button" data-act="openChat" data-v="${c.n}">Message</span>
+  <span class="nw-st">${c.t}</span><span class="dh-bs nw-msg" role="button" data-act="openChat" data-v="${c.n}">Message</span>
   <span class="nw-more" role="button" aria-label="More"><img src="${IMG.nwMore}" width="16" height="16" alt=""></span></div>`;
  const req=r=>`<article class="nw-req"><div class="nw-rh">${nwAv(r,nwRank(r.rk))}<div class="nw-rn"><b>${r.n}</b><span>${r.s}</span></div></div>
   ${r.note?`<div class="nw-note">${r.note}</div>`:''}
-  <div class="nw-ra"><span class="nw-ign" role="button" data-act="nwIgnore" data-v="${r.id}">Ignore</span><span class="nw-acc" role="button" data-act="nwAccept" data-v="${r.id}">Accept</span></div></article>`;
+  <div class="nw-ra"><span class="dh-bs nw-ign" role="button" data-act="nwIgnore" data-v="${r.id}">Ignore</span><span class="dh-bp nw-acc" role="button" data-act="nwAccept" data-v="${r.id}">Accept</span></div></article>`;
  return`<div class="nw-pg"><div class="dh">${sidebar()}<main class="dh-main"><div class="dh-content nw-ct">${topbar()}
   <div class="nw-head"><h1 class="nw-ttl">Discovery Hub</h1>
    <div class="dh-tabs nw-tabs" role="tablist"><span class="dh-tab" role="tab" data-act="go" data-v="repeat"><img src="${IMG.nwTabD}" alt="">Discover businesses</span><span class="dh-tab nw-on" role="tab" aria-selected="true"><img src="${IMG.nwTabN}" alt="">My network<em>2</em></span><span class="dh-tab" role="tab" data-act="go" data-v="mybiz"><img src="${IMG.nwTabB}" alt="">My business</span><span class="dh-bl"></span></div></div>
