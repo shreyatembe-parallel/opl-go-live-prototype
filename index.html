@@ -1453,6 +1453,8 @@ textarea,input{caret-color:var(--pri)}
 .s5p.mute svg{color:var(--ink3)}
 
 /* My business: facts row on the sky + list/tile view */
+.dh-bs.pf-add{height:40px;padding:0 20px;gap:8px;cursor:pointer}
+.pf-add .i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .pf-hhr{position:relative;height:1px;background:rgba(12,20,22,.06)}
 .pf-facts{position:relative}
 .pf-hero .dh-fig .dh-fi{background:#fff;box-shadow:0 1px 3px rgba(12,20,22,.04)}
@@ -2136,7 +2138,7 @@ function pgMyBiz(){
    <div class="pf-hhr"></div>
    <div class="dh-facts pf-facts">${PF_FACTS.map(([i,k,v])=>`<div class="dh-fig"><span class="dh-fi"><img src="${IMG[i]}" alt=""></span><div><span>${k}</span><b>${v}</b></div></div>`).join('')}</div></div>
   ${pfStats()}
-  <div class="pf-cat"><div class="pf-tb"><div class="pf-tbl"><div class="dh-fld" style="width:360px"><img src="${IMG.hSrch}" alt="">Search for businesses or a product...</div><div class="pf-tbb"><span class="dh-ob"><img src="${IMG.hFilt}" alt="">Filters</span><span class="dh-ob"><img src="${IMG.hSort}" alt="">Sort</span></div></div><div class="pf-tbr"><div class="pf-vt" role="group" aria-label="Product view"><span class="pf-vb${tile?'':' pf-von'}" role="button" aria-label="List view" aria-pressed="${!tile}" data-act="pfView" data-v="list">${I('list',16)}</span><span class="pf-vb${tile?' pf-von':''}" role="button" aria-label="Tile view" aria-pressed="${tile}" data-act="pfView" data-v="tile">${I('grid',16)}</span></div><span class="pf-link"><img src="${IMG.pfPlus}" alt="">Add Product</span></div></div>
+  <div class="pf-cat"><div class="pf-tb"><div class="pf-tbl"><div class="dh-fld" style="width:360px"><img src="${IMG.hSrch}" alt="">Search for businesses or a product...</div><div class="pf-tbb"><span class="dh-ob"><img src="${IMG.hFilt}" alt="">Filters</span><span class="dh-ob"><img src="${IMG.hSort}" alt="">Sort</span></div></div><div class="pf-tbr"><div class="pf-vt" role="group" aria-label="Product view"><span class="pf-vb${tile?'':' pf-von'}" role="button" aria-label="List view" aria-pressed="${!tile}" data-act="pfView" data-v="list">${I('list',16)}</span><span class="pf-vb${tile?' pf-von':''}" role="button" aria-label="Tile view" aria-pressed="${tile}" data-act="pfView" data-v="tile">${I('grid',16)}</span></div><span class="dh-bs pf-add" role="button">${I('plus',16)}Add Product</span></div></div>
    ${tile?`<div class="pf-tiles">${tiles}</div>`:`<div class="pf-tbl-list"><div class="pf-th-row"><span class="pf-c0">Product</span><span class="pf-c1">MOQ</span><span class="pf-c2">Views</span><span class="pf-c3">Visible</span><span class="pf-c4"></span></div>${rows}</div>`}</div>
  </div></div>`);}
 function pfField(l,v,ro){return`<div class="pf-fd${ro?' pf-ro':''}"><span>${l}</span><div>${v}</div></div>`;}
