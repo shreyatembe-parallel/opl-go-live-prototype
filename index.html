@@ -1880,6 +1880,45 @@ textarea,input{caret-color:var(--pri)}
 .bp-hd.bp-sky{padding-top:28px}
 .bp-hd .bp-facts{margin:2px -28px -22px;padding:18px 28px 20px;background:#fff;border-top:1px solid var(--line)}
 .bp-hd .bp-facts .dh-fi{background:#F5F5F5;box-shadow:none}
+
+/* ---- hover, press and focus for every control (10 Dec pass) ---- */
+.pf-c1{width:188px}
+.dh-bp,.dh-bm,.dh-ib,.dh-tab,.dh-save,.dh-link,.sr-clr,.bp-back,.bp-bk,.bp-ib,.bp-chip,.bp-fb,.bp-cp,.pf-qx,.hb-mi,.dh-open b{transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),box-shadow .18s var(--ease),filter .18s var(--ease),transform .16s var(--ease)}
+.dh-bp:hover{filter:brightness(1.18);box-shadow:0 4px 12px -4px rgba(15,23,42,.35)}
+.dh-bp:active{filter:brightness(1);box-shadow:none}
+.dh-bm:hover{background:#EDEDED}
+.dh-ib:hover{background:#F2F2F2}
+.dh-tab[data-act]:not(.dh-on):not(.nw-on):hover{color:var(--ink);border-bottom-color:#BDBDBD}
+.dh-save{cursor:pointer}
+.dh-save:hover{background:#F5F5F5;border-color:#D4D4D4}
+.dh-save.dh-on:hover{background:#DCDCDC}
+.dh-link:hover{color:#1F5FBF}
+.dh-link img{transition:transform .18s var(--ease)}
+.dh-link:hover img{transform:translateX(2px)}
+.sr-clr:hover{color:#1F5FBF;text-decoration:underline;text-underline-offset:3px}
+.sr-chip.sr-on:hover{background:#DCE8FB;border-color:#DCE8FB}
+.pf-sw{transition:filter .18s var(--ease)}
+.pf-sw:hover{filter:brightness(.94)}
+.bp-back{cursor:pointer}
+.bp-back:hover .bp-bk{background:#EBEBEB}
+.bp-back:hover .bp-bk img{transform:translateX(-2px)}
+.bp-bk img{transition:transform .18s var(--ease)}
+.bp-ib:hover{background:#FAFAFA;border-color:#D4D4D4}
+.bp-hd .bp-ib:hover{background:#F7F7F7}
+.bp-chip{cursor:pointer}
+.bp-chip:not(.bp-on):hover{background:#FAFAFA;border-color:#D4D4D4}
+.bp-fb{cursor:pointer}
+.bp-fb:hover{background:#EDEDED}
+.bp-cp{cursor:pointer;border-radius:8px;margin:-4px -6px;padding:4px 6px}
+.bp-cp:hover{background:#F5F5F5}
+.bp-cp img{opacity:.55;transition:opacity .18s var(--ease)}
+.bp-cp:hover img{opacity:1}
+.dh-open .dh-id b,.dh-open .dh-nm b,.dh-open .sr-nl{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .18s var(--ease)}
+.dh-open:hover .dh-id b,.dh-open:hover .dh-nm b,.dh-open:hover .sr-nl{text-decoration-color:currentColor}
+.dh-save:active,.bp-ib:active,.bp-chip:active,.dh-bm:active,.bp-fb:active,.dh-ib:active,.bp-cp:active{transform:scale(.96)}
+#app [data-act]:focus{outline:none}
+#app [data-act]:focus-visible,#app .dh-open:focus-visible{outline:2px solid #2F7FE0;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.dh-bp,.dh-bm,.dh-ib,.dh-tab,.dh-save,.dh-link,.bp-ib,.bp-chip,.bp-fb,.bp-cp,.dh-open,.dh-link img,.bp-bk img{transition:none}.dh-save:active,.bp-ib:active,.bp-chip:active,.dh-bm:active,.bp-fb:active,.dh-ib:active,.bp-cp:active{transform:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
@@ -2179,6 +2218,7 @@ function hbPopover(){if(!S.hbPop)return'';
 function placeHbPop(){const p=app.querySelector('.hb-pop');if(!p)return;const b=app.querySelector(S.pfPop?`[data-act="pfOpen"][data-v="${S.pfPop}"]`:`[data-act="hbOpen"][data-v="${S.hbPop}"]`);if(!b)return;
  let x=0,y=0,el=b;while(el&&el!==app){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent;}
  p.style.left=(S.pfPop?x:Math.max(16,x+b.offsetWidth-p.offsetWidth))+'px';p.style.top=(y+b.offsetHeight+8)+'px';}
+document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('#app [data-act][tabindex]:not(input):not(textarea):not(select)')){e.preventDefault();t.click();}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.hbPop){S.hbPop=null;S.hbD=null;render();}if(e.key==='Escape'&&S.pfCert!=null){S.pfCert=null;render();}if(e.key==='Escape'&&S.pfPop){S.pfPop=null;S.pfD=null;render();}});
 
 /* ---------- gate ---------- */
@@ -2210,11 +2250,11 @@ function journey(){
  <div class="jy-win" aria-hidden="true">
   <div class="jy-hd"><span class="bk">${I('arrowL',13)}</span><span class="av"><img src="${IMG.jLogo}" alt=""><i></i></span><div class="w"><b>Sundar Textiles Co</b><span class="s1">Catalogue · 14 products</span><span class="s2">Surat, Gujarat</span></div><span class="mo">${I('more',14)}</span></div>
   <div class="jy-body">
-   <section class="jy-cat"><div class="jy-grid">${tile('jLoom','Cambric 60s','Cotton · MOQ 500 m',1)}${tile('jTeal','Dyed warp yarn','Yarn · MOQ 50 kg')}${tile('jSpool','Spun silk thread','Silk · MOQ 20 kg')}${tile('rolls','Woven home linen','Linen · MOQ 100 pcs')}</div>
+   <section class="jy-cat"><div class="jy-grid">${tile('jLoom','Cambric 60s','Cotton · Minimum order 500 m',1)}${tile('jTeal','Dyed warp yarn','Yarn · Minimum order 50 kg')}${tile('jSpool','Spun silk thread','Silk · Minimum order 20 kg')}${tile('rolls','Woven home linen','Linen · Minimum order 100 pcs')}</div>
     <div class="jy-ft"><div class="jy-msg">${I('chat',14)}Message</div></div></section>
    <section class="jy-chat"><div class="jy-thread"><div class="jy-tin" style="--hm:124px;--hq:101px">
      <span class="jy-chip">Sundar Textiles Co accepted your request</span>
-     <div class="jy-bub jy-mine"><div class="jy-ref"><i style="background-image:url(${IMG.jLoom})"></i><div><b>Cambric 60s</b><span>Cotton · MOQ 500 m</span></div></div>We need cambric every month for our kurta sets. Can you share rates for 60s count?<small>2 Dec, 4:15 pm</small></div>
+     <div class="jy-bub jy-mine"><div class="jy-ref"><i style="background-image:url(${IMG.jLoom})"></i><div><b>Cambric 60s</b><span>Cotton · Minimum order 500 m</span></div></div>We need cambric every month for our kurta sets. Can you share rates for 60s count?<small>2 Dec, 4:15 pm</small></div>
      <div class="jy-slot"><span class="jy-typing"><i></i><i></i><i></i></span>
       <div class="jy-quote"><p>Sure, here's our quote for this month.</p><div class="jy-rc"><span class="ic">${I('file',14)}</span><div><b>Quotation · Cambric 60s</b><span>500 m a month · valid till 15 Dec</span></div><em>View</em></div><small>2 Dec, 4:23 pm</small></div></div>
     </div></div>
@@ -2385,7 +2425,7 @@ function gCard(p){const inc=!p.ph;
   <button class="btnO full" data-act="sugAdd" data-v="${p.id}">Add to catalogue</button></div>`;}
 function catList(){const n=S.cat.length,show=S.cat.slice(-5).reverse();
  return`<section id="sec-cat" data-sec><div class="shd"><h4>In your catalogue</h4><span class="cnt">${n}</span><span class="sp"></span>${n>5?`<button class="lnk" data-act="toTable">See all ${n} in a table</button>`:''}</div>
- <div class="clist2">${show.map(r=>`<div class="cr ${S.flashId===r.id?'new':''}">${thumb(r)}<div class="ctx"><b>${esc(r.n)}</b><small>${r.moq?`MOQ ${esc(r.moq)}`:'No minimum order'}${r.hsn?` · HSN ${r.hsn}`:''}</small></div>${statusOf(r)}<button class="ghost sm" data-act="edit" data-v="${r.id}">Edit</button><button class="ibtn gi" data-act="dRemove" data-v="${r.id}" aria-label="Remove ${esc(r.n)}">${I('trash',15)}</button></div>`).join('')}<div class="cvis">${radios('catalogue')}</div></div>${n>5?`<p class="hint2" style="margin:8px 0 0">Showing the latest 5.</p>`:''}</section>`;}
+ <div class="clist2">${show.map(r=>`<div class="cr ${S.flashId===r.id?'new':''}">${thumb(r)}<div class="ctx"><b>${esc(r.n)}</b><small>${r.moq?`Minimum order ${esc(r.moq)}`:'No minimum order'}${r.hsn?` · HSN ${r.hsn}`:''}</small></div>${statusOf(r)}<button class="ghost sm" data-act="edit" data-v="${r.id}">Edit</button><button class="ibtn gi" data-act="dRemove" data-v="${r.id}" aria-label="Remove ${esc(r.n)}">${I('trash',15)}</button></div>`).join('')}<div class="cvis">${radios('catalogue')}</div></div>${n>5?`<p class="hint2" style="margin:8px 0 0">Showing the latest 5.</p>`:''}</section>`;}
 
 /* review what AI Mitra found */
 const upStats=()=>{const look=S.up.filter(r=>r.issue&&!r.ok),ready=S.up.filter(r=>!r.merged&&(!r.issue||r.ok)),merged=S.up.filter(r=>r.merged);return{look,ready,merged};};
@@ -2421,7 +2461,7 @@ function s3Table(){const c=counts(),rows=rowsFiltered(),pend=S.up.filter(r=>r.is
  const fl=all?'':[['all','All',c.all],['ready','Ready',c.ready],['photo','Needs photo',c.photo]].map(([k,l,n])=>`<button class="fchip ${S.filter===k?'on':''}" data-act="filter" data-v="${k}">${l} <i>${n}</i></button>`).join('');
  const bar=`<div class="tools" style="margin:16px 0 12px"><label class="search" style="width:250px;height:36px;padding:0 6px 0 12px">${I('search',14)}<input id="q" data-in="q" value="${esc(S.q)}" placeholder="Search ${c.all} products" aria-label="Search products" style="border:0;outline:0;font-size:13px;flex:1;background:transparent"></label>${fl}<span class="sp"></span><span class="pill" style="font-size:13px">${I('sort',14)}Most sold</span>
   <div class="vsw"><button class="${S.view==='list'?'on':''}" data-act="view" data-v="list" aria-label="List view">${I('list',15)}</button><button class="${S.view==='grid'?'on':''}" data-act="view" data-v="grid" aria-label="Grid view">${I('grid',15)}</button></div></div>`;
- if(S.view==='grid')return tools+strip+bar+`<div class="gridv">${rows.map(r=>`<div class="pcard">${r.ph?`<div class="ph photo" style="background-image:${im(r.ph)};background-position:${r.pos||'center'};height:130px"></div>`:`<button class="ph no" style="height:130px;width:100%" data-act="dPhoto" data-v="${r.id}"><span>${I('camera',18)}<br>Add photos</span></button>`}<div class="bd"><b style="font-size:13px">${esc(r.n)}</b><div class="mt">${esc(r.d||'')}</div><div class="pr"><span>${r.moq?'MOQ '+esc(r.moq):'No minimum order'}</span></div></div></div>`).join('')}</div>`;
+ if(S.view==='grid')return tools+strip+bar+`<div class="gridv">${rows.map(r=>`<div class="pcard">${r.ph?`<div class="ph photo" style="background-image:${im(r.ph)};background-position:${r.pos||'center'};height:130px"></div>`:`<button class="ph no" style="height:130px;width:100%" data-act="dPhoto" data-v="${r.id}"><span>${I('camera',18)}<br>Add photos</span></button>`}<div class="bd"><b style="font-size:13px">${esc(r.n)}</b><div class="mt">${esc(r.d||'')}</div><div class="pr"><span>${r.moq?'Minimum order '+esc(r.moq):'No minimum order'}</span></div></div></div>`).join('')}</div>`;
  const vis=rows.filter(r=>!S.coll[r.g]).map(r=>r.id),selN=S.sel.size,allSel=vis.length&&vis.every(id=>S.sel.has(id));
  const head=selN?`<div class="bulk"><div><button class="cb ${allSel?'on':'mid'}" data-act="selAll" aria-label="Select all">${allSel?I('check',11):''}</button></div><span>${selN} selected</span>${[['setMoq','Set minimum order'],['bulkPhoto','Add photos'],['moveGrp','Move to group']].map(([a,l])=>`<button data-act="${a}">${l}</button>`).join('')}<button data-act="bulkRemove" style="color:var(--ink2)">Remove</button>
    ${S.pop==='setPrice'||S.pop==='setMoq'?`<div class="pop" style="left:120px;top:44px"><b style="font-size:14px">${S.pop==='setPrice'?'Set price for '+selN+' products':'Set minimum order for '+selN+' products'}</b><div style="display:flex;gap:8px;margin-top:12px">${S.pop==='setPrice'?'<input class="in" id="bulkV" placeholder="₹ 0" inputmode="numeric" aria-label="Price"><select class="in" id="bulkU" style="width:110px" aria-label="Unit"><option value="m">per m</option><option value="kg">per kg</option></select>':'<input class="in" id="bulkV" placeholder="e.g. 300 m" aria-label="Minimum order">'}</div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="btnS sm" data-act="popX">Cancel</button><button class="btnP sm" data-act="${S.pop}Apply">Apply</button></div></div>`:''}</div>`
@@ -2574,7 +2614,7 @@ const PF_PRODS=[
  ['hVr1','Grey cotton fabric','HSN 5209','1,000 m','12'],
  ['hAmb1','Printed rayon','HSN 5516','200 m','11'],
  [null,'Cotton voile','HSN 5208 · No photo','300 m','4']];
-const PF_SORT=[['views','Most viewed'],['name','Name A to Z'],['moq','Lowest MOQ first'],['new','Recently added']];
+const PF_SORT=[['views','Most viewed'],['name','Name A to Z'],['moq','Lowest minimum order first'],['new','Recently added']];
 const PF_FSEC=[['Visibility',['vis:on','vis:off']],['Photos',['ph:none']],['HSN code',['hsn:5208','hsn:5209','hsn:5516']]];
 const PF_FLBL={'vis:on':'Visible','vis:off':'Hidden','ph:none':'Missing photo','hsn:5208':'5208','hsn:5209':'5209','hsn:5516':'5516'};
 function pfNum(v){return +String(v).replace(/[^0-9]/g,'');}
@@ -2615,7 +2655,7 @@ function pgMyBiz(){
  const ord=pfOrder(),F=S.pfF??{},fon=Object.keys(F).filter(k=>F[k]),shown=ord.filter(pfQOk).length;
  const tiles=ord.map(i=>{const [im,n,h,moq,vw]=PF_PRODS[i];return`<article class="pf-tile${vis[i]?'':' pf-off'}" data-pi="${i}"${pfQOk(i)?'':' hidden'}>
   <div class="pf-tph${im?'':' pf-tnone'}"${im?` style="background-image:url(${IMG[im]})"`:''}>${im?'':`<span>${I('camera',20)}Add photo</span>`}${vis[i]?'':'<em>Hidden</em>'}</div>
-  <div class="pf-tbd"><b>${n}</b><span>${h.replace(' · No photo','')} · MOQ ${moq}</span></div>
+  <div class="pf-tbd"><b>${n}</b><span>${h.replace(' · No photo','')} · Minimum order ${moq}</span></div>
   <div class="pf-tft"><span class="pf-tvw">${I('eye',16)}${vw} views</span><img class="pf-sw" src="${vis[i]?IMG.pfTogOn:IMG.pfTogOff}" alt="${vis[i]?'Visible':'Hidden'}" role="switch" aria-checked="${!!vis[i]}" data-act="pfTog" data-v="${i}"><span class="pf-ib pf-tmore" aria-label="More"><img src="${IMG.pfMore}" alt=""></span></div></article>`;}).join('');
  const rows=ord.map(i=>{const [im,n,h,moq,vw]=PF_PRODS[i];return`<div class="pf-tr" data-pi="${i}"${pfQOk(i)?'':' hidden'}><div class="pf-prod">${im?`<span class="pf-th" style="background-image:url(${IMG[im]})"></span>`:'<span class="pf-th pf-noph"></span>'}<div><b>${n}</b><span class="${im?'':'pf-bad'}">${h}</span></div></div>
   <span class="pf-c1">${moq}</span><span class="pf-c2">${vw}</span><span class="pf-c3"><img class="pf-sw" src="${vis[i]?IMG.pfTogOn:IMG.pfTogOff}" alt="${vis[i]?'Visible':'Hidden'}" role="switch" aria-checked="${!!vis[i]}" data-act="pfTog" data-v="${i}"></span><span class="pf-c4 pf-ib" aria-label="More"><img src="${IMG.pfMore}" alt=""></span></div>`;}).join('');
@@ -2630,7 +2670,7 @@ function pgMyBiz(){
   ${pfStats()}</div>
   <section class="pf-cat"><div class="pf-sech"><h2>Catalogue</h2>${stAdd('Add product')}</div>
    <div class="pf-tb"><div class="pf-tbl"><div class="dh-fld q-fld" style="width:360px"><img src="${IMG.hSrch}" alt=""><input id="pfQ" value="${pfEsc(S.pfQ??'')}" placeholder="Search products by name or HSN" autocomplete="off" aria-label="Search products" oninput="pfSearch(this)" onkeydown="if(event.key==='Escape'){this.value='';pfSearch(this);}"><span class="pf-qx" role="button" aria-label="Clear search" data-act="pfQClear"${S.pfQ?'':' hidden'}>${I('x',14)}</span></div><div class="pf-tbb">${(()=>{const n=Object.values(S.pfF??{}).filter(Boolean).length,sr=S.pfSort??'views';return`<span class="dh-ob hb-btn${S.pfPop==='f'||n?' hb-on':''}" role="button" aria-haspopup="dialog" aria-expanded="${S.pfPop==='f'}" data-act="pfOpen" data-v="f"><img src="${IMG.hFilt}" alt="">Filters${n?`<em>${n}</em>`:''}</span><span class="dh-ob hb-btn${S.pfPop==='s'||sr!=='views'?' hb-on':''}" role="button" aria-haspopup="menu" aria-expanded="${S.pfPop==='s'}" data-act="pfOpen" data-v="s"><img src="${IMG.hSort}" alt="">${sr==='views'?'Sort':PF_SORT.find(x=>x[0]===sr)[1]}</span>`;})()}</div></div><div class="pf-tbr"><div class="pf-vt" role="radiogroup" aria-label="Product view"><span class="pf-vb${tile?'':' pf-von'}" role="radio" aria-label="List view" aria-checked="${!tile}" data-act="pfView" data-v="list">${I('list',16)}</span><span class="pf-vb${tile?' pf-von':''}" role="radio" aria-label="Tile view" aria-checked="${tile}" data-act="pfView" data-v="tile">${I('grid',16)}</span></div></div></div>
-   ${act}${empty}${tile?`<div class="pf-tiles${S.mi==='pfView'||S.mi==='pf'?' mi-fade':''}"${shown?'':' hidden'}>${tiles}</div>`:`<div class="pf-tbl-list${S.mi==='pfView'||S.mi==='pf'?' mi-fade':''}"${shown?'':' hidden'}><div class="pf-th-row"><span class="pf-c0">Product</span><span class="pf-c1">MOQ</span><span class="pf-c2">Views</span><span class="pf-c3">Visible</span><span class="pf-c4"></span></div>${rows}</div>`}</section>
+   ${act}${empty}${tile?`<div class="pf-tiles${S.mi==='pfView'||S.mi==='pf'?' mi-fade':''}"${shown?'':' hidden'}>${tiles}</div>`:`<div class="pf-tbl-list${S.mi==='pfView'||S.mi==='pf'?' mi-fade':''}"${shown?'':' hidden'}><div class="pf-th-row"><span class="pf-c0">Product</span><span class="pf-c1">Minimum order quantity</span><span class="pf-c2">Views</span><span class="pf-c3">Visible</span><span class="pf-c4"></span></div>${rows}</div>`}</section>
   <section class="pf-certs"><div class="pf-sech"><h2>Certificates and licences</h2>${stAdd('Add certificate','stOpen','certs')}</div><div class="pf-clist">${PF_CERTS.map(pfCert).join('')}</div></section>
  </div></div>`)+pfPopover();}
 const PF_CERTS=[['ISO 9001:2015','No. 990511 · Valid till Mar 2027','Certificate of Registration','TNV Global · Quality management system',0,'certQms'],['ZED Gold','Issued Nov 2024 · Valid for 3 years','ZED certificate','Ministry of MSME · Zero Defect Zero Effect',1,'certZed']];
@@ -2722,12 +2762,12 @@ const SR_BIZ=[
  {id:'oc',n:'Om Cotspin',loc:'Surat, Gujarat',i:'OC',bg:'#FFEDED',fg:'#B42318',t:'mod',f:['03 years','Micro','Cotton yarn'],none:1}];
 function srHi(t,q){q=(q||'').trim();if(!q)return t;const i=t.toLowerCase().indexOf(q.toLowerCase());return i<0?t:t.slice(0,i)+'<mark>'+t.slice(i,i+q.length)+'</mark>'+t.slice(i+q.length);}
 const SR_PROD=[
- ['pfP1','Cotton poplin, 40s','HSN 5208 · MOQ 500 m','Ready stock','ST','Sundar Textiles Co.','Mumbai','bizSundar'],
- ['pfP2','Combed cotton yarn, 30s','HSN 5205 · MOQ 200 kg',0,'KS','Kaveri Spinners','Coimbatore'],
- ['pfP3','Cotton cambric, dyed','HSN 5208 · MOQ 1,000 m',0,'MW','Meher Weaves','Bhiwandi'],
- ['srTwill','Organic cotton twill','HSN 5209 · MOQ 300 m','Sample available','AF','Anand Fabrics','Ahmedabad'],
- ['srChecks','Cotton shirting, checks','HSN 5208 · MOQ 500 m',0,'RM','Rathi Mills','Surat · 8 km'],
- ['srHandloom','Handloom cotton, unbleached','HSN 5208 · MOQ 300 m',0,'VK','Vasant Khadi Udyog','Erode']];
+ ['pfP1','Cotton poplin, 40s','HSN 5208 · Minimum order 500 m','Ready stock','ST','Sundar Textiles Co.','Mumbai','bizSundar'],
+ ['pfP2','Combed cotton yarn, 30s','HSN 5205 · Minimum order 200 kg',0,'KS','Kaveri Spinners','Coimbatore'],
+ ['pfP3','Cotton cambric, dyed','HSN 5208 · Minimum order 1,000 m',0,'MW','Meher Weaves','Bhiwandi'],
+ ['srTwill','Organic cotton twill','HSN 5209 · Minimum order 300 m','Sample available','AF','Anand Fabrics','Ahmedabad'],
+ ['srChecks','Cotton shirting, checks','HSN 5208 · Minimum order 500 m',0,'RM','Rathi Mills','Surat · 8 km'],
+ ['srHandloom','Handloom cotton, unbleached','HSN 5208 · Minimum order 300 m',0,'VK','Vasant Khadi Udyog','Erode']];
 const SR_FB=[['Looking for','chk',[['Sellers',236],['Buyers',128],['Service providers',42]]],['Business activity','chk',[['Manufacturing',164],['Trading',112],['Services',42]]],['Location','states'],['Distance from your unit','one',['Within 25 km','Within 100 km','Anywhere']],['Enterprise type','chip',['Micro','Small','Medium']],['BMR','chip',['Excellent','Moderate','Weak']],['Years in business','one',['1+','5+','10+']],['More','tog',['Has a catalogue','GST verified','Hide connected']]];
 const SR_FP=[['Category','chk',[['Fabric',112],['Yarn',46],['Garments',28]]],['Business activity','chk',[['Manufacturing',164],['Trading',112],['Services',42]]],['Location','states'],['Distance from your unit','one',['Within 25 km','Within 100 km','Anywhere']],['Enterprise type','chip',['Micro','Small','Medium']],['BMR','chip',['Excellent','Moderate','Weak']],['Minimum order','one',['Any','≤ 500 m','≤ 1,000 m']],['More','tog',['GST verified','Sample available']]];
 const SR_F0={'Sellers':1,'Manufacturing':1,'Fabric':1,'Within 100 km':1,'Small':1,'5+':1,'≤ 500 m':1};
@@ -2781,14 +2821,14 @@ function bizSt(k,c){const h=(S.hubAct??{})[k],r=(S.srAct??{})[k];
  if(h==='conn'||r==='conn')return'conn';if(h==='sent'||r==='sent'||(S.bpSent??{})[k])return'sent';if(h==='ign')return'none';
  const f=c&&c.foot||'';return/Request sent/.test(f)?'sent':/>Message</.test(f)?'conn':/>Accept</.test(f)||c&&c.req?'req':'none';}
 function bpGuess(ind){const t=[
- [/viscose/i,[['Viscose filament yarn','HSN 5403 · MOQ 100 kg'],['Viscose spun yarn, 30s','HSN 5510 · MOQ 200 kg'],['Viscose-polyester blend yarn','HSN 5509 · MOQ 200 kg'],['Dyed viscose yarn','HSN 5510 · MOQ 100 kg']]],
- [/yarn/i,[['Cotton yarn, 30s','HSN 5205 · MOQ 200 kg'],['Cotton yarn, 40s','HSN 5205 · MOQ 200 kg'],['Combed cotton yarn, 60s','HSN 5205 · MOQ 100 kg'],['Polyester-cotton blended yarn','HSN 5509 · MOQ 300 kg']]],
- [/packag|box/i,[['3-ply corrugated box','HSN 4819 · MOQ 1,000 pcs'],['5-ply corrugated box','HSN 4819 · MOQ 500 pcs'],['Printed mono carton','HSN 4819 · MOQ 2,000 pcs'],['Kraft paper roll','HSN 4804 · MOQ 1 tonne']]],
- [/dye|print/i,[['Reactive dyeing, cotton','Job work · MOQ 500 m'],['Rotary screen printing','Job work · MOQ 1,000 m'],['Digital printing','Job work · MOQ 100 m'],['Yarn dyeing','Job work · MOQ 200 kg']]],
- [/button|label|trim/i,[['Polyester buttons','HSN 9606 · MOQ 5,000 pcs'],['Woven labels','HSN 5807 · MOQ 2,000 pcs'],['Printed care labels','HSN 4821 · MOQ 5,000 pcs'],['Metal shank buttons','HSN 9606 · MOQ 2,000 pcs']]],
- [/ginning/i,[['Raw cotton bales','HSN 5201 · MOQ 10 bales'],['Cotton seed','HSN 1207 · MOQ 1 tonne'],['Cotton linters','HSN 1404 · MOQ 500 kg'],['Cotton seed oil cake','HSN 2306 · MOQ 1 tonne']]],
- [/silk/i,[['Silk saree','HSN 5007 · MOQ 20 pcs'],['Katan silk fabric','HSN 5007 · MOQ 100 m'],['Silk dupatta','HSN 6214 · MOQ 50 pcs'],['Tussar silk fabric','HSN 5007 · MOQ 100 m']]]];
- const m=t.find(([r])=>r.test(ind));return m?m[1]:[['Cotton poplin, 40s','HSN 5208 · MOQ 500 m'],['Cotton cambric','HSN 5208 · MOQ 300 m'],['Grey cotton fabric','HSN 5209 · MOQ 1,000 m'],['Cotton voile','HSN 5208 · MOQ 300 m']];}
+ [/viscose/i,[['Viscose filament yarn','HSN 5403 · Minimum order 100 kg'],['Viscose spun yarn, 30s','HSN 5510 · Minimum order 200 kg'],['Viscose-polyester blend yarn','HSN 5509 · Minimum order 200 kg'],['Dyed viscose yarn','HSN 5510 · Minimum order 100 kg']]],
+ [/yarn/i,[['Cotton yarn, 30s','HSN 5205 · Minimum order 200 kg'],['Cotton yarn, 40s','HSN 5205 · Minimum order 200 kg'],['Combed cotton yarn, 60s','HSN 5205 · Minimum order 100 kg'],['Polyester-cotton blended yarn','HSN 5509 · Minimum order 300 kg']]],
+ [/packag|box/i,[['3-ply corrugated box','HSN 4819 · Minimum order 1,000 pcs'],['5-ply corrugated box','HSN 4819 · Minimum order 500 pcs'],['Printed mono carton','HSN 4819 · Minimum order 2,000 pcs'],['Kraft paper roll','HSN 4804 · Minimum order 1 tonne']]],
+ [/dye|print/i,[['Reactive dyeing, cotton','Job work · Minimum order 500 m'],['Rotary screen printing','Job work · Minimum order 1,000 m'],['Digital printing','Job work · Minimum order 100 m'],['Yarn dyeing','Job work · Minimum order 200 kg']]],
+ [/button|label|trim/i,[['Polyester buttons','HSN 9606 · Minimum order 5,000 pcs'],['Woven labels','HSN 5807 · Minimum order 2,000 pcs'],['Printed care labels','HSN 4821 · Minimum order 5,000 pcs'],['Metal shank buttons','HSN 9606 · Minimum order 2,000 pcs']]],
+ [/ginning/i,[['Raw cotton bales','HSN 5201 · Minimum order 10 bales'],['Cotton seed','HSN 1207 · Minimum order 1 tonne'],['Cotton linters','HSN 1404 · Minimum order 500 kg'],['Cotton seed oil cake','HSN 2306 · Minimum order 1 tonne']]],
+ [/silk/i,[['Silk saree','HSN 5007 · Minimum order 20 pcs'],['Katan silk fabric','HSN 5007 · Minimum order 100 m'],['Silk dupatta','HSN 6214 · Minimum order 50 pcs'],['Tussar silk fabric','HSN 5007 · Minimum order 100 m']]]];
+ const m=t.find(([r])=>r.test(ind));return m?m[1]:[['Cotton poplin, 40s','HSN 5208 · Minimum order 500 m'],['Cotton cambric','HSN 5208 · Minimum order 300 m'],['Grey cotton fabric','HSN 5209 · Minimum order 1,000 m'],['Cotton voile','HSN 5208 · Minimum order 300 m']];}
 function bpFrom(k,c){const ind=c.f[2],yrs=parseInt(c.f[0],10),ph=Array.isArray(c.ph)?c.ph:(c.cov||[]),base=bpGuess(ind);
  const named=(c.m||[]).map(n=>[n,base[0][1]]),list=[...named,...base.filter(b=>!named.some(n=>n[0]===b[0]))].slice(0,3);
  return{id:k,h:1000,generic:1,name:c.n,loc:c.loc,logo:c.img,initials:c.i,bg:c.bg,fg:c.fg,tier:c.b||c.t,st:bizSt(k,c),
@@ -2804,8 +2844,8 @@ function dhTier(k){const t={ex:['Excellent','#065F46',`<span class="dh-tgl" styl
 const BP_SUNDAR={id:'sundar',h:1203,name:'Sundar Textiles Co.',loc:'Mumbai, Maharashtra',logo:'hLogo',
  facts:[['bpExp','Experience','09 years'],['bpEnt','Enterprise type','Micro'],['bpInd','Industry','Silk weaving'],['bpAct','Activity type','Manufacturing'],['hPin','Sells in','Gujarat, Maharashtra +3']],
  catalogue:{count:'12 products',chips:['All','Silk sarees','Dupattas','Fabric by metre'],more:'View all 12 products',
-  items:[['bpP1','Banarasi silk saree','HSN 5007 · MOQ 20 pcs',1],['bpP2','Katan silk fabric','HSN 5007 · MOQ 100 m',3],['bpP3','Silk dupatta','HSN 6214 · MOQ 50 pcs',2],
-   ['hAmb1','Tussar silk fabric','HSN 5007 · MOQ 100 m',3],['hAmb2','Brocade fabric','HSN 5007 · MOQ 50 m',3],['hSa1','Organza fabric','HSN 5007 · MOQ 100 m',3]]},
+  items:[['bpP1','Banarasi silk saree','HSN 5007 · Minimum order 20 pcs',1],['bpP2','Katan silk fabric','HSN 5007 · Minimum order 100 m',3],['bpP3','Silk dupatta','HSN 6214 · Minimum order 50 pcs',2],
+   ['hAmb1','Tussar silk fabric','HSN 5007 · Minimum order 100 m',3],['hAmb2','Brocade fabric','HSN 5007 · Minimum order 50 m',3],['hSa1','Organza fabric','HSN 5007 · Minimum order 100 m',3]]},
  about:'Third-generation silk weavers from Mumbai. We make Banarasi sarees, dupattas and silk fabric for retailers and boutiques.',
  tagsHead:'Also buys',tags:['Silk yarn','Zari','Dyes','Packaging'],mutual:'14 mutual connections',
  owner:{i:'RS',n:'Ramesh Sundaram',r:'Owner',ph:'022 2456 7810',em:'sales@sundartextiles.in'}};
@@ -2852,9 +2892,9 @@ function bpPage(d){
    <div class="bp-blk"><h3>About</h3><p>${d.about}</p></div>
    ${d.tags?`<div class="bp-blk"><h3>${d.tagsHead}</h3>${bpTags(d.tags)}</div>`:''}
    ${!o?`<div class="bp-blk"><h3>Contact</h3><p class="bp-lockc">${I('lock',14)}<span>${st==='conn'?'Ask in Messages for their phone and email.':'Phone and email are shared once you’re connected.'}</span></p></div>`:`<div class="bp-blk bp-own"><h3>Contact</h3><div class="bp-who"><span class="bp-oav">${o.i}</span><div><b>${o.n}</b><span>${o.r}</span></div></div>
-    <div class="bp-cts"><div class="bp-ct"><span class="bp-ci"><img src="${IMG.bpCall}" alt=""></span><div><u>${o.ph}</u><img src="${IMG.bpCopy}" alt=""></div></div>
-     <div class="bp-ct"><span class="bp-ci"><img src="${IMG.bpMail}" alt=""></span><div><u>${o.em}</u><img src="${IMG.bpCopy}" alt=""></div></div></div></div>`}</div>
-  <div class="bp-foot"><span class="bp-fb"><img src="${IMG.bpShare}" alt="">Share profile</span><span class="bp-fb bp-rep"><img src="${IMG.bpReport}" alt="">Report</span></div></aside>`;
+    <div class="bp-cts"><div class="bp-ct"><span class="bp-ci"><img src="${IMG.bpCall}" alt=""></span><div class="bp-cp" data-act="stCopy" data-v="${o.ph}" aria-label="Copy phone number"><u>${o.ph}</u><img src="${IMG.bpCopy}" alt=""></div></div>
+     <div class="bp-ct"><span class="bp-ci"><img src="${IMG.bpMail}" alt=""></span><div class="bp-cp" data-act="stCopy" data-v="${o.em}" aria-label="Copy email"><u>${o.em}</u><img src="${IMG.bpCopy}" alt=""></div></div></div></div>`}</div>
+  <div class="bp-foot"><span class="bp-fb" role="button" data-act="bpShare"><img src="${IMG.bpShare}" alt="">Share profile</span><span class="bp-fb bp-rep"><img src="${IMG.bpReport}" alt="">Report</span></div></aside>`;
  return`<div class="dh" style="min-height:${d.h}px">${sidebar()}<main class="dh-main"><div class="dh-content">${topbar()}
   <div class="bp-back" data-act="go" data-v="${S.bpFrom==='search'?'search':'repeat'}" role="link"><span class="bp-bk"><img src="${IMG.bpBack}" alt=""></span>${S.bpFrom==='search'?'Search results':'Discover businesses'}</div>
   ${header}
@@ -3004,7 +3044,7 @@ function render(){const sc0=app.querySelector('.pscroll'),keep=sc0&&S._last===S.
  app.innerHTML=VIEW[S.screen]()+(S.toast?`<div class="toast" role="status">${S.toast.html}</div>`:'');S._last=S.screen;S.flashId=null;
  app.className=e.join(' ');
  ghosts.forEach(n=>{n.classList.add('leaving');n.setAttribute('aria-hidden','true');n.querySelectorAll('[data-act]').forEach(x=>x.removeAttribute('data-act'));app.appendChild(n);setTimeout(()=>n.remove(),260);});
- M.key=key;M.rail=S.rail;placeFloat();placeHbPop();M.sheet=!!S.sheet;M.toast=S.toast;
+ M.key=key;M.rail=S.rail;placeFloat();placeHbPop();app.querySelectorAll('[data-act]:not(input):not(select):not(textarea):not(button):not(a):not([tabindex])').forEach(e=>{e.tabIndex=0;});M.sheet=!!S.sheet;M.toast=S.toast;
  const sc=app.querySelector('.pscroll');if(sc){sc.scrollTop=keep;sc.onscroll=spy;}
  document.getElementById('jump').value=S.screen;
  document.querySelectorAll('#railSw button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.rail));document.querySelectorAll('#trustSw button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.trustAt));
@@ -3224,6 +3264,7 @@ Object.assign(A,{
 });
 
 Object.assign(A,{
+ bpShare(){navigator.clipboard?.writeText(location.href).catch(()=>{});toast('Profile link copied');},
  bizOpen(v){const c=BIZ[v];S.bpFrom=S.screen==='search'?'search':'repeat';if(c&&c.to){go(c.to);return;}S.bpCur=v;go('biz');},
  hubConnect(v){S.hubAct={...(S.hubAct??{}),[v]:'sent'};mi('hc'+v);toast('Request sent to '+(BIZ[v]?.n??'business'));render();},
  hubAccept(v){S.hubAct={...(S.hubAct??{}),[v]:'conn'};mi('hc'+v);toast('You are now connected with '+(BIZ[v]?.n??'business'));render();},
