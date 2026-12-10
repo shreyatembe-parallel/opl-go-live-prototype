@@ -1981,7 +1981,9 @@ textarea,input{caret-color:var(--pri)}
 .sr-flt .sr-fs{border-top:0;padding-top:10px;padding-bottom:12px}
 .sr-flt .sr-fs>b{font:500 13px/18px var(--ui);color:var(--ink)}
 .sr-flt{padding-bottom:10px}
-.dh-bdg,.dh-bdg.dh-grad{background:#BBF7D0!important;color:#065F46!important}
+.dh-bdg[style*="#065F46"]{background:linear-gradient(90deg,#ECFDF5,#F5F5F5)!important}
+.dh-bdg[style*="#92400E"]{background:linear-gradient(90deg,#FEF3C7,#F5F5F5)!important}
+.dh-bdg[style*="#991B1B"]{background:linear-gradient(90deg,#FEE2E2,#F5F5F5)!important}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
@@ -2240,7 +2242,7 @@ function hubPage(first){
     <div class="dh-tt"><b>Discovery Hub</b><span>Find buyers, sellers and service providers</span></div>
     <div class="dh-rw">${qField('hbQ','Search for businesses or a product…')}<div class="dh-bt">${first?`<span class="dh-ob"${act}><img src="${IMG.hFilt}" alt="">Filters</span><span class="dh-ob"${act}><img src="${IMG.hSort}" alt="">Sort</span>`:hbButtons()}</div></div></div></div>
   <div class="dh-sugg${fade}">${hbActive(F,shown)}
-   ${sg.length?`<section class="dh-sec"><h2>Suggested for you</h2><div class="dh-g2">${sg.map(big).join('')}</div><div class="dh-more-row"><span class="dh-link">See more suggestions<img src="${IMG.hChevB}" alt=""></span></div></section>`:''}
+   ${sg.length?`<section class="dh-sec"><div class="dh-g2">${sg.map(big).join('')}</div><div class="dh-more-row"><span class="dh-link">See more suggestions<img src="${IMG.hChevB}" alt=""></span></div></section>`:''}
    ${nr.length?`<section class="dh-sec dh-secc">${head('hPin','Near your unit','Suppliers within 25 km of Surat')}<div class="dh-g3">${nr.map(small).join('')}</div></section>`:''}
    ${yn.length?`<section class="dh-sec dh-secc">${head('hCart','Because you buy cotton yarn','Yarn suppliers that weavers like you connect with')}<div class="dh-g3">${yn.map(small).join('')}</div></section>`:''}
    ${shown?'':`<div class="hb-empty"><b>No businesses match these filters</b><span>Try removing a filter or two.</span><span class="dh-ob" role="button" data-act="hbClear" style="cursor:pointer">Clear filters</span></div>`}
