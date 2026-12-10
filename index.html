@@ -1828,6 +1828,21 @@ textarea,input{caret-color:var(--pri)}
 .pf-lbh b{font:300 18px/24px var(--head);color:var(--ink)}
 .pf-lbh span:not(.pf-ib){font:400 13px/18px var(--ui);color:var(--ink2)}
 .pf-lbi{width:100%;height:560px;object-fit:contain;border:1px solid var(--line);border-radius:12px;display:block;background:#FAFAFA}
+
+/* typeable search fields */
+.q-fld{position:relative;cursor:text;box-sizing:border-box}
+.q-fld:focus-within{border:2px solid #2F7FE0;padding:0 11px}
+.q-fld input{flex:1;min-width:0;height:100%;border:0;outline:none;background:none;font:400 14px/20px var(--ui);color:var(--ink)}
+.q-fld input::placeholder{color:var(--ink3)}
+.q-dd{left:-1px;right:-1px;top:46px;text-align:left}
+.q-dd .sr-it>svg{flex:none;color:var(--ink3)}
+.dh-hero{overflow:visible}
+.dh-clip{position:absolute;inset:0;overflow:hidden;border-radius:16px;pointer-events:none}
+.dh-clip>img{position:absolute;max-width:none;object-fit:cover;opacity:.8;mix-blend-mode:color-dodge;pointer-events:none}
+.dh-hero .dh-rw{z-index:5}
+.dh-top{justify-content:flex-start}
+.dh-top .q-fld{margin-left:16px}
+.dh-top .dh-acts{margin-left:auto}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
@@ -1989,8 +2004,19 @@ function sidebar(){
  return`<aside class="dh-side"><div class="dh-biz"><span class="dh-bav">RF</span><b>Ratan Fabrics Pvt. Ltd.</b><span class="dh-cv">${I('chevD',16)}</span></div>
  ${g.map(([h,it])=>`<div class="dh-grp"><span>${h}</span><div>${it.map(([i,l])=>`<div class="dh-nav ${l==='Discovery Hub'?'dh-on':''}">${I(i,16)}${l}</div>`).join('')}</div></div>`).join('')}
  <div class="dh-foot"><hr><div class="dh-nav">${I('help',16)}Help &amp; Support</div><div class="dh-nav">${I('gear',16)}Settings</div></div></aside>`;}
+function qField(id,ph,st){return`<div class="dh-fld q-fld"${st?` style="${st}"`:''}><img src="${IMG.hSrch}" alt=""><input id="${id}" placeholder="${ph}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="${id}DD" aria-label="Search" onfocus="qFocus(this)" oninput="qInput(this)" onkeydown="qKey(event,this)" onblur="qBlur(this)"><div id="${id}DD" class="sr-dd q-dd" role="listbox" onmousedown="event.preventDefault()" hidden></div></div>`;}
+const Q_RECENT=['cotton poplin','transporters in Surat','5208'];
+function qList(v){const q=v.trim();if(q)return srDD(q);return'<h6>Recent searches</h6>'+Q_RECENT.map(t=>`<div class="sr-it" role="option" data-act="srPick" data-v="biz|${t}">${I('clock',16)}<b>${t}</b></div>`).join('');}
+function qShow(el){const d=document.getElementById(el.id+'DD');if(!d)return;d.innerHTML=qList(el.value);d.hidden=false;el.setAttribute('aria-expanded','true');}
+function qFocus(el){if(S.screen==='hub'){el.blur();A.openGate();return;}S.srDraft=el.value;qShow(el);}
+function qInput(el){S.srDraft=el.value;qShow(el);}
+function qBlur(el){const d=document.getElementById(el.id+'DD');if(d)d.hidden=true;el.setAttribute('aria-expanded','false');}
+function qKey(e,el){const its=[...document.querySelectorAll('#'+el.id+'DD .sr-it')],k=its.findIndex(x=>x.classList.contains('sr-hl'));
+ if((e.key==='ArrowDown'||e.key==='ArrowUp')&&its.length){e.preventDefault();const n=e.key==='ArrowDown'?(k+1)%its.length:(k<=0?its.length-1:k-1);its.forEach((x,j)=>{x.classList.toggle('sr-hl',j===n);x.setAttribute('aria-selected',j===n);});return;}
+ if(e.key==='Enter'){e.preventDefault();if(k>=0){S.srDraft=null;A.srPick(its[k].dataset.v);return;}if(el.value.trim())A.srRun();return;}
+ if(e.key==='Escape'){el.value='';el.blur();}}
 function topbar(){return`<div class="dh-top"><span class="dh-tgl"><img src="${IMG.hSideT}" alt=""></span>
- <div class="dh-fld" style="width:360px;cursor:text" role="button" data-act="srOpen"><img src="${IMG.hSrch}" alt="">Search everything…</div>
+ ${qField('tbQ','Search everything…','width:280px')}
  <div class="dh-acts"><span class="dh-ib"><img src="${IMG.hHead}" alt=""></span><span class="dh-ib"><img src="${IMG.hBell}" alt=""><i></i></span><span class="dh-ib" data-act="go" data-v="messages" style="cursor:pointer"><img src="${IMG.hMsgs}" alt=""><i></i></span>
  <div class="dh-lang"><span class="dh-on">EN</span><span>हिं</span></div></div></div>`;}
 function gauge(){const C=['5FB878','6ABD7D','76C282','81C787','90CC8B','ABD48A','C6D988','DDD782','ECD57C','EFD176','F0C670','F2BB6B','F2AE66','F1A062','F0925E','EE865C','EC7B5B','E9705A','E66859','E36058'];
@@ -2064,9 +2090,9 @@ function hubPage(first){
  const head=(ic,t,sub)=>`<div class="dh-sh"><div class="dh-cl"><span class="dh-shi"><img src="${IMG[ic]}" alt=""></span><div><b>${t}</b><span>${sub}</span></div></div><span class="dh-link">View all<img src="${IMG.hChevB}" alt=""></span></div>`;
  return`<div class="dh">${sidebar()}<main class="dh-main"><div class="dh-content">${topbar()}
   <div class="dh-head"><div class="dh-tabs" role="tablist"><span class="dh-tab dh-on" role="tab" aria-selected="true"><img src="${IMG.hTabD}" alt="">Discover businesses</span><span class="dh-tab" role="tab" data-act="go" data-v="network"><img src="${IMG.hTabN}" alt="">My network<em>3</em></span><span class="dh-tab" role="tab"${first?act:' data-act="go" data-v="mybiz"'}><img src="${IMG.hTabB}" alt="">My business</span><span class="dh-bl"></span></div>
-   <div class="dh-hero"><img src="${IMG.cloud}" alt="" style="width:867.85px;height:376px;left:-457.7px;top:20px;transform:scaleX(-1)"><img src="${IMG.cloud}" alt="" style="width:811px;height:351px;right:-319px;top:33px">
+   <div class="dh-hero"><span class="dh-clip" aria-hidden="true"><img src="${IMG.cloud}" alt="" style="width:867.85px;height:376px;left:-457.7px;top:20px;transform:scaleX(-1)"><img src="${IMG.cloud}" alt="" style="width:811px;height:351px;right:-319px;top:33px"></span>
     <div class="dh-tt"><b>Discovery Hub</b><span>Find buyers, sellers and service providers</span></div>
-    <div class="dh-rw"><div class="dh-fld" style="cursor:text" role="button" data-act="srOpen"><img src="${IMG.hSrch}" alt="">Search for businesses or a product...</div><div class="dh-bt">${first?`<span class="dh-ob"${act}><img src="${IMG.hFilt}" alt="">Filters</span><span class="dh-ob"${act}><img src="${IMG.hSort}" alt="">Sort</span>`:hbButtons()}</div></div></div></div>
+    <div class="dh-rw">${qField('hbQ','Search for businesses or a product…')}<div class="dh-bt">${first?`<span class="dh-ob"${act}><img src="${IMG.hFilt}" alt="">Filters</span><span class="dh-ob"${act}><img src="${IMG.hSort}" alt="">Sort</span>`:hbButtons()}</div></div></div></div>
   <div class="dh-sugg${fade}">${hbActive(F,shown)}
    ${sg.length?`<section class="dh-sec"><h2>Suggested for you</h2><div class="dh-g2">${sg.map(big).join('')}</div><div class="dh-more-row"><span class="dh-link">See more suggestions<img src="${IMG.hChevB}" alt=""></span></div></section>`:''}
    ${nr.length?`<section class="dh-sec dh-secc">${head('hPin','Near your unit','Suppliers within 25 km of Surat')}<div class="dh-g3">${nr.map(small).join('')}</div></section>`:''}
@@ -2638,6 +2664,7 @@ const SR_F0={'Sellers':1,'Manufacturing':1,'Fabric':1,'Within 100 km':1,'Small':
 function srTier(k){const t={ex:['Excellent','#065F46',`<span class="dh-tgl" style="width:16.86px;height:19.5px"><img src="${IMG.jTier}" style="width:182.22%;height:172.4%;left:-40.88%;top:-36.93%" alt=""><img src="${IMG.jTier2}" style="left:6.1px;top:6.37px;width:4.76px;height:6.37px" alt=""></span>`],
  mod:['Moderate','#92400E',`<span class="dh-tgl" style="width:16.83px;height:20px"><img src="${IMG.hBmrMod}" style="width:102.88%;height:100%;left:-1.16%;top:0" alt=""><img src="${IMG.hD4}" style="left:6px;top:6.82px;width:4.74px;height:6.15px" alt=""></span>`]}[k];
  return`<span class="dh-bdg" style="color:${t[1]}">${t[2]}${t[0]}</span>`;}
+function srShow(){if(S.screen==='search'){render();return;}S.srFrom=S.screen;go('search');}
 function srDD(q){q=(q||'').trim().toLowerCase();if(!q)return'';let h='';
  SR_SUGG.forEach(([g,it])=>{const m=it.filter(x=>x[0].toLowerCase().includes(q));if(m.length)h+=`<h6>${g}</h6>`+m.map(([t,c,tab])=>`<div class="sr-it" role="option" data-act="srPick" data-v="${tab}|${t}"><b>${pfEsc(t)}</b><span>${c}</span></div>`).join('');});
  return h||`<div class="sr-it" role="option" data-act="srPick" data-v="biz|${pfEsc(q)}"><b>Search for “${pfEsc(q)}”</b><span>Enter</span></div>`;}
@@ -3064,8 +3091,8 @@ Object.assign(A,{
  pfDiscard(){const nx=S.pfNext??'mybiz';stReset();S.pfModal=false;S.pfNext=null;A.go(nx);},
  srOpen(){if(S.screen==='hub'){A.openGate();return;}if(S.screen!=='search')S.srFrom=S.screen;S.srTyping=true;S.srDraft=S.srQ??'cotton';go('search');setTimeout(()=>{const i=document.getElementById('srIn');if(i){i.focus();i.select();}},30);},
  srBack(){S.srTyping=false;A.go(S.srFrom||'repeat');},
- srRun(){const v=(S.srDraft??S.srQ??'').trim();if(v)S.srQ=v;S.srDraft=null;S.srTyping=false;render();},
- srPick(v){const [tab,...t]=v.split('|');const q=t.join('|');S.srTab=tab;S.srQ=tab==='biz'?(S.srDraft??q).trim()||q:q;S.srDraft=null;S.srTyping=false;render();},
+ srRun(){const v=(S.srDraft??S.srQ??'').trim();if(v)S.srQ=v;S.srDraft=null;S.srTyping=false;srShow();},
+ srPick(v){const [tab,...t]=v.split('|');const q=t.join('|');S.srTab=tab;S.srQ=tab==='biz'?(S.srDraft??q).trim()||q:q;S.srDraft=null;S.srTyping=false;srShow();},
  srTab(v){if(v===(S.srTab??'biz'))return;S.srTab=v;mi('srTab');render();},
  srF(v){const F={...(S.srF??SR_F0)};if(v.includes('^')){const [grp,l]=v.split('^');grp.split('~').forEach(x=>delete F[x]);F[l]=1;}else F[v]=F[v]?0:1;S.srF=F;
   document.querySelectorAll('[data-act="srF"]').forEach(el=>{const r=el.dataset.v,l=r.includes('^')?r.split('^')[1]:r,on=!!F[l];
