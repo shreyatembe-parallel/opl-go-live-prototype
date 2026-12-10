@@ -1671,6 +1671,34 @@ textarea,input{caret-color:var(--pri)}
  .sr-pi>i,.sr-ck i .i,.st-card.mi-out{transition:none!important}
  .dh-bp:active,.dh-bs:active,.dh-ob:active,.st-add:active,.sr-go:active,.sr-chip:active,.st-val:active,.pf-gh:active,.st-ni:active,.sr-sv:active,.st-back:active,.pf-vb:active,.st-pill:active,.pf-sw:active{transform:none}
  .sr-pc:hover .sr-pi>i{transform:none}}
+
+/* Discovery Hub filters and sort */
+.hb-btn em{margin-left:2px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#262626;color:#FAFAFA;font:500 11px/18px var(--ui);font-style:normal;text-align:center}
+.hb-btn{cursor:pointer;white-space:nowrap;flex:none}
+.hb-btn.hb-on{border-color:#A3A3A3}
+.hb-scrim{position:absolute;inset:0;z-index:40}
+.hb-pop{position:absolute;z-index:41;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.12);animation:mi-drop .18s var(--ease)}
+.hb-flt{width:320px;display:flex;flex-direction:column;overflow:hidden}
+.hb-flt .sr-fh{border-bottom:1px solid var(--line)}
+.hb-x{width:32px;height:32px;margin:-6px -8px -6px 0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink2)}
+.hb-x:hover{background:#F5F5F5}
+.hb-x .i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.hb-body{max-height:440px;overflow:auto}
+.hb-body .sr-fs:first-child{border-top:0}
+.hb-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 12px 8px;border-top:1px solid var(--line);background:#fff}
+.hb-show{height:40px;padding:0 20px;cursor:pointer}
+.hb-show.st-dis{cursor:default}
+.hb-menu{width:240px;padding:6px;display:flex;flex-direction:column}
+.hb-mi{height:40px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-radius:10px;font:400 14px/20px var(--ui);color:var(--ink);cursor:pointer}
+.hb-mi:hover{background:#F5F5F5}
+.hb-mi.hb-sel{font-weight:500}
+.hb-mi .i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hb-act{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:-16px;font:400 14px/20px var(--ui);color:var(--ink2)}
+.hb-act .sr-chip .i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.hb-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:64px 24px;border:1px dashed var(--line);border-radius:20px;text-align:center}
+.hb-empty b{font:400 18px/24px var(--head);color:var(--ink)}
+.hb-empty>span:not(.dh-ob){font:400 14px/20px var(--ui);color:var(--ink2);margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){.hb-pop{animation:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
@@ -1901,17 +1929,58 @@ function hubPage(first){
   {i:'AS',bg:'#EBFAF0',fg:'#1A7340',n:'Aarti Spinners',loc:'Rajkot, Gujarat',b:'ex',f:['15 years','Medium','Cotton yarn'],ph:['hMeg1','hMeg2','jLoom','jSpool'],foot:`<span class="dh-bs"${act}>Ignore</span><span class="dh-bp"${act}>Accept</span>`},
   {i:'SC',bg:'#F7EDFF',fg:'#663399',n:'Sangam Cotspin',loc:'Ahmedabad, Gujarat',f:['07 years','Small','Blended yarn'],ph:['hVr2','hAmb1','hAmb2','hAmb3'],lock:'Catalogue on request',foot:`<span class="dh-bs"${act}>Connect</span>`},
   {i:'NF',bg:'#FFEDED',fg:'#992626',n:'Navrang Fibres',loc:'Indore, Madhya Pradesh',f:['03 years','Micro','Viscose yarn'],ph:'none',foot:`<span class="dh-bs"${act}>Connect</span>`}];
+ [...sugg,...near,...yarn].forEach(c=>{c.req=c.foot===sent;});HB_ALL=[...sugg,...near,...yarn];
+ const F=first?{}:(S.hbF??{}),srt=first?'rel':(S.hbSort??'rel'),fx=l=>hbSorted(l.filter(c=>hbOk(c,F)),srt);
+ const sg=fx(sugg),nr=fx(near),yn=fx(yarn),shown=sg.length+nr.length+yn.length,fade=S.mi==='hb'?' mi-fade':'';
  const head=(ic,t,sub)=>`<div class="dh-sh"><div class="dh-cl"><span class="dh-shi"><img src="${IMG[ic]}" alt=""></span><div><b>${t}</b><span>${sub}</span></div></div><span class="dh-link">View all<img src="${IMG.hChevB}" alt=""></span></div>`;
  return`<div class="dh">${sidebar()}<main class="dh-main"><div class="dh-content">${topbar()}
   <div class="dh-head"><div class="dh-tabs" role="tablist"><span class="dh-tab dh-on" role="tab" aria-selected="true"><img src="${IMG.hTabD}" alt="">Discover businesses</span><span class="dh-tab" role="tab" data-act="go" data-v="network"><img src="${IMG.hTabN}" alt="">My network<em>3</em></span><span class="dh-tab" role="tab"${first?act:' data-act="go" data-v="mybiz"'}><img src="${IMG.hTabB}" alt="">My business</span><span class="dh-bl"></span></div>
    <div class="dh-hero"><img src="${IMG.cloud}" alt="" style="width:867.85px;height:376px;left:-457.7px;top:20px;transform:scaleX(-1)"><img src="${IMG.cloud}" alt="" style="width:811px;height:351px;right:-319px;top:33px">
     <div class="dh-tt"><b>Discovery Hub</b><span>Find buyers, sellers and service providers</span></div>
-    <div class="dh-rw"><div class="dh-fld" style="cursor:text" role="button" data-act="srOpen"><img src="${IMG.hSrch}" alt="">Search for businesses or a product...</div><div class="dh-bt"><span class="dh-ob"><img src="${IMG.hFilt}" alt="">Filters</span><span class="dh-ob"><img src="${IMG.hSort}" alt="">Sort</span></div></div></div></div>
-  <div class="dh-sugg">
-   <section class="dh-sec"><h2>Suggested for you</h2><div class="dh-g2">${sugg.map(big).join('')}</div><div class="dh-more-row"><span class="dh-link">See more suggestions<img src="${IMG.hChevB}" alt=""></span></div></section>
-   <section class="dh-sec dh-secc">${head('hPin','Near your unit','Suppliers within 25 km of Surat')}<div class="dh-g3">${near.map(small).join('')}</div></section>
-   <section class="dh-sec dh-secc">${head('hCart','Because you buy cotton yarn','Yarn suppliers that weavers like you connect with')}<div class="dh-g3">${yarn.map(small).join('')}</div></section>
-  </div></div></main></div>`;}
+    <div class="dh-rw"><div class="dh-fld" style="cursor:text" role="button" data-act="srOpen"><img src="${IMG.hSrch}" alt="">Search for businesses or a product...</div><div class="dh-bt">${first?`<span class="dh-ob"${act}><img src="${IMG.hFilt}" alt="">Filters</span><span class="dh-ob"${act}><img src="${IMG.hSort}" alt="">Sort</span>`:hbButtons()}</div></div></div></div>
+  <div class="dh-sugg${fade}">${hbActive(F,shown)}
+   ${sg.length?`<section class="dh-sec"><h2>Suggested for you</h2><div class="dh-g2">${sg.map(big).join('')}</div><div class="dh-more-row"><span class="dh-link">See more suggestions<img src="${IMG.hChevB}" alt=""></span></div></section>`:''}
+   ${nr.length?`<section class="dh-sec dh-secc">${head('hPin','Near your unit','Suppliers within 25 km of Surat')}<div class="dh-g3">${nr.map(small).join('')}</div></section>`:''}
+   ${yn.length?`<section class="dh-sec dh-secc">${head('hCart','Because you buy cotton yarn','Yarn suppliers that weavers like you connect with')}<div class="dh-g3">${yn.map(small).join('')}</div></section>`:''}
+   ${shown?'':`<div class="hb-empty"><b>No businesses match these filters</b><span>Try removing a filter or two.</span><span class="dh-ob" role="button" data-act="hbClear" style="cursor:pointer">Clear filters</span></div>`}
+  </div></div></main></div>${first?'':hbPopover()}`;}
+
+/* ---------- Discovery Hub filters and sort (filter sections follow search, Figma 517:11387) ---------- */
+let HB_ALL=[];
+const HB_SORT=[['rel','Relevance'],['bmr','Strongest BMR first'],['exp','Most experienced'],['new','Newest businesses']];
+const HB_LBL={ex:'Excellent',mod:'Moderate',weak:'Weak',cat:'Has a catalogue',hide:'Hide requests sent'};
+const HB_SEC=[['Location','st',['Gujarat','Maharashtra','Tamil Nadu','Uttar Pradesh','Madhya Pradesh']],['Enterprise type','ent',['Micro','Small','Medium']],['BMR','bmr',['ex','mod','weak']],['Years in business','yrs',['1','5','10']],['More','tog',['cat','hide']]];
+function hbState(loc){const t=loc.split(',').pop().trim();return t==='Surat'?'Gujarat':t;}
+function hbSel(F,p){return Object.keys(F).filter(k=>F[k]&&k.startsWith(p+':')).map(k=>k.slice(p.length+1));}
+function hbOk(c,F){const st=hbSel(F,'st'),en=hbSel(F,'ent'),bm=hbSel(F,'bmr'),yr=hbSel(F,'yrs');
+ if(st.length&&!st.includes(hbState(c.loc)))return false;
+ if(en.length&&!en.includes(c.f[1]))return false;
+ if(bm.length&&!bm.includes(c.b))return false;
+ if(yr.length&&parseInt(c.f[0],10)<+yr[0])return false;
+ if(F.cat&&(c.ph==='none'||c.lock||c.priv))return false;
+ if(F.hide&&c.req)return false;return true;}
+function hbSorted(l,k){if(!k||k==='rel')return l;const r={ex:0,mod:1,weak:2},y=c=>parseInt(c.f[0],10);
+ return[...l].sort(k==='bmr'?(a,b)=>(r[a.b]??3)-(r[b.b]??3):k==='exp'?(a,b)=>y(b)-y(a):(a,b)=>y(a)-y(b));}
+function hbLabel(k){const [p,v]=k.includes(':')?k.split(':'):[k,null];if(p==='yrs')return v+'+ years';if(p==='bmr')return'BMR: '+HB_LBL[v];return v??HB_LBL[p];}
+function hbCount(F){return HB_ALL.filter(c=>hbOk(c,F)).length;}
+function hbButtons(){const n=Object.values(S.hbF??{}).filter(Boolean).length,sr=S.hbSort??'rel';
+ return`<span class="dh-ob hb-btn${S.hbPop==='f'||n?' hb-on':''}" role="button" aria-haspopup="dialog" aria-expanded="${S.hbPop==='f'}" data-act="hbOpen" data-v="f"><img src="${IMG.hFilt}" alt="">Filters${n?`<em>${n}</em>`:''}</span><span class="dh-ob hb-btn${S.hbPop==='s'||sr!=='rel'?' hb-on':''}" role="button" aria-haspopup="menu" aria-expanded="${S.hbPop==='s'}" data-act="hbOpen" data-v="s"><img src="${IMG.hSort}" alt="">${sr==='rel'?'Sort':HB_SORT.find(x=>x[0]===sr)[1]}</span>`;}
+function hbActive(F,shown){const on=Object.keys(F).filter(k=>F[k]);if(!on.length)return'';
+ return`<div class="hb-act"><span>Showing ${shown} of ${HB_ALL.length} businesses</span><div class="sr-chips">${on.map(k=>`<span class="sr-chip sr-on">${hbLabel(k)}<span role="button" aria-label="Remove ${hbLabel(k)}" data-act="hbRm" data-v="${k}">${I('x',12)}</span></span>`).join('')}</div><span class="sr-clr" role="button" data-act="hbClear">Clear all</span></div>`;}
+function hbPopover(){if(!S.hbPop)return'';
+ if(S.hbPop==='s'){const sr=S.hbSort??'rel';return`<div class="hb-scrim" data-act="hbClose"></div><div class="hb-pop hb-menu" role="menu" aria-label="Sort businesses">${HB_SORT.map(([k,l])=>`<span class="hb-mi${k===sr?' hb-sel':''}" role="menuitemradio" aria-checked="${k===sr}" data-act="hbSortSet" data-v="${k}">${l}${k===sr?I('check',16):''}</span>`).join('')}</div>`;}
+ const D=S.hbD??{};
+ const body=HB_SEC.map(([t,p,o])=>{let b;
+  if(p==='tog')b=o.map(k=>`<div class="sr-tg">${HB_LBL[k]}<img class="pf-sw" src="${D[k]?IMG.pfTogOn:IMG.pfTogOff}" alt="" role="switch" aria-checked="${!!D[k]}" aria-label="${HB_LBL[k]}" data-act="hbF" data-v="${k}"></div>`).join('');
+  else b=`<div class="sr-chips">${o.map(v=>{const k=p+':'+v;return`<span class="sr-chip${D[k]?' sr-on':''}" role="button" aria-pressed="${!!D[k]}" data-act="hbF" data-v="${k}">${p==='yrs'?v+'+':p==='bmr'?HB_LBL[v]:v}</span>`;}).join('')}</div>`;
+  return`<div class="sr-fs"><b>${t}</b>${b}</div>`;}).join('');
+ const n=hbCount(D);
+ return`<div class="hb-scrim" data-act="hbClose"></div><div class="hb-pop hb-flt" role="dialog" aria-label="Filters"><div class="sr-fh"><b>Filters</b><span class="hb-x" role="button" aria-label="Close filters" data-act="hbClose">${I('x',16)}</span></div><div class="hb-body">${body}</div>
+  <div class="hb-foot"><span class="pf-gh" role="button" data-act="hbDraftClear">Clear all</span><span id="hbShow" class="${n?'dh-bp':'st-dis'} hb-show" role="button" data-act="hbApply">${n?`Show ${n} business${n===1?'':'es'}`:'No matches'}</span></div></div>`;}
+function placeHbPop(){const p=app.querySelector('.hb-pop');if(!p)return;const b=app.querySelector(`[data-act="hbOpen"][data-v="${S.hbPop}"]`);if(!b)return;
+ let x=0,y=0,el=b;while(el&&el!==app){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent;}
+ p.style.left=Math.max(16,x+b.offsetWidth-p.offsetWidth)+'px';p.style.top=(y+b.offsetHeight+8)+'px';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.hbPop){S.hbPop=null;S.hbD=null;render();}});
 
 /* ---------- gate ---------- */
 
@@ -2574,7 +2643,7 @@ function pgNetwork(){
  const gone=S.nwGone??[];
  const reqs=NW_REQ.filter(r=>!gone.includes(r.id));
  const row=c=>`<div class="nw-row">${nwAv(c,nwRank(c.rk))}<div class="nw-tx"><b>${c.n}</b><span>${c.s}</span></div>
-  <span class="nw-st">${c.t}</span><span class="dh-bs nw-msg" role="button" data-act="openChat" data-v="${c.n}">Message</span>
+  <span class="dh-bs nw-msg" role="button" data-act="openChat" data-v="${c.n}">Message</span>
   <span class="nw-more" role="button" aria-label="More"><img src="${IMG.nwMore}" width="16" height="16" alt=""></span></div>`;
  const req=r=>`<article class="nw-req"><div class="nw-rh">${nwAv(r,nwRank(r.rk))}<div class="nw-rn"><b>${r.n}</b><span>${r.s}</span></div></div>
   ${r.note?`<div class="nw-note">${r.note}</div>`:''}
@@ -2668,7 +2737,7 @@ function render(){const sc0=app.querySelector('.pscroll'),keep=sc0&&S._last===S.
  app.innerHTML=VIEW[S.screen]()+(S.toast?`<div class="toast" role="status">${S.toast.html}</div>`:'');S._last=S.screen;S.flashId=null;
  app.className=e.join(' ');
  ghosts.forEach(n=>{n.classList.add('leaving');n.setAttribute('aria-hidden','true');n.querySelectorAll('[data-act]').forEach(x=>x.removeAttribute('data-act'));app.appendChild(n);setTimeout(()=>n.remove(),260);});
- M.key=key;M.rail=S.rail;placeFloat();M.sheet=!!S.sheet;M.toast=S.toast;
+ M.key=key;M.rail=S.rail;placeFloat();placeHbPop();M.sheet=!!S.sheet;M.toast=S.toast;
  const sc=app.querySelector('.pscroll');if(sc){sc.scrollTop=keep;sc.onscroll=spy;}
  document.getElementById('jump').value=S.screen;
  document.querySelectorAll('#railSw button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.rail));document.querySelectorAll('#trustSw button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.trustAt));
@@ -2688,7 +2757,8 @@ window.addEventListener('resize',fit);
 function placeFloat(){const w=document.getElementById('stageWrap'),s=+document.getElementById('stage').dataset.s||1;
  if(app.scrollHeight<=1030)return;const top=Math.max(0,w.scrollTop-12)/s,vh=Math.min(w.clientHeight/s,app.scrollHeight);
  app.querySelectorAll(':scope>.toast').forEach(t=>{t.style.bottom='auto';t.style.top=Math.min(app.scrollHeight-72,top+vh-72)+'px';});
- const m=app.querySelector('.pf-modal');if(m)m.style.top=Math.round(top+Math.max(24,(vh-m.offsetHeight)/2))+'px';}
+ const m=app.querySelector('.pf-modal');if(m)m.style.top=Math.round(top+Math.max(24,(vh-m.offsetHeight)/2))+'px';
+ const d=app.querySelector('.nw-dkw');if(d){const h=Math.min(vh,1024);d.style.height=h+'px';d.style.top=Math.round(Math.max(0,Math.min(app.scrollHeight-h,Math.max(0,w.scrollTop)/s+vh-h)))+'px';}}
 document.getElementById('stageWrap').addEventListener('scroll',placeFloat,{passive:true});
 let tt;function toast(html,undo){S.toast={html:html+(undo?` <button class="link" data-act="undo">${I('undo',13)}Undo</button>`:'')};S.undo=undo||null;clearTimeout(tt);tt=setTimeout(()=>{S.toast=null;render();},undo?5000:2600);}
 function go(k){const f=flow(),ix=f.findIndex(x=>x.k===k);if(ix>0)f.slice(0,ix).forEach(x=>S.done[x.k]=true);S.screen=k;S.menu=null;S.pop=null;S.edit=null;S.nudge=false;S.sec=null;S._last=null;S.sheet=null;
@@ -2826,6 +2896,16 @@ Object.assign(A,{
   if(S.screen==='mybizEdit')stReset();
   if(v!=='repeat'&&!VIEW[v])return;A.go(v);},
  pfView(v){if(v===(S.pfView??'list'))return;S.pfView=v;mi('pfView');render();},
+ hbOpen(v){if(S.hbPop===v){S.hbPop=null;S.hbD=null;render();return;}S.hbPop=v;S.hbD={...(S.hbF??{})};render();},
+ hbClose(){S.hbPop=null;S.hbD=null;render();},
+ hbF(v){const D={...(S.hbD??{})};if(v.startsWith('yrs:')){const was=D[v];Object.keys(D).filter(k=>k.startsWith('yrs:')).forEach(k=>delete D[k]);if(!was)D[v]=1;}else D[v]=D[v]?0:1;S.hbD=D;
+  app.querySelectorAll('.hb-pop [data-act="hbF"]').forEach(el=>{const on=!!D[el.dataset.v];if(el.tagName==='IMG'){el.src=on?IMG.pfTogOn:IMG.pfTogOff;el.setAttribute('aria-checked',on);}else{el.classList.toggle('sr-on',on);el.setAttribute('aria-pressed',on);}});
+  const n=hbCount(D),b=document.getElementById('hbShow');if(b){b.className=(n?'dh-bp':'st-dis')+' hb-show';b.textContent=n?`Show ${n} business${n===1?'':'es'}`:'No matches';}},
+ hbDraftClear(){S.hbD={};render();},
+ hbApply(){if(!hbCount(S.hbD??{}))return;S.hbF=Object.fromEntries(Object.entries(S.hbD??{}).filter(([,v])=>v));S.hbPop=null;S.hbD=null;mi('hb');render();},
+ hbSortSet(v){S.hbSort=v;S.hbPop=null;mi('hb');render();},
+ hbRm(v){const F={...(S.hbF??{})};delete F[v];S.hbF=F;mi('hb');render();},
+ hbClear(){S.hbF={};mi('hb');render();},
  stOpen(v){stReset();S.stTab=v||'profile';S.stBlocked=S.stBlocked??null;A.go('mybizEdit');},
  stTab(v){if(v===(S.stTab??'profile'))return;S.stTab=v;mi('stTab');render();document.getElementById('stageWrap').scrollTop=0;},
  stPerson(v){if(v===(S.stPerson??'as'))return;S.stPerson=v;mi('stPerson');render();},
