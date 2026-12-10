@@ -1976,6 +1976,11 @@ textarea,input{caret-color:var(--pri)}
 @keyframes lv-pill{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 @keyframes lv-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.lv-card,.lv-scrim,.lv-av,.lv-pill{animation:none;opacity:1;filter:none}.lv-shine{display:none}}
+.sr-bt .dh-ca{position:relative;width:48px;height:48px;flex:none}
+.sr-flt .sr-fh{border-bottom:0;padding-bottom:6px}
+.sr-flt .sr-fs{border-top:0;padding-top:10px;padding-bottom:12px}
+.sr-flt .sr-fs>b{font:500 13px/18px var(--ui);color:var(--ink)}
+.sr-flt{padding-bottom:10px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
@@ -3021,7 +3026,7 @@ function pgNetwork(){
   ${r.note?`<div class="nw-note">${r.note}</div>`:''}
   <div class="nw-ra"><span class="dh-bs nw-ign" role="button" data-act="nwIgnore" data-v="${r.id}">Ignore</span><span class="dh-bp nw-acc" role="button" data-act="nwAccept" data-v="${r.id}">Accept</span></div></article>`;
  return`<div class="nw-pg"><div class="dh">${sidebar()}<main class="dh-main"><div class="dh-content nw-ct">${topbar()}
-  <div class="nw-head"><h1 class="nw-ttl">Discovery Hub</h1>
+  <div class="nw-head">
    <div class="dh-tabs nw-tabs" role="tablist"><span class="dh-tab" role="tab" data-act="go" data-v="repeat"><img src="${IMG.nwTabD}" alt="">Discover businesses</span><span class="dh-tab nw-on" role="tab" aria-selected="true"><img src="${IMG.nwTabN}" alt="">My network<em>2</em></span><span class="dh-tab" role="tab" data-act="go" data-v="mybiz"><img src="${IMG.nwTabB}" alt="">My business</span><span class="dh-bl"></span></div></div>
   <div class="nw-cols">
    <section class="nw-main">
