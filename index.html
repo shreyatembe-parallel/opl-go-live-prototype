@@ -2933,7 +2933,7 @@ function nwAv(c,extra=''){
  const face=c.img?`<img src="${IMG[c.img]}" alt="">`:`<b>${c.i}</b>`;
  return`<span class="nw-av${c.bg?' nw-avbg':''}${c.img?'':' nw-avi'}">${face}${extra}</span>`;}
 function nwDock(){
- const shut=S.nwDock??false;
+ const shut=S.nwDock??true;
  const dot=c=>c.on?`<img class="nw-on" src="${IMG.nwOnline}" style="${c.on===2?'left:26px;top:23px':'left:27px;top:27px'}" alt="">`:'';
  const item=c=>`<div class="nw-dk-it${c.u?' nw-un':''}" role="button" data-act="openChat" data-v="${c.n}">${nwAv(c,dot(c))}
    <div class="nw-dk-tx"><b>${c.n}</b><span>${c.m}</span></div>
@@ -3041,7 +3041,7 @@ function render(){const sc0=app.querySelector('.pscroll'),keep=sc0&&S._last===S.
  const ghosts=[];
  if(!S.sheet&&M.sheet)app.querySelectorAll(':scope>.shs,:scope>.sheet').forEach(n=>ghosts.push(n));
  if(M.toast&&S.toast!==M.toast){const t=app.querySelector(':scope>.toast');if(t)ghosts.push(t);}
- app.innerHTML=VIEW[S.screen]()+(S.toast?`<div class="toast" role="status">${S.toast.html}</div>`:'');S._last=S.screen;S.flashId=null;
+ app.innerHTML=VIEW[S.screen]()+(['repeat','search','biz','bizSundar','bizPatel','mybiz'].includes(S.screen)?nwDock():'')+(S.toast?`<div class="toast" role="status">${S.toast.html}</div>`:'');S._last=S.screen;S.flashId=null;
  app.className=e.join(' ');
  ghosts.forEach(n=>{n.classList.add('leaving');n.setAttribute('aria-hidden','true');n.querySelectorAll('[data-act]').forEach(x=>x.removeAttribute('data-act'));app.appendChild(n);setTimeout(()=>n.remove(),260);});
  M.key=key;M.rail=S.rail;placeFloat();placeHbPop();app.querySelectorAll('[data-act]:not(input):not(select):not(textarea):not(button):not(a):not([tabindex])').forEach(e=>{e.tabIndex=0;});M.sheet=!!S.sheet;M.toast=S.toast;
@@ -3276,7 +3276,7 @@ Object.assign(A,{
 });
 
 Object.assign(A,{
- nwDock(){S.nwDock=!(S.nwDock??false);render();},
+ nwDock(){S.nwDock=!(S.nwDock??true);render();},
  nwIgnore(v){S.nwGone=[...(S.nwGone??[]),v];render();},
  nwAccept(v){const r=NW_REQ.find(x=>x.id===v);S.nwGone=[...(S.nwGone??[]),v];toast(`Connected with ${r?r.n:'business'}`);render();}
 });
