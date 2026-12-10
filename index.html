@@ -1730,8 +1730,8 @@ textarea,input{caret-color:var(--pri)}
 .pf-cpg i:nth-child(4){width:50%}
 .pf-cpg em{position:absolute;left:-4px;bottom:6px;padding:1px 4px;border-radius:4px;background:#DC2626;color:#fff;font:500 9px/12px var(--ui);font-style:normal;letter-spacing:.2px}
 .pf-ctx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.pf-ctx b{display:flex;align-items:center;gap:8px;font:500 14px/20px var(--ui);color:var(--ink)}
-.pf-ctx span{font:400 14px/20px var(--ui);color:var(--ink2)}
+.pf-ctx b{display:flex;align-items:center;gap:8px;font:500 15px/22px var(--ui);color:var(--ink)}
+.pf-ctx>span{font:400 13px/18px var(--ui);color:var(--ink2)}
 .pf-ctx i{font:400 12px/16px var(--ui);font-style:normal;color:var(--ink3)}
 .pf-cv{height:36px;padding:0 14px;gap:6px;cursor:pointer;flex:none}
 .pf-cv .i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1791,7 +1791,9 @@ textarea,input{caret-color:var(--pri)}
 
 /* polish: listing, blocked list, wrapping */
 .st-rt b .pf-bdg{margin-left:2px}
-.st-rt>span,.pf-modal p,.st-ph>span,.pf-ctx span{text-wrap:pretty}
+.st-rt>span,.pf-modal p,.st-ph>span,.pf-ctx>span{text-wrap:pretty}
+.pf-ctx b .pf-bdg{height:20px;padding:0 7px;gap:5px;font:500 11px/16px var(--ui)}
+.pf-ctx b .pf-bdg img{width:5px;height:5px}
 .st-card>.pf-sw{flex:none}
 .st-bl{display:block}
 .st-row.mi-out{height:0!important;min-height:0;padding-top:0;padding-bottom:0;border-width:0;opacity:0;overflow:hidden;transition:height .22s var(--ease),padding .22s var(--ease),min-height .22s var(--ease),opacity .16s}
@@ -1843,6 +1845,15 @@ textarea,input{caret-color:var(--pri)}
 .dh-top{justify-content:flex-start}
 .dh-top .q-fld{margin-left:16px}
 .dh-top .dh-acts{margin-left:auto}
+
+/* My business catalogue: search, filters, sort */
+[data-pi][hidden],#pfEmpty[hidden],.pf-tiles[hidden],.pf-tbl-list[hidden],.pf-qx[hidden]{display:none!important}
+.pf-qx{width:24px;height:24px;margin-right:-4px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink3);flex:none}
+.pf-qx:hover{background:#F5F5F5;color:var(--ink)}
+.pf-qx .i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.pf-cat .pf-act{margin:0;align-self:stretch;flex-direction:row;justify-content:flex-start;text-align:left}
+.pf-cat .pf-act .sr-chips{flex-direction:row}
+.pf-cat #pfEmpty{padding:48px 24px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
@@ -2132,10 +2143,10 @@ function hbPopover(){if(!S.hbPop)return'';
  const n=hbCount(D);
  return`<div class="hb-scrim" data-act="hbClose"></div><div class="hb-pop hb-flt" role="dialog" aria-label="Filters"><div class="sr-fh"><b>Filters</b><span class="hb-x" role="button" aria-label="Close filters" data-act="hbClose">${I('x',16)}</span></div><div class="hb-body">${body}</div>
   <div class="hb-foot"><span class="pf-gh" role="button" data-act="hbDraftClear">Clear all</span><span id="hbShow" class="${n?'dh-bp':'st-dis'} hb-show" role="button" data-act="hbApply">${n?`Show ${n} business${n===1?'':'es'}`:'No matches'}</span></div></div>`;}
-function placeHbPop(){const p=app.querySelector('.hb-pop');if(!p)return;const b=app.querySelector(`[data-act="hbOpen"][data-v="${S.hbPop}"]`);if(!b)return;
+function placeHbPop(){const p=app.querySelector('.hb-pop');if(!p)return;const b=app.querySelector(S.pfPop?`[data-act="pfOpen"][data-v="${S.pfPop}"]`:`[data-act="hbOpen"][data-v="${S.hbPop}"]`);if(!b)return;
  let x=0,y=0,el=b;while(el&&el!==app){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent;}
- p.style.left=Math.max(16,x+b.offsetWidth-p.offsetWidth)+'px';p.style.top=(y+b.offsetHeight+8)+'px';}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.hbPop){S.hbPop=null;S.hbD=null;render();}if(e.key==='Escape'&&S.pfCert!=null){S.pfCert=null;render();}});
+ p.style.left=(S.pfPop?x:Math.max(16,x+b.offsetWidth-p.offsetWidth))+'px';p.style.top=(y+b.offsetHeight+8)+'px';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.hbPop){S.hbPop=null;S.hbD=null;render();}if(e.key==='Escape'&&S.pfCert!=null){S.pfCert=null;render();}if(e.key==='Escape'&&S.pfPop){S.pfPop=null;S.pfD=null;render();}});
 
 /* ---------- gate ---------- */
 
@@ -2530,6 +2541,29 @@ const PF_PRODS=[
  ['hVr1','Grey cotton fabric','HSN 5209','1,000 m','12'],
  ['hAmb1','Printed rayon','HSN 5516','200 m','11'],
  [null,'Cotton voile','HSN 5208 · No photo','300 m','4']];
+const PF_SORT=[['views','Most viewed'],['name','Name A to Z'],['moq','Lowest MOQ first'],['new','Recently added']];
+const PF_FSEC=[['Visibility',['vis:on','vis:off']],['Photos',['ph:none']],['HSN code',['hsn:5208','hsn:5209','hsn:5516']]];
+const PF_FLBL={'vis:on':'Visible','vis:off':'Hidden','ph:none':'Missing photo','hsn:5208':'5208','hsn:5209':'5209','hsn:5516':'5516'};
+function pfNum(v){return +String(v).replace(/[^0-9]/g,'');}
+function pfFOk(i,F){const [im,,h]=PF_PRODS[i],vis=(S.pfVis??[1,1,1,1,1,0])[i];
+ const grp=pre=>{const on=Object.keys(F).filter(k=>F[k]&&k.startsWith(pre));return!on.length||on.some(k=>pre==='vis:'?(k==='vis:on')===!!vis:pre==='ph:'?!im:h.includes(k.slice(4)));};
+ return grp('vis:')&&grp('ph:')&&grp('hsn:');}
+function pfQOk(i){const q=(S.pfQ??'').trim().toLowerCase();if(!q)return true;const [,n,h]=PF_PRODS[i];return(n+' '+h).toLowerCase().includes(q);}
+function pfOrder(){const ix=PF_PRODS.map((_,i)=>i),sr=S.pfSort??'views';
+ if(sr==='name')ix.sort((a,b)=>PF_PRODS[a][1].localeCompare(PF_PRODS[b][1]));
+ else if(sr==='moq')ix.sort((a,b)=>pfNum(PF_PRODS[a][3])-pfNum(PF_PRODS[b][3]));
+ else if(sr==='new')ix.reverse();
+ else ix.sort((a,b)=>pfNum(PF_PRODS[b][4])-pfNum(PF_PRODS[a][4]));
+ return ix.filter(i=>pfFOk(i,S.pfF??{}));}
+function pfFCount(D){return PF_PRODS.filter((_,i)=>pfFOk(i,D)).length;}
+function pfSearch(el){S.pfQ=el.value;let n=0;app.querySelectorAll('[data-pi]').forEach(r=>{const ok=pfQOk(+r.dataset.pi);r.hidden=!ok;if(ok)n++;});
+ app.querySelectorAll('.pf-tbl-list,.pf-tiles').forEach(x=>x.hidden=!n);const e=document.getElementById('pfEmpty');if(e){e.hidden=n>0;const q=e.querySelector('b');if(q)q.textContent=`No products match “${el.value.trim()}”`;}
+ const x=el.parentNode.querySelector('.pf-qx');if(x)x.hidden=!el.value;}
+function pfPopover(){if(!S.pfPop)return'';
+ if(S.pfPop==='s'){const sr=S.pfSort??'views';return`<div class="hb-scrim" data-act="pfClose"></div><div class="hb-pop hb-menu" role="menu" aria-label="Sort products">${PF_SORT.map(([k,l])=>`<span class="hb-mi${k===sr?' hb-sel':''}" role="menuitemradio" aria-checked="${k===sr}" data-act="pfSortSet" data-v="${k}">${l}${k===sr?I('check',16):''}</span>`).join('')}</div>`;}
+ const D=S.pfD??{},n=pfFCount(D);
+ return`<div class="hb-scrim" data-act="pfClose"></div><div class="hb-pop hb-flt" role="dialog" aria-label="Filter products"><div class="sr-fh"><b>Filters</b><span class="hb-x" role="button" aria-label="Close filters" data-act="pfClose">${I('x',16)}</span></div><div class="hb-body">${PF_FSEC.map(([t,o])=>`<div class="sr-fs"><b>${t}</b><div class="sr-chips">${o.map(k=>`<span class="sr-chip${D[k]?' sr-on':''}" role="button" aria-pressed="${!!D[k]}" data-act="pfF" data-v="${k}">${PF_FLBL[k]}</span>`).join('')}</div></div>`).join('')}</div>
+  <div class="hb-foot"><span class="pf-gh" role="button" data-act="pfDraftClear">Clear all</span><span id="pfShow" class="${n?'dh-bp':'st-dis'} hb-show" role="button" data-act="pfApply">${n?`Show ${n} product${n===1?'':'s'}`:'No matches'}</span></div></div>`;}
 const PF_FACTS=[['bpExp','Experience','09 years'],['bpEnt','Enterprise type','Small'],['bpInd','Industry','Fabric weaving'],['bpAct','Activity type','Manufacturing'],['hPin','Sells in','Gujarat, Maharashtra']];
 const PF_STATS=[['Profile views','214','+38 vs last month'],['Catalogue views','96','+12 vs last month'],['Search appearances','1,340','−60 vs last month',1],['Connections','48','+1 vs last month']];
 function pfEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -2545,12 +2579,15 @@ function pfCertLB(){const c=PF_CERTS[S.pfCert];if(!c)return'';
 function pfPage(inner){return`<div class="dh pf-page">${sidebar()}<main class="dh-main"><div class="dh-content">${topbar()}${inner}</div></main></div>`+(S.pfCert!=null?pfCertLB():'');}
 function pgMyBiz(){
  const vis=S.pfVis??[1,1,1,1,1,0],tile=(S.pfView??'list')==='tile';
- const tiles=PF_PRODS.map(([im,n,h,moq,vw],i)=>`<article class="pf-tile${vis[i]?'':' pf-off'}">
+ const ord=pfOrder(),F=S.pfF??{},fon=Object.keys(F).filter(k=>F[k]),shown=ord.filter(pfQOk).length;
+ const tiles=ord.map(i=>{const [im,n,h,moq,vw]=PF_PRODS[i];return`<article class="pf-tile${vis[i]?'':' pf-off'}" data-pi="${i}"${pfQOk(i)?'':' hidden'}>
   <div class="pf-tph${im?'':' pf-tnone'}"${im?` style="background-image:url(${IMG[im]})"`:''}>${im?'':`<span>${I('camera',20)}Add photo</span>`}${vis[i]?'':'<em>Hidden</em>'}</div>
   <div class="pf-tbd"><b>${n}</b><span>${h.replace(' · No photo','')} · MOQ ${moq}</span></div>
-  <div class="pf-tft"><span class="pf-tvw">${I('eye',16)}${vw} views</span><img class="pf-sw" src="${vis[i]?IMG.pfTogOn:IMG.pfTogOff}" alt="${vis[i]?'Visible':'Hidden'}" role="switch" aria-checked="${!!vis[i]}" data-act="pfTog" data-v="${i}"><span class="pf-ib pf-tmore" aria-label="More"><img src="${IMG.pfMore}" alt=""></span></div></article>`).join('');
- const rows=PF_PRODS.map(([im,n,h,moq,vw],i)=>`<div class="pf-tr"><div class="pf-prod">${im?`<span class="pf-th" style="background-image:url(${IMG[im]})"></span>`:'<span class="pf-th pf-noph"></span>'}<div><b>${n}</b><span class="${im?'':'pf-bad'}">${h}</span></div></div>
-  <span class="pf-c1">${moq}</span><span class="pf-c2">${vw}</span><span class="pf-c3"><img class="pf-sw" src="${vis[i]?IMG.pfTogOn:IMG.pfTogOff}" alt="${vis[i]?'Visible':'Hidden'}" role="switch" aria-checked="${!!vis[i]}" data-act="pfTog" data-v="${i}"></span><span class="pf-c4 pf-ib" aria-label="More"><img src="${IMG.pfMore}" alt=""></span></div>`).join('');
+  <div class="pf-tft"><span class="pf-tvw">${I('eye',16)}${vw} views</span><img class="pf-sw" src="${vis[i]?IMG.pfTogOn:IMG.pfTogOff}" alt="${vis[i]?'Visible':'Hidden'}" role="switch" aria-checked="${!!vis[i]}" data-act="pfTog" data-v="${i}"><span class="pf-ib pf-tmore" aria-label="More"><img src="${IMG.pfMore}" alt=""></span></div></article>`;}).join('');
+ const rows=ord.map(i=>{const [im,n,h,moq,vw]=PF_PRODS[i];return`<div class="pf-tr" data-pi="${i}"${pfQOk(i)?'':' hidden'}><div class="pf-prod">${im?`<span class="pf-th" style="background-image:url(${IMG[im]})"></span>`:'<span class="pf-th pf-noph"></span>'}<div><b>${n}</b><span class="${im?'':'pf-bad'}">${h}</span></div></div>
+  <span class="pf-c1">${moq}</span><span class="pf-c2">${vw}</span><span class="pf-c3"><img class="pf-sw" src="${vis[i]?IMG.pfTogOn:IMG.pfTogOff}" alt="${vis[i]?'Visible':'Hidden'}" role="switch" aria-checked="${!!vis[i]}" data-act="pfTog" data-v="${i}"></span><span class="pf-c4 pf-ib" aria-label="More"><img src="${IMG.pfMore}" alt=""></span></div>`;}).join('');
+ const act=fon.length?`<div class="hb-act pf-act"><span>Showing ${ord.length} of ${PF_PRODS.length} products</span><div class="sr-chips">${fon.map(k=>`<span class="sr-chip sr-on">${PF_FLBL[k]}<span role="button" aria-label="Remove ${PF_FLBL[k]}" data-act="pfRm" data-v="${k}">${I('x',12)}</span></span>`).join('')}</div><span class="sr-clr" role="button" data-act="pfClear">Clear all</span></div>`:'';
+ const empty=`<div id="pfEmpty" class="hb-empty"${shown?' hidden':''}><b>${S.pfQ?`No products match “${pfEsc(S.pfQ.trim())}”`:'No products match these filters'}</b><span>Try another name or HSN code, or clear what you’ve set.</span><span class="dh-ob" role="button" data-act="pfClearAll">Clear search and filters</span></div>`;
  return pfPage(`<div class="pf-wrap">${pfTabs()}
  <div class="pf-body">
   <div class="pf-top"><div class="pf-hero"><img src="${IMG.cloud}" alt="" class="pf-cl1"><img src="${IMG.cloud}" alt="" class="pf-cl2">
@@ -2559,14 +2596,14 @@ function pgMyBiz(){
    <div class="pf-facts">${PF_FACTS.map(([i,k,v])=>`<div class="pf-fact"><span>${k}</span><b>${v}</b></div>`).join('')}</div></div>
   ${pfStats()}</div>
   <section class="pf-cat"><div class="pf-sech"><h2>Catalogue</h2>${stAdd('Add product')}</div>
-   <div class="pf-tb"><div class="pf-tbl"><div class="dh-fld" style="width:360px"><img src="${IMG.hSrch}" alt="">Search products by name or HSN</div><div class="pf-tbb"><span class="dh-ob"><img src="${IMG.hFilt}" alt="">Filters</span><span class="dh-ob"><img src="${IMG.hSort}" alt="">Sort</span></div></div><div class="pf-tbr"><div class="pf-vt" role="radiogroup" aria-label="Product view"><span class="pf-vb${tile?'':' pf-von'}" role="radio" aria-label="List view" aria-checked="${!tile}" data-act="pfView" data-v="list">${I('list',16)}</span><span class="pf-vb${tile?' pf-von':''}" role="radio" aria-label="Tile view" aria-checked="${tile}" data-act="pfView" data-v="tile">${I('grid',16)}</span></div></div></div>
-   ${tile?`<div class="pf-tiles${S.mi==='pfView'?' mi-fade':''}">${tiles}</div>`:`<div class="pf-tbl-list${S.mi==='pfView'?' mi-fade':''}"><div class="pf-th-row"><span class="pf-c0">Product</span><span class="pf-c1">MOQ</span><span class="pf-c2">Views</span><span class="pf-c3">Visible</span><span class="pf-c4"></span></div>${rows}</div>`}</section>
+   <div class="pf-tb"><div class="pf-tbl"><div class="dh-fld q-fld" style="width:360px"><img src="${IMG.hSrch}" alt=""><input id="pfQ" value="${pfEsc(S.pfQ??'')}" placeholder="Search products by name or HSN" autocomplete="off" aria-label="Search products" oninput="pfSearch(this)" onkeydown="if(event.key==='Escape'){this.value='';pfSearch(this);}"><span class="pf-qx" role="button" aria-label="Clear search" data-act="pfQClear"${S.pfQ?'':' hidden'}>${I('x',14)}</span></div><div class="pf-tbb">${(()=>{const n=Object.values(S.pfF??{}).filter(Boolean).length,sr=S.pfSort??'views';return`<span class="dh-ob hb-btn${S.pfPop==='f'||n?' hb-on':''}" role="button" aria-haspopup="dialog" aria-expanded="${S.pfPop==='f'}" data-act="pfOpen" data-v="f"><img src="${IMG.hFilt}" alt="">Filters${n?`<em>${n}</em>`:''}</span><span class="dh-ob hb-btn${S.pfPop==='s'||sr!=='views'?' hb-on':''}" role="button" aria-haspopup="menu" aria-expanded="${S.pfPop==='s'}" data-act="pfOpen" data-v="s"><img src="${IMG.hSort}" alt="">${sr==='views'?'Sort':PF_SORT.find(x=>x[0]===sr)[1]}</span>`;})()}</div></div><div class="pf-tbr"><div class="pf-vt" role="radiogroup" aria-label="Product view"><span class="pf-vb${tile?'':' pf-von'}" role="radio" aria-label="List view" aria-checked="${!tile}" data-act="pfView" data-v="list">${I('list',16)}</span><span class="pf-vb${tile?' pf-von':''}" role="radio" aria-label="Tile view" aria-checked="${tile}" data-act="pfView" data-v="tile">${I('grid',16)}</span></div></div></div>
+   ${act}${empty}${tile?`<div class="pf-tiles${S.mi==='pfView'||S.mi==='pf'?' mi-fade':''}"${shown?'':' hidden'}>${tiles}</div>`:`<div class="pf-tbl-list${S.mi==='pfView'||S.mi==='pf'?' mi-fade':''}"${shown?'':' hidden'}><div class="pf-th-row"><span class="pf-c0">Product</span><span class="pf-c1">MOQ</span><span class="pf-c2">Views</span><span class="pf-c3">Visible</span><span class="pf-c4"></span></div>${rows}</div>`}</section>
   <section class="pf-certs"><div class="pf-sech"><h2>Certificates and licences</h2>${stAdd('Add certificate','stOpen','certs')}</div><div class="pf-clist">${PF_CERTS.map(pfCert).join('')}</div></section>
- </div></div>`);}
+ </div></div>`)+pfPopover();}
 const PF_CERTS=[['ISO 9001:2015','No. 990511 · Valid till Mar 2027','Certificate of Registration','TNV Global · Quality management system',0,'certQms'],['ZED Gold','Issued Nov 2024 · Valid for 3 years','ZED certificate','Ministry of MSME · Zero Defect Zero Effect',1,'certZed']];
 function stAdd(l,act,v){return`<span class="dh-bs st-add" role="button"${act?` data-act="${act}"${v?` data-v="${v}"`:''}`:''}>${I('plus',16)}${l}</span>`;}
 function pfOk(t){return`<span class="pf-bdg pf-ok"><img src="${IMG.pfDotG}" alt="">${t||'Verified'}</span>`;}
-function pfCert(c,i){return`<article class="pf-cr"><span class="pf-cpg pf-cimg" role="button" aria-label="Preview ${c[0]}" data-act="pfCertOpen" data-v="${i}"><img src="${IMG[c[5]]}" alt=""></span><div class="pf-ctx"><b>${c[0]}${c[4]?pfOk():''}</b><span>${c[3]}</span><i>${c[1]}</i></div><span class="dh-ob pf-cv" role="button" data-act="pfCertOpen" data-v="${i}">${I('eye',16)}View</span><span class="pf-ib pf-tmore" role="button" aria-label="More options for ${c[0]}"><img src="${IMG.pfMore}" alt=""></span></article>`;}
+function pfCert(c,i){return`<article class="pf-cr"><span class="pf-cpg pf-cimg" role="button" aria-label="Preview ${c[0]}" data-act="pfCertOpen" data-v="${i}"><img src="${IMG[c[5]]}" alt=""></span><div class="pf-ctx"><b>${c[0]}</b><span>${c[3]}</span><i>${c[1]}</i></div><span class="dh-ob pf-cv" role="button" data-act="pfCertOpen" data-v="${i}">${I('eye',16)}View</span><span class="pf-ib pf-tmore" role="button" aria-label="More options for ${c[0]}"><img src="${IMG.pfMore}" alt=""></span></article>`;}
 function pfField(l,v,ro){return`<div class="pf-fd${ro?' pf-ro':''}"><span>${l}</span><div>${v}</div></div>`;}
 // Figma shows 142 / 300 for the seeded text; keep that baseline and count edits from it
 function pfCount(v){return Math.max(0,142+v.length-PF_ABOUT.length);}
@@ -3078,6 +3115,18 @@ Object.assign(A,{
  hbRm(v){const F={...(S.hbF??{})};delete F[v];S.hbF=F;mi('hb');render();},
  hbClear(){S.hbF={};mi('hb');render();},
  pfListTog(){if(S.unlisted){S.unlisted=false;toast('Your business is back on Discovery Hub');render();return;}S.pfAskUnlist=true;render();},
+ pfOpen(v){if(S.pfPop===v){S.pfPop=null;S.pfD=null;render();return;}S.pfPop=v;S.pfD={...(S.pfF??{})};render();},
+ pfClose(){S.pfPop=null;S.pfD=null;render();},
+ pfF(v){const D={...(S.pfD??{})};D[v]=D[v]?0:1;S.pfD=D;
+  app.querySelectorAll('.hb-pop [data-act="pfF"]').forEach(el=>{const on=!!D[el.dataset.v];el.classList.toggle('sr-on',on);el.setAttribute('aria-pressed',on);});
+  const n=pfFCount(D),b=document.getElementById('pfShow');if(b){b.className=(n?'dh-bp':'st-dis')+' hb-show';b.textContent=n?`Show ${n} product${n===1?'':'s'}`:'No matches';}},
+ pfDraftClear(){S.pfD={};render();},
+ pfApply(){if(!pfFCount(S.pfD??{}))return;S.pfF=Object.fromEntries(Object.entries(S.pfD??{}).filter(([,v])=>v));S.pfPop=null;S.pfD=null;mi('pf');render();},
+ pfSortSet(v){S.pfSort=v;S.pfPop=null;mi('pf');render();},
+ pfRm(v){const F={...(S.pfF??{})};delete F[v];S.pfF=F;mi('pf');render();},
+ pfClear(){S.pfF={};mi('pf');render();},
+ pfQClear(){S.pfQ='';render();setTimeout(()=>document.getElementById('pfQ')?.focus(),20);},
+ pfClearAll(){S.pfQ='';S.pfF={};mi('pf');render();},
  pfCertOpen(v){S.pfCert=+v;render();},
  pfCertClose(){S.pfCert=null;render();},
  pfListKeep(){S.pfAskUnlist=false;render();},
