@@ -1793,7 +1793,6 @@ textarea,input{caret-color:var(--pri)}
 .st-rt b .pf-bdg{margin-left:2px}
 .st-rt>span,.pf-modal p,.st-ph>span,.pf-ctx span{text-wrap:pretty}
 .st-card>.pf-sw{flex:none}
-.st-lgo{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font:500 13px/16px var(--ui);letter-spacing:.2px}
 .st-bl{display:block}
 .st-row.mi-out{height:0!important;min-height:0;padding-top:0;padding-bottom:0;border-width:0;opacity:0;overflow:hidden;transition:height .22s var(--ease),padding .22s var(--ease),min-height .22s var(--ease),opacity .16s}
 @media (prefers-reduced-motion:reduce){.st-row.mi-out{transition:none}}
@@ -2482,7 +2481,7 @@ function pfTier(g){return`<span class="pf-tier" style="gap:${g}px"><span class="
 function pfAvatar(ring){
  return`<span class="pf-av">${ring?'<span class="pf-ring"></span>':''}<img class="pf-lg" src="${IMG.hLogo}" alt="">${ring?`<span class="pf-rk"><img src="${IMG.pfRank}" class="pf-rk1" alt=""><img src="${IMG.pfRankStar}" class="pf-rk2" alt=""><img src="${IMG.pfRankRef}" class="pf-rk3" alt=""></span>`:''}</span>`;}
 function pfIdent(){return`<div class="pf-idl">${pfAvatar(1)}<div class="pf-nm"><div><b>Ratan Fabrics Pvt. Ltd.</b>${pfTier(4)}${S.unlisted?'<span class="pf-bdg pf-unl">Unlisted</span>':''}</div><span>Surat, Gujarat</span></div></div>`;}
-function pfStats(){return`<div class="pf-stband"><div class="pf-stcap">Last 30 days<span>Change compared with the 30 days before</span></div><div class="pf-stats">${PF_STATS.map(([k,v,d,bad])=>{const n=d.replace(' vs last month','').replace(/^[+−-]/,'');return`<div class="pf-stat"><span>${k}</span><div><b>${v}</b><i class="${bad?'pf-bad':''}" aria-label="${bad?'down':'up'} ${n} on the previous 30 days">${I(bad?'arrowD':'arrowU',12)}${n}</i></div></div>`;}).join('')}</div></div>`;}
+function pfStats(){return`<div class="pf-stband"><div class="pf-stats">${PF_STATS.map(([k,v,d,bad])=>{const n=d.replace(' vs last month','').replace(/^[+−-]/,'');return`<div class="pf-stat"><span>${k}</span><div><b>${v}</b><i class="${bad?'pf-bad':''}" title="Last 30 days, compared with the 30 days before" aria-label="${bad?'down':'up'} ${n} on the previous 30 days">${I(bad?'arrowD':'arrowU',12)}${n}</i></div></div>`;}).join('')}</div></div>`;}
 function pfPage(inner){return`<div class="dh pf-page">${sidebar()}<main class="dh-main"><div class="dh-content">${topbar()}${inner}</div></main></div>`;}
 function pgMyBiz(){
  const vis=S.pfVis??[1,1,1,1,1,0],tile=(S.pfView??'list')==='tile';
@@ -2499,10 +2498,10 @@ function pgMyBiz(){
    <div class="pf-hhr"></div>
    <div class="pf-facts">${PF_FACTS.map(([i,k,v])=>`<div class="pf-fact"><span>${k}</span><b>${v}</b></div>`).join('')}</div></div>
   ${pfStats()}</div>
-  <section class="pf-cat"><div class="pf-sech"><h2>Catalogue<em>${PF_PRODS.length} products</em></h2>${stAdd('Add product')}</div>
+  <section class="pf-cat"><div class="pf-sech"><h2>Catalogue</h2>${stAdd('Add product')}</div>
    <div class="pf-tb"><div class="pf-tbl"><div class="dh-fld" style="width:360px"><img src="${IMG.hSrch}" alt="">Search products by name or HSN</div><div class="pf-tbb"><span class="dh-ob"><img src="${IMG.hFilt}" alt="">Filters</span><span class="dh-ob"><img src="${IMG.hSort}" alt="">Sort</span></div></div><div class="pf-tbr"><div class="pf-vt" role="radiogroup" aria-label="Product view"><span class="pf-vb${tile?'':' pf-von'}" role="radio" aria-label="List view" aria-checked="${!tile}" data-act="pfView" data-v="list">${I('list',16)}</span><span class="pf-vb${tile?' pf-von':''}" role="radio" aria-label="Tile view" aria-checked="${tile}" data-act="pfView" data-v="tile">${I('grid',16)}</span></div></div></div>
    ${tile?`<div class="pf-tiles${S.mi==='pfView'?' mi-fade':''}">${tiles}</div>`:`<div class="pf-tbl-list${S.mi==='pfView'?' mi-fade':''}"><div class="pf-th-row"><span class="pf-c0">Product</span><span class="pf-c1">MOQ</span><span class="pf-c2">Views</span><span class="pf-c3">Visible</span><span class="pf-c4"></span></div>${rows}</div>`}</section>
-  <section class="pf-certs"><div class="pf-sech"><h2>Certificates and licences<em>${PF_CERTS.length}</em></h2>${stAdd('Add certificate','stOpen','certs')}</div><div class="pf-clist">${PF_CERTS.map(pfCert).join('')}</div></section>
+  <section class="pf-certs"><div class="pf-sech"><h2>Certificates and licences</h2>${stAdd('Add certificate','stOpen','certs')}</div><div class="pf-clist">${PF_CERTS.map(pfCert).join('')}</div></section>
  </div></div>`);}
 const PF_CERTS=[['ISO 9001:2015','No. 990511 · Valid till Mar 2027','Certificate of Registration','Quality Management System',0],['Udyam registration','UDYAM-GJ-22-0047821 · Issued Jun 2022','Udyam Registration Certificate','Ministry of MSME',1]];
 function stAdd(l,act,v){return`<span class="dh-bs st-add" role="button"${act?` data-act="${act}"${v?` data-v="${v}"`:''}`:''}>${I('plus',16)}${l}</span>`;}
@@ -2522,7 +2521,7 @@ const ST_HSN=[['5208 11 90','Woven fabrics of cotton, unbleached',1],['5208 12 0
 const ST_PEOPLE=[{id:'as',i:'AS',n:'Ankit Shah',r:'Director',full:'Ankit Rameshbhai Shah',pan:'AAKPS••••K',dob:'14 Aug 1984'},{id:'ps',i:'PS',n:'Priya Shah',r:'Director',full:'Priya Ankit Shah',pan:'BQRPS••••L',dob:'02 Mar 1987'},{id:'rp',i:'RP',n:'Rakesh Patel',r:'Authorised signatory',full:'Rakesh Mohanlal Patel',pan:'AGHPP••••M',dob:'21 Nov 1979'}];
 const ST_VIS=[['about','About'],['catalogue','Catalogue'],['bmr','BMR score'],['places','Addresses and plant locations'],['certs','Certifications and licences'],['ids','GST, PAN and HSN',1],['contacts','Phone, email and key people',1]];
 const ST_VOPT=[['public','Public'],['conn','Connections only'],['req','On request'],['none','No one']];
-const ST_BLOCK0=[['QuickTrade Exports','Blocked 12 Nov','QE','#EDF2FF','#334D99','Exporter · Mumbai'],['GreenLeaf Organics','Blocked 15 Nov','GO','#EBFAF0','#1A7340','Organic cotton · Indore'],['BrightFuture Tech','Blocked 18 Nov','BT','#FFF2E5','#99591A','Textile machinery · Ludhiana']];
+const ST_BLOCK0=[['QuickTrade Exports','Blocked 12 Nov','QE','b','Exporter · Mumbai'],['GreenLeaf Organics','Blocked 15 Nov','GO','s','Organic cotton · Indore'],['BrightFuture Tech','Blocked 18 Nov','BT','b','Textile machinery · Ludhiana']];
 function mi(k){S.mi=k;setTimeout(()=>{if(S.mi===k)S.mi=null;},450);}
 function stEsc(v){return pfEsc(String(v));}
 function stVal(k,d){const f=S.stF??{};return k in f?f[k]:((S.stSaved??{})[k]??d);}
@@ -2557,7 +2556,7 @@ function stPanel(t){
   <section class="pf-grp"><h3>Who can see each section</h3>
   <div class="st-list">${ST_VIS.map(([k,l,sen])=>`<div class="st-row st-vr"><div class="st-rt st-rl"><b>${l}</b>${sen?'<span class="st-sen">Sensitive</span>':''}</div><select class="st-pill" data-k="${k}" onchange="stVis(this)" aria-label="Who can see ${l}">${ST_VOPT.filter(([v])=>v!=='req'||k==='bmr'||sen||vis[k]==='req').map(([v,o])=>`<option value="${v}"${vis[k]===v?' selected':''}>${o}</option>`).join('')}</select></div>`).join('')}</div>
   <div class="st-card st-priv"><div class="st-rt"><b>Private account</b><span>Only your name, city and industry are visible. Everything else needs your approval.</span></div><img class="pf-sw" src="${priv?IMG.pfTogOn:IMG.pfTogOff}" alt="" role="switch" aria-checked="${priv}" aria-label="Private account" data-act="stPriv"></div></section>
-  <section class="pf-grp"><div class="st-ph"><h3>Blocked businesses</h3><span>They can’t see your profile, catalogue or message you.</span></div>${bl.length?`<div class="st-list st-bl">${bl.map(([n,d,i,bg,fg,sub])=>`<div class="st-row"><span class="st-lgo" style="background:${bg};color:${fg}" aria-hidden="true">${i}</span><div class="st-rt"><b>${n}</b><span>${sub} · ${d}</span></div><span class="dh-ob st-ob" role="button" data-act="stUnblock" data-v="${n}">Unblock</span></div>`).join('')}</div>`:'<p class="st-empty">You haven’t blocked anyone.</p>'}</section>`;}
+  <section class="pf-grp"><div class="st-ph"><h3>Blocked businesses</h3><span>They can’t see your profile, catalogue or message you.</span></div>${bl.length?`<div class="st-list st-bl">${bl.map(([n,d,i,rk,sub])=>`<div class="st-row">${nwAv({i},nwRank(rk))}<div class="st-rt"><b>${n}</b><span>${sub} · ${d}</span></div><span class="dh-ob st-ob" role="button" data-act="stUnblock" data-v="${n}">Unblock</span></div>`).join('')}</div>`:'<p class="st-empty">You haven’t blocked anyone.</p>'}</section>`;}
  // profile
  return`<section class="pf-grp"><h3>Profile</h3>
   <div class="pf-logo">${pfAvatar(0)}<div class="st-lg"><b>Business logo</b><span>Square PNG or JPG, at least 200 × 200 px</span><div><span class="dh-bs st-add" role="button">${I('camera',16)}Change logo</span><span class="pf-gh" role="button">Remove</span></div></div></div>
@@ -2635,7 +2634,7 @@ function pgSearch(){const tab=S.srTab??'biz',q=S.srQ??'cotton',dr=S.srDraft??q,t
  <div class="sr-bar"><label class="sr-in"><img src="${IMG.hSrch}" alt=""><input id="srIn" value="${pfEsc(dr)}" placeholder="Search businesses, products or HSN" autocomplete="off" aria-label="Search" role="combobox" aria-controls="srDD" onfocus="srFocus(this)" oninput="srInput(this)" onkeydown="srKey(event,this)" onblur="srBlur()"></label><span id="srGo" class="sr-go${ty?' sr-on':''}" role="button" data-act="srRun">Search</span>
   <div id="srDD" class="sr-dd" role="listbox" onmousedown="event.preventDefault()"${ty&&srDD(dr)?'':' hidden'}>${srDD(dr)}</div></div>
  <div class="sr-cols">${srFilters()}<div class="sr-res">
-  <div class="sr-tabs" role="tablist"><span class="sr-tab${tab==='biz'?' sr-on':''}" role="tab" aria-selected="${tab==='biz'}" data-act="srTab" data-v="biz">Businesses<em>48</em></span><span class="sr-tab${tab==='prod'?' sr-on':''}" role="tab" aria-selected="${tab==='prod'}" data-act="srTab" data-v="prod">Products<em>186</em></span></div>
+  <div class="sr-tabs" role="tablist"><span class="sr-tab${tab==='biz'?' sr-on':''}" role="tab" aria-selected="${tab==='biz'}" data-act="srTab" data-v="biz">Businesses</span><span class="sr-tab${tab==='prod'?' sr-on':''}" role="tab" aria-selected="${tab==='prod'}" data-act="srTab" data-v="prod">Products</span></div>
   <div class="sr-meta"><span>Showing ${tab==='biz'?'48 results':'186 products'} for “${pfEsc(q)}”</span><span class="sr-sort">Sort: Relevance${I('chevD',16)}</span></div>
   ${tab==='biz'?`<div class="sr-g2${S.mi==='srTab'?' mi-fade':''}">${SR_BIZ.map(srBizCard).join('')}</div>`:`<div class="sr-g3${S.mi==='srTab'?' mi-fade':''}">${SR_PROD.map(srProdCard).join('')}</div>`}
   <span class="dh-ob sr-more">Show more results</span></div></div></div>`);}
@@ -2757,7 +2756,7 @@ function pgNetwork(){
    <div class="dh-tabs nw-tabs" role="tablist"><span class="dh-tab" role="tab" data-act="go" data-v="repeat"><img src="${IMG.nwTabD}" alt="">Discover businesses</span><span class="dh-tab nw-on" role="tab" aria-selected="true"><img src="${IMG.nwTabN}" alt="">My network<em>2</em></span><span class="dh-tab" role="tab" data-act="go" data-v="mybiz"><img src="${IMG.nwTabB}" alt="">My business</span><span class="dh-bl"></span></div></div>
   <div class="nw-cols">
    <section class="nw-main">
-    <div class="nw-seg" role="tablist"><span class="nw-sg nw-sgon" role="tab" aria-selected="true"><b>Connections</b><i>48</i></span><span class="nw-sg" role="tab" aria-disabled="true"><b>Saved</b><i>6</i></span><span class="nw-sg" role="tab" aria-disabled="true"><b>Sent</b><i>2</i></span></div>
+    <div class="nw-seg" role="tablist"><span class="nw-sg nw-sgon" role="tab" aria-selected="true"><b>Connections</b></span><span class="nw-sg" role="tab" aria-disabled="true"><b>Saved</b></span><span class="nw-sg" role="tab" aria-disabled="true"><b>Sent</b></span></div>
     <div class="nw-fld"><img src="${IMG.nwSrch}" width="16" height="16" alt="">Search your connections</div>
     <div class="nw-list">${NW_CONN.map(row).join('<div class="nw-dv"></div>')}</div>
    </section>
