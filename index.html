@@ -1920,6 +1920,36 @@ textarea,input{caret-color:var(--pri)}
 #app [data-act]:focus-visible,#app .dh-open:focus-visible{outline:2px solid #2F7FE0;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.dh-bp,.dh-bm,.dh-ib,.dh-tab,.dh-save,.dh-link,.bp-ib,.bp-chip,.bp-fb,.bp-cp,.dh-open,.dh-link img,.bp-bk img{transition:none}.dh-save:active,.bp-ib:active,.bp-chip:active,.dh-bm:active,.bp-fb:active,.dh-ib:active,.bp-cp:active{transform:none}}
 .nw-dk.nw-shut .nw-dk-hd{padding:16px 20px 18px 18px}
+
+/* My network, Messages, Edit profile: hover and states (10 Dec) */
+.nw-list>.nw-row:not([hidden])~.nw-row:not([hidden]){border-top:1px solid #EFEFEF}
+.nw-list>.nw-row[hidden]{display:none}
+.nw-open{cursor:pointer;margin:0 -12px;padding:14px 12px;border-radius:12px;transition:background-color .18s var(--ease)}
+.nw-open:hover{background:#F8FAFC}
+.nw-st{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:#F5F5F5;font:500 12px/16px var(--ui);color:var(--ink2)}
+.nw-emp{margin-top:8px}.nw-emp[hidden]{display:none}
+.nw-sg{cursor:pointer;transition:background-color .18s var(--ease),border-color .18s var(--ease)}
+.nw-sg:not(.nw-sgon):hover{background:#FAFAFA;border-color:#D4D4D4}
+.nw-sg.nw-sgon{cursor:default}
+.nw-fld.q-fld{padding:0 16px}.nw-fld.q-fld:focus-within{padding:0 15px}
+.nw-more{cursor:pointer;transition:background-color .18s var(--ease)}
+.nw-more:hover{background:#F2F2F2}
+.nw-dk-ib{width:32px;height:32px;border-radius:50%;transition:background-color .18s var(--ease)}
+.nw-dk-ib:hover{background:#F2F2F2}
+.nw-dk-it{transition:background-color .18s var(--ease)}
+.nw-dk-it:hover{background:#F8FAFC}
+.ms-back{transition:color .18s var(--ease)}
+.ms-back:hover{color:#1F5FBF}
+.ms-send{transition:filter .18s var(--ease),box-shadow .18s var(--ease)}
+.ms-send:hover{filter:brightness(1.18);box-shadow:0 4px 12px -4px rgba(15,23,42,.35)}
+.ms-vfp{cursor:pointer;transition:background-color .18s var(--ease)}
+.ms-vfp:hover{background:#EDEDED}
+.ms-srch.q-fld{padding:0 14px}.ms-srch.q-fld:focus-within{padding:0 13px}
+.ms-srch input{font-size:13px}
+.ms-list>.ms-row[hidden]{display:none}
+.st-in,.pf-about textarea,.dh-fld.q-fld,.ms-srch{transition:border-color .18s var(--ease)}
+.st-in:not(:focus):hover,.pf-about textarea:not(:focus):hover,.dh-fld.q-fld:not(:focus-within):hover,.ms-srch:not(:focus-within):hover{border-color:#BDBDBD}
+.nw-sg:active,.nw-more:active,.ms-vfp:active,.nw-dk-ib:active{transform:scale(.96)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
@@ -2819,7 +2849,7 @@ function pgSearch(){const tab='biz',q=S.srQ??'cotton',dr=S.srDraft??q,ty=!!S.srT
 const BIZ={};
 function bizReg(c){const k=c.to||c.id||c.n.toLowerCase().replace(/&amp;/g,'and').replace(/[^a-z0-9]+/g,'-');BIZ[k]=c;return k;}
 function bizSt(k,c){const h=(S.hubAct??{})[k],r=(S.srAct??{})[k];
- if(h==='conn'||r==='conn')return'conn';if(h==='sent'||r==='sent'||(S.bpSent??{})[k])return'sent';if(h==='ign')return'none';
+ if(h==='conn'||r==='conn')return'conn';if(h==='wd')return'none';if(h==='sent'||r==='sent'||(S.bpSent??{})[k])return'sent';if(h==='ign')return'none';
  const f=c&&c.foot||'';return/Request sent/.test(f)?'sent':/>Message</.test(f)?'conn':/>Accept</.test(f)||c&&c.req?'req':'none';}
 function bpGuess(ind){const t=[
  [/viscose/i,[['Viscose filament yarn','HSN 5403 · Minimum order 100 kg'],['Viscose spun yarn, 30s','HSN 5510 · Minimum order 200 kg'],['Viscose-polyester blend yarn','HSN 5509 · Minimum order 200 kg'],['Dyed viscose yarn','HSN 5510 · Minimum order 100 kg']]],
@@ -2897,7 +2927,7 @@ function bpPage(d){
      <div class="bp-ct"><span class="bp-ci"><img src="${IMG.bpMail}" alt=""></span><div class="bp-cp" data-act="stCopy" data-v="${o.em}" aria-label="Copy email"><u>${o.em}</u><img src="${IMG.bpCopy}" alt=""></div></div></div></div>`}</div>
   <div class="bp-foot"><span class="bp-fb" role="button" data-act="bpShare"><img src="${IMG.bpShare}" alt="">Share profile</span><span class="bp-fb bp-rep"><img src="${IMG.bpReport}" alt="">Report</span></div></aside>`;
  return`<div class="dh" style="min-height:${d.h}px">${sidebar()}<main class="dh-main"><div class="dh-content">${topbar()}
-  <div class="bp-back" data-act="go" data-v="${S.bpFrom==='search'?'search':'repeat'}" role="link"><span class="bp-bk"><img src="${IMG.bpBack}" alt=""></span>${S.bpFrom==='search'?'Search results':'Discover businesses'}</div>
+  <div class="bp-back" data-act="go" data-v="${S.bpFrom||'repeat'}" role="link"><span class="bp-bk"><img src="${IMG.bpBack}" alt=""></span>${{search:'Search results',network:'My network',messages:'Messages',mybiz:'My business'}[S.bpFrom]||'Discover businesses'}</div>
   ${header}
   <div class="bp-cols">${main}${rail}</div></div></main></div>`;}
 
@@ -2947,10 +2977,25 @@ function nwDock(){
   <div class="nw-dk-ls">${NW_MSGS.map(item).join('')}</div>
   <div class="nw-dk-ft" role="button" data-act="go" data-v="messages"><span>Go to all messages</span></div>`}
  </div></div>`;}
+function nwSearch(el){const q=el.value.trim().toLowerCase(),rows=[...app.querySelectorAll('.nw-list>.nw-row')];let n=0;rows.forEach(r=>{const ok=!q||r.dataset.n.includes(q);r.hidden=!ok;if(ok)n++;});
+ const e=document.getElementById('nwEmpty');if(!e||!rows.length)return;e.hidden=n>0;e.querySelector('b').textContent=`No results for “${el.value.trim()}”`;e.querySelector('span').textContent='Try another name.';}
+function msSearch(el){S.msQ=el.value;const q=el.value.trim().toLowerCase();app.querySelectorAll('.ms-list>.ms-row').forEach(r=>{r.hidden=!!q&&!r.textContent.toLowerCase().includes(q);});}
 function pgNetwork(){
  const gone=S.nwGone??[];
  const reqs=NW_REQ.filter(r=>!gone.includes(r.id));
- const row=c=>`<div class="nw-row">${nwAv(c,nwRank(c.rk))}<div class="nw-tx"><b>${c.n}</b><span>${c.s}</span></div>
+ if(!BIZ['shree-ambica-packaging'])hubPage(false);SR_BIZ.forEach(bizReg);
+ const seg=S.nwSeg??'conn',RK={ex:'g',mod:'s',weak:'b'};
+ const isSaved=k=>{const c=BIZ[k],h=S.hubSaved??{};return(k in h?h[k]:!!c.saved)||!!(S.srSaved??{})[k]||!!(S.bpSaved??{})[k];};
+ const keys=Object.keys(BIZ);
+ const seen=new Set(),uniq=k=>{const n=BIZ[k].n;if(seen.has(n))return false;seen.add(n);return true;};
+ const saved=keys.filter(k=>isSaved(k)).filter(uniq);seen.clear();
+ const sent=keys.filter(k=>bizSt(k,BIZ[k])==='sent').filter(uniq);
+ const bz=k=>{const c=BIZ[k];return{n:c.n,s:`${c.f[2]} · ${c.loc.split(',')[0]}`,img:c.img,i:c.i,rk:RK[c.b||c.t]||'s'};};
+ const brow=(k,act)=>{const c=bz(k);return`<div class="nw-row nw-open" data-act="bizOpen" data-v="${k}" data-n="${c.n.toLowerCase()}">${nwAv(c,nwRank(c.rk))}<div class="nw-tx"><b>${c.n}</b><span>${c.s}</span></div>${act}</div>`;};
+ const list=seg==='saved'?saved.map(k=>brow(k,`${bizSt(k,BIZ[k])==='sent'?'<span class="nw-st">Request sent</span>':''}<span class="dh-bs nw-msg" role="button" data-act="nwUnsave" data-v="${k}">Remove</span>`))
+  :seg==='sent'?sent.map(k=>brow(k,`<span class="dh-bs nw-msg" role="button" data-act="nwWithdraw" data-v="${k}">Withdraw</span>`)):null;
+ const empty=seg==='saved'?['Nothing saved yet','Save businesses from Discovery Hub to find them here.']:['No pending requests','Requests you send appear here until they’re accepted.'];
+ const row=c=>`<div class="nw-row" data-n="${c.n.toLowerCase()}">${nwAv(c,nwRank(c.rk))}<div class="nw-tx"><b>${c.n}</b><span>${c.s}</span></div>
   <span class="dh-bs nw-msg" role="button" data-act="openChat" data-v="${c.n}">Message</span>
   <span class="nw-more" role="button" aria-label="More"><img src="${IMG.nwMore}" width="16" height="16" alt=""></span></div>`;
  const req=r=>`<article class="nw-req"><div class="nw-rh">${nwAv(r,nwRank(r.rk))}<div class="nw-rn"><b>${r.n}</b><span>${r.s}</span></div></div>
@@ -2961,9 +3006,10 @@ function pgNetwork(){
    <div class="dh-tabs nw-tabs" role="tablist"><span class="dh-tab" role="tab" data-act="go" data-v="repeat"><img src="${IMG.nwTabD}" alt="">Discover businesses</span><span class="dh-tab nw-on" role="tab" aria-selected="true"><img src="${IMG.nwTabN}" alt="">My network<em>2</em></span><span class="dh-tab" role="tab" data-act="go" data-v="mybiz"><img src="${IMG.nwTabB}" alt="">My business</span><span class="dh-bl"></span></div></div>
   <div class="nw-cols">
    <section class="nw-main">
-    <div class="nw-seg" role="tablist"><span class="nw-sg nw-sgon" role="tab" aria-selected="true"><b>Connections</b></span><span class="nw-sg" role="tab" aria-disabled="true"><b>Saved</b></span><span class="nw-sg" role="tab" aria-disabled="true"><b>Sent</b></span></div>
-    <div class="nw-fld"><img src="${IMG.nwSrch}" width="16" height="16" alt="">Search your connections</div>
-    <div class="nw-list">${NW_CONN.map(row).join('<div class="nw-dv"></div>')}</div>
+    <div class="nw-seg" role="tablist">${[['conn','Connections'],['saved','Saved'],['sent','Sent']].map(([k,l])=>`<span class="nw-sg${seg===k?' nw-sgon':''}" role="tab" aria-selected="${seg===k}" data-act="nwSeg" data-v="${k}"><b>${l}</b></span>`).join('')}</div>
+    <div class="nw-fld q-fld"><img src="${IMG.nwSrch}" width="16" height="16" alt=""><input id="nwQ" value="" placeholder="Search ${seg==='conn'?'your connections':seg==='saved'?'saved businesses':'sent requests'}" autocomplete="off" aria-label="Search" oninput="nwSearch(this)" onkeydown="if(event.key==='Escape'){this.value='';nwSearch(this);}"></div>
+    <div class="nw-list${S.mi==='nwSeg'?' mi-fade':''}">${list?list.join(''):NW_CONN.map(row).join('')}</div>
+    <div id="nwEmpty" class="hb-empty nw-emp"${list&&!list.length?'':' hidden'}><b>${list&&!list.length?empty[0]:'No matches'}</b><span>${list&&!list.length?empty[1]:'Try another name.'}</span></div>
    </section>
    <aside class="nw-rail">${reqs.length?`<section class="nw-reqs"><h2>Requests</h2><div class="nw-rl">${reqs.map(req).join('')}</div></section>`:''}</aside>
   </div></div></main></div>${nwDock()}</div>`;}
@@ -3005,7 +3051,7 @@ function pgMessages(){
  <div class="ms-head"><span class="ms-back" data-act="go" data-v="network" role="link">←  My network</span><h1>Messages</h1></div>
  <div class="ms-cols"><div class="ms-chat">
   <div class="ms-list">
-   <div class="ms-sw"><div class="ms-srch"><img src="${IMG.msSearch}" alt="">Search messages</div></div>
+   <div class="ms-sw"><div class="ms-srch q-fld"><img src="${IMG.msSearch}" alt=""><input value="" placeholder="Search messages" autocomplete="off" aria-label="Search messages" oninput="msSearch(this)" onkeydown="if(event.key==='Escape'){this.value='';msSearch(this);}"></div></div>
    ${MS_CONVS.map(row).join('')}
   </div>
   <div class="ms-open">
@@ -3023,7 +3069,7 @@ function pgMessages(){
     <div class="ms-id"><span class="ms-avr"><span class="ms-lg"><img src="${IMG.msAarav}" alt=""></span>${rank}</span>
      <div class="ms-nm"><b>Aarav Ethnic Wear</b><span>Jaipur, Rajasthan</span></div><span class="ms-tier">BMR 2</span></div>
     <div class="ms-facts"><div><span>Industry</span><b>Ethnic wear</b></div><div><span>Experience</span><b>9 years</b></div></div></div>
-    <span class="ms-vfp" role="button">View Full Profile</span></div>
+    <span class="ms-vfp" role="button" data-act="bizOpen" data-v="${bizReg({n:'Aarav Ethnic Wear',loc:'Jaipur, Rajasthan',img:'msAarav',f:['09 years','Small','Ethnic wear'],ph:'none',foot:'>Message<'})}">View full profile</span></div>
   </div></aside>`:''}
  </div></div>
  </div></main></div>`;}
@@ -3266,7 +3312,7 @@ Object.assign(A,{
 
 Object.assign(A,{
  bpShare(){navigator.clipboard?.writeText(location.href).catch(()=>{});toast('Profile link copied');},
- bizOpen(v){const c=BIZ[v];S.bpFrom=S.screen==='search'?'search':'repeat';if(c&&c.to){go(c.to);return;}S.bpCur=v;go('biz');},
+ bizOpen(v){const c=BIZ[v];S.bpFrom=['search','network','messages','mybiz'].includes(S.screen)?S.screen:'repeat';if(c&&c.to){go(c.to);return;}S.bpCur=v;go('biz');},
  hubConnect(v){S.hubAct={...(S.hubAct??{}),[v]:'sent'};mi('hc'+v);toast('Request sent to '+(BIZ[v]?.n??'business'));render();},
  hubAccept(v){S.hubAct={...(S.hubAct??{}),[v]:'conn'};mi('hc'+v);toast('You are now connected with '+(BIZ[v]?.n??'business'));render();},
  hubIgnore(v){S.hubAct={...(S.hubAct??{}),[v]:'ign'};toast('Request ignored',()=>{const m={...(S.hubAct??{})};delete m[v];S.hubAct=m;});render();},
@@ -3277,6 +3323,9 @@ Object.assign(A,{
 });
 
 Object.assign(A,{
+ nwSeg(v){S.nwSeg=v;mi('nwSeg');render();},
+ nwUnsave(v){const c=BIZ[v],undo={hub:{...(S.hubSaved??{})},sr:{...(S.srSaved??{})},bp:{...(S.bpSaved??{})}};S.hubSaved={...undo.hub,[v]:false};S.srSaved={...undo.sr,[v]:false};S.bpSaved={...undo.bp,[v]:false};toast(`Removed ${c?.n??'business'} from saved`,()=>{S.hubSaved=undo.hub;S.srSaved=undo.sr;S.bpSaved=undo.bp;});render();},
+ nwWithdraw(v){const c=BIZ[v],undo={h:{...(S.hubAct??{})},r:{...(S.srAct??{})},b:{...(S.bpSent??{})}};S.hubAct={...undo.h,[v]:'wd'};const r={...undo.r};delete r[v];S.srAct=r;const b={...undo.b};delete b[v];S.bpSent=b;toast(`Request to ${c?.n??'business'} withdrawn`,()=>{S.hubAct=undo.h;S.srAct=undo.r;S.bpSent=undo.b;});render();},
  nwDock(){S.nwDock=!(S.nwDock??true);render();},
  nwIgnore(v){S.nwGone=[...(S.nwGone??[]),v];render();},
  nwAccept(v){const r=NW_REQ.find(x=>x.id===v);S.nwGone=[...(S.nwGone??[]),v];toast(`Connected with ${r?r.n:'business'}`);render();}
