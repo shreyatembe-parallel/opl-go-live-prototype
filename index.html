@@ -1699,6 +1699,59 @@ textarea,input{caret-color:var(--pri)}
 .hb-empty b{font:400 18px/24px var(--head);color:var(--ink)}
 .hb-empty>span:not(.dh-ob){font:400 14px/20px var(--ui);color:var(--ink2);margin-bottom:10px}
 @media (prefers-reduced-motion:reduce){.hb-pop{animation:none}}
+
+/* My business: review-comment fixes (Mallika's frame 1716:25753) */
+.pf-body{gap:40px}
+.pf-top{display:flex;flex-direction:column;gap:16px}
+.pf-hero{padding:24px 28px 20px;gap:16px}
+.pf-hid{align-items:center;justify-content:space-between}
+.pf-idl{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}
+.pf-hero .pf-av{box-shadow:0 0 0 4px #fff}
+.pf-hhr{margin:0 -28px}
+.pf-unl{background:#FFF7ED;color:#9A3412}
+.pf-stats{gap:0;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.pf-stat{border:0;border-radius:0;padding:16px 20px;gap:4px;background:none}
+.pf-stat+.pf-stat{border-left:1px solid var(--line)}
+.pf-stat>div{display:flex;align-items:baseline;gap:8px}
+.pf-sech h2{display:flex;align-items:baseline;gap:8px}
+.pf-sech h2 em{font:400 14px/20px var(--ui);font-style:normal;color:var(--ink3)}
+.pf-tb{align-items:center}
+.pf-vt{gap:2px;padding:2px;border-radius:999px;background:#F5F5F5}
+.pf-vb{width:36px;height:32px;border:0;background:transparent;box-shadow:none;color:var(--ink3)}
+.pf-vb.pf-von{background:#fff;border:0;color:var(--ink);box-shadow:0 1px 2px rgba(12,20,22,.08),0 0 0 1px rgba(12,20,22,.04)}
+.pf-vb:not(.pf-von):hover{background:rgba(255,255,255,.6);color:var(--ink2)}
+.pf-clist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;width:100%;box-sizing:border-box}
+.pf-cr{display:flex;align-items:center;gap:16px;padding:16px 20px}
+.pf-cr+.pf-cr{border-top:1px solid var(--line)}
+.pf-cpg{position:relative;flex:none;width:44px;height:56px;box-sizing:border-box;padding:9px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;flex-direction:column;gap:4px;box-shadow:0 1px 2px rgba(12,20,22,.04)}
+.pf-cpg i{display:block;height:3px;border-radius:2px;background:#E5E5E5}
+.pf-cpg i:nth-child(1){width:60%;background:#D4D4D4}
+.pf-cpg i:nth-child(3){width:80%}
+.pf-cpg i:nth-child(4){width:50%}
+.pf-cpg em{position:absolute;left:-4px;bottom:6px;padding:1px 4px;border-radius:4px;background:#DC2626;color:#fff;font:500 9px/12px var(--ui);font-style:normal;letter-spacing:.2px}
+.pf-ctx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pf-ctx b{display:flex;align-items:center;gap:8px;font:500 14px/20px var(--ui);color:var(--ink)}
+.pf-ctx span{font:400 14px/20px var(--ui);color:var(--ink2)}
+.pf-ctx i{font:400 12px/16px var(--ui);font-style:normal;color:var(--ink3)}
+.pf-cv{height:36px;padding:0 14px;gap:6px;cursor:pointer;flex:none}
+.pf-cv .i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Edit profile finesse */
+.st-body .pf-grp>.pf-fd{width:100%}
+.pf-logo{gap:20px}
+.st-lg{display:flex;flex-direction:column;gap:2px}
+.st-lg b{font:500 14px/20px var(--ui);color:var(--ink)}
+.st-lg>span{font:400 12px/16px var(--ui);color:var(--ink3)}
+.st-lg>div{display:flex;align-items:center;gap:8px;margin-top:10px}
+.st-lg .st-add{height:36px;padding:0 14px}
+.st-lg .st-add .i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.st-src{display:inline-flex;align-items:center;gap:6px;font:400 12px/16px var(--ui);color:var(--ink3);white-space:nowrap}
+.st-src .i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.st-kv{width:100%;box-sizing:border-box;margin:0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.st-kv>div{padding:14px 20px;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line)}
+.st-kv>div:nth-child(-n+2){border-top:0}
+.st-kv>div:nth-child(2n){border-left:1px solid var(--line)}
+.st-kv dt{font:400 12px/16px var(--ui);color:var(--ink2)}
+.st-kv dd{margin:0;font:500 14px/20px var(--ui);color:var(--ink)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
@@ -2383,8 +2436,8 @@ function pfTabs(){
 function pfTier(g){return`<span class="pf-tier" style="gap:${g}px"><span class="pf-tg"><img src="${IMG.jTier}" style="width:182.22%;height:172.4%;left:-40.88%;top:-36.93%" alt=""><img src="${IMG.jTier2}" style="left:6.1px;top:6.37px;width:4.761px;height:6.372px" alt=""></span>Excellent</span>`;}
 function pfAvatar(ring){
  return`<span class="pf-av">${ring?'<span class="pf-ring"></span>':''}<img class="pf-lg" src="${IMG.hLogo}" alt="">${ring?`<span class="pf-rk"><img src="${IMG.pfRank}" class="pf-rk1" alt=""><img src="${IMG.pfRankStar}" class="pf-rk2" alt=""><img src="${IMG.pfRankRef}" class="pf-rk3" alt=""></span>`:''}</span>`;}
-function pfIdent(){return`<div class="pf-idl">${pfAvatar(1)}<div class="pf-nm"><div><b>Ratan Fabrics Pvt. Ltd.</b>${pfTier(4)}</div><span>Surat, Gujarat</span></div></div>`;}
-function pfStats(){return`<div class="pf-stats">${PF_STATS.map(([k,v,d,bad])=>`<div class="pf-stat"><span>${k}</span><b>${v}</b><i class="${bad?'pf-bad':''}">${d}</i></div>`).join('')}</div>`;}
+function pfIdent(){return`<div class="pf-idl">${pfAvatar(1)}<div class="pf-nm"><div><b>Ratan Fabrics Pvt. Ltd.</b>${pfTier(4)}${S.unlisted?'<span class="pf-bdg pf-unl">Unlisted</span>':''}</div><span>Surat, Gujarat</span></div></div>`;}
+function pfStats(){return`<div class="pf-stats">${PF_STATS.map(([k,v,d,bad])=>`<div class="pf-stat"><span>${k}</span><div><b>${v}</b><i class="${bad?'pf-bad':''}">${d}</i></div></div>`).join('')}</div>`;}
 function pfPage(inner){return`<div class="dh pf-page">${sidebar()}<main class="dh-main"><div class="dh-content">${topbar()}${inner}</div></main></div>`;}
 function pgMyBiz(){
  const vis=S.pfVis??[1,1,1,1,1,0],tile=(S.pfView??'list')==='tile';
@@ -2396,19 +2449,20 @@ function pgMyBiz(){
   <span class="pf-c1">${moq}</span><span class="pf-c2">${vw}</span><span class="pf-c3"><img class="pf-sw" src="${vis[i]?IMG.pfTogOn:IMG.pfTogOff}" alt="${vis[i]?'Visible':'Hidden'}" role="switch" aria-checked="${!!vis[i]}" data-act="pfTog" data-v="${i}"></span><span class="pf-c4 pf-ib" aria-label="More"><img src="${IMG.pfMore}" alt=""></span></div>`).join('');
  return pfPage(`<div class="pf-wrap">${pfTabs()}
  <div class="pf-body">
-  <div class="pf-hero"><img src="${IMG.cloud}" alt="" class="pf-cl1"><img src="${IMG.cloud}" alt="" class="pf-cl2">
+  <div class="pf-top"><div class="pf-hero"><img src="${IMG.cloud}" alt="" class="pf-cl1"><img src="${IMG.cloud}" alt="" class="pf-cl2">
    <div class="pf-hid">${pfIdent()}<div class="pf-hb"><span class="dh-ob" data-act="stOpen" data-v="privacy" style="cursor:pointer">Privacy and visibility</span><span class="dh-bp pf-bp40" data-act="stOpen" data-v="profile" style="cursor:pointer">Edit profile</span></div></div>
    <div class="pf-hhr"></div>
    <div class="dh-facts pf-facts">${PF_FACTS.map(([i,k,v])=>`<div class="dh-fig"><span class="dh-fi"><img src="${IMG[i]}" alt=""></span><div><span>${k}</span><b>${v}</b></div></div>`).join('')}</div></div>
-  ${pfStats()}
-  <div class="pf-cat"><div class="pf-tb"><div class="pf-tbl"><div class="dh-fld" style="width:360px"><img src="${IMG.hSrch}" alt="">Search for businesses or a product...</div><div class="pf-tbb"><span class="dh-ob"><img src="${IMG.hFilt}" alt="">Filters</span><span class="dh-ob"><img src="${IMG.hSort}" alt="">Sort</span></div></div><div class="pf-tbr"><div class="pf-vt" role="group" aria-label="Product view"><span class="pf-vb${tile?'':' pf-von'}" role="button" aria-label="List view" aria-pressed="${!tile}" data-act="pfView" data-v="list">${I('list',16)}</span><span class="pf-vb${tile?' pf-von':''}" role="button" aria-label="Tile view" aria-pressed="${tile}" data-act="pfView" data-v="tile">${I('grid',16)}</span></div><span class="dh-bs pf-add" role="button">${I('plus',16)}Add Product</span></div></div>
-   ${tile?`<div class="pf-tiles${S.mi==='pfView'?' mi-fade':''}">${tiles}</div>`:`<div class="pf-tbl-list${S.mi==='pfView'?' mi-fade':''}"><div class="pf-th-row"><span class="pf-c0">Product</span><span class="pf-c1">MOQ</span><span class="pf-c2">Views</span><span class="pf-c3">Visible</span><span class="pf-c4"></span></div>${rows}</div>`}</div>
-  <section class="pf-certs"><div class="pf-sech"><h2>Certificates</h2>${stAdd('Add certificate','stOpen','certs')}</div><div class="pf-cg">${PF_CERTS.map(pfCert).join('')}</div></section>
+  ${pfStats()}</div>
+  <section class="pf-cat"><div class="pf-sech"><h2>Catalogue<em>${PF_PRODS.length} products</em></h2>${stAdd('Add product')}</div>
+   <div class="pf-tb"><div class="pf-tbl"><div class="dh-fld" style="width:360px"><img src="${IMG.hSrch}" alt="">Search products by name or HSN</div><div class="pf-tbb"><span class="dh-ob"><img src="${IMG.hFilt}" alt="">Filters</span><span class="dh-ob"><img src="${IMG.hSort}" alt="">Sort</span></div></div><div class="pf-tbr"><div class="pf-vt" role="radiogroup" aria-label="Product view"><span class="pf-vb${tile?'':' pf-von'}" role="radio" aria-label="List view" aria-checked="${!tile}" data-act="pfView" data-v="list">${I('list',16)}</span><span class="pf-vb${tile?' pf-von':''}" role="radio" aria-label="Tile view" aria-checked="${tile}" data-act="pfView" data-v="tile">${I('grid',16)}</span></div></div></div>
+   ${tile?`<div class="pf-tiles${S.mi==='pfView'?' mi-fade':''}">${tiles}</div>`:`<div class="pf-tbl-list${S.mi==='pfView'?' mi-fade':''}"><div class="pf-th-row"><span class="pf-c0">Product</span><span class="pf-c1">MOQ</span><span class="pf-c2">Views</span><span class="pf-c3">Visible</span><span class="pf-c4"></span></div>${rows}</div>`}</section>
+  <section class="pf-certs"><div class="pf-sech"><h2>Certificates and licences<em>${PF_CERTS.length}</em></h2>${stAdd('Add certificate','stOpen','certs')}</div><div class="pf-clist">${PF_CERTS.map(pfCert).join('')}</div></section>
  </div></div>`);}
-const PF_CERTS=[['ISO 9001:2015','No. 990511 · Valid till Mar 2027','Certificate of Registration','Quality Management System',0],['Udyam registration','UDYAM-GJ-22-0047821','Udyam Registration Certificate','Ministry of MSME',1]];
+const PF_CERTS=[['ISO 9001:2015','No. 990511 · Valid till Mar 2027','Certificate of Registration','Quality Management System',0],['Udyam registration','UDYAM-GJ-22-0047821 · Issued Jun 2022','Udyam Registration Certificate','Ministry of MSME',1]];
 function stAdd(l,act,v){return`<span class="dh-bs st-add" role="button"${act?` data-act="${act}"${v?` data-v="${v}"`:''}`:''}>${I('plus',16)}${l}</span>`;}
 function pfOk(t){return`<span class="pf-bdg pf-ok"><img src="${IMG.pfDotG}" alt="">${t||'Verified'}</span>`;}
-function pfCert(c){return`<article class="pf-cc"><div class="pf-cpv">${c[4]?pfOk():''}<span>${c[2]}<br>${c[3]}</span></div><div class="pf-cft"><span class="pf-pdf">PDF</span><div><b>${c[0]}</b><span>${c[1]}</span></div><span class="pf-ib pf-tmore" role="button" aria-label="More"><img src="${IMG.pfMore}" alt=""></span></div></article>`;}
+function pfCert(c){return`<article class="pf-cr"><span class="pf-cpg" aria-hidden="true"><i></i><i></i><i></i><i></i><em>PDF</em></span><div class="pf-ctx"><b>${c[0]}${c[4]?pfOk():''}</b><span>${c[3]}</span><i>${c[1]}</i></div><span class="dh-ob pf-cv" role="button">${I('eye',16)}View</span><span class="pf-ib pf-tmore" role="button" aria-label="More options for ${c[0]}"><img src="${IMG.pfMore}" alt=""></span></article>`;}
 function pfField(l,v,ro){return`<div class="pf-fd${ro?' pf-ro':''}"><span>${l}</span><div>${v}</div></div>`;}
 // Figma shows 142 / 300 for the seeded text; keep that baseline and count edits from it
 function pfCount(v){return Math.max(0,142+v.length-PF_ABOUT.length);}
@@ -2435,12 +2489,12 @@ function stCommit(){if(S.stVisD)Object.assign(S.vis,S.stVisD);if(S.stF)S.stSaved
 function stReset(){S.pfDraft=null;S.stF=null;S.stVisD=null;S.stPrivD=null;S.stAboutCh=false;S.stTouched=false;S.pfDirty=false;}
 function stPanel(t){
  const about=S.pfDraft??S.pfAbout??PF_ABOUT,vis={...S.vis,ids:'req',...(S.stVisD??{})},vb=b=>b?`<span class="st-vb">${I('vbadge',16)}</span>`:'';
- if(t==='reg')return`<section class="pf-grp"><div class="pf-gh2"><h3>Registration</h3><span>Non-editable</span></div>
+ if(t==='reg')return`<section class="pf-grp"><div class="pf-gh2"><h3>Registration</h3>${stSrc('From government records')}</div>
   <div class="st-list">${ST_REG.map(([k,d,v])=>`<div class="st-row"><div class="st-rt"><b>${k}${vb(v)}</b><span>${d}</span></div>${v?`<span class="st-val" role="button" data-act="stCopy" data-v="${v}" aria-label="Copy ${k}">${v}${I('copy',16)}</span>`:stAdd('Add')}</div>`).join('')}</div></section>
-  <section class="pf-grp"><div class="pf-gh2"><h3>GSTINs</h3><span>Non-editable</span></div>
+  <section class="pf-grp"><div class="pf-gh2"><h3>GSTINs</h3>${stSrc('From GST portal')}</div>
   <div class="st-list">${ST_GST.map(([g,d])=>`<div class="st-row"><div class="st-rt"><b>${g}</b><span>${d}</span></div>${pfOk()}</div>`).join('')}</div></section>`;
- if(t==='ind')return`<section class="pf-grp"><div class="pf-gh2"><h3>Industry</h3><span>Non-editable</span></div>
-  <div class="pf-grid">${pfField('Enterprise type','Small',1)}${pfField('Industry','Textiles &amp; apparel',1)}${pfField('Sub-industry','Woven cotton fabrics',1)}</div></section>
+ if(t==='ind')return`<section class="pf-grp"><div class="pf-gh2"><h3>Industry</h3>${stSrc('From Udyam')}</div>
+  ${stKV([['Enterprise type','Small'],['Industry','Textiles &amp; apparel'],['Sub-industry','Woven cotton fabrics']])}</section>
   <section class="pf-grp"><div class="pf-gh3"><h3>HSN codes</h3>${stAdd('Add HSN code')}</div>
   <div class="st-list">${ST_HSN.map(([c,d,p])=>`<div class="st-row"><div class="st-rt"><b>${c}</b><span>${d}</span></div>${p?pfOk('Primary').replace('<img src="'+IMG.pfDotG+'" alt="">',''):''}<span class="pf-ib pf-tmore" role="button" aria-label="More"><img src="${IMG.pfMore}" alt=""></span></div>`).join('')}</div></section>`;
  if(t==='people'){const sel=S.stPerson??'as',p=ST_PEOPLE.find(x=>x.id===sel),k=x=>p.id+'.'+x;
@@ -2450,7 +2504,7 @@ function stPanel(t){
   <div class="pf-grid">${stIn('Full name',k('full'),p.full)}${stSel('Designation',k('r'),p.r,['Director','Partner','Proprietor','Authorised signatory'])}${pfField('Personal PAN',p.pan,1)}${stIn('Date of birth',k('dob'),p.dob)}</div></section>
   <section class="pf-grp${S.mi==='stPerson'?' mi-fade':''}"><div class="st-ph"><h3>Scheme eligibility</h3><span>Used to match you to loans and subsidies. Not shown on your profile.</span></div>
   <div class="pf-grid">${stSel('Social category',k('cat'),'General',['General','OBC','SC','ST'])}${stSel('Person with disability',k('pwd'),'No',['No','Yes'])}${stSel('Agniveer scheme beneficiary',k('agn'),'No',['No','Yes'])}${stSel('Minority community',k('min'),'No',['No','Yes'])}</div></section>`;}
- if(t==='certs')return`<section class="pf-grp"><div class="pf-gh3"><h3>Certificates</h3>${stAdd('Add certificate')}</div><div class="pf-cg st-cg">${PF_CERTS.map(pfCert).join('')}</div></section>`;
+ if(t==='certs')return`<section class="pf-grp"><div class="pf-gh3"><h3>Certificates</h3>${stAdd('Add certificate')}</div><div class="pf-clist">${PF_CERTS.map(pfCert).join('')}</div></section>`;
  if(t==='privacy'){const priv=S.stPrivD??S.stPriv??false,bl=S.stBlocked??ST_BLOCK0;
   return`<section class="pf-grp"><h3>Who can see each section</h3>
   <div class="st-list">${ST_VIS.map(([k,l,sen])=>`<div class="st-row st-vr"><div class="st-rt st-rl"><b>${l}</b>${sen?'<span class="st-sen">Sensitive</span>':''}</div><select class="st-pill" data-k="${k}" onchange="stVis(this)" aria-label="Who can see ${l}">${ST_VOPT.filter(([v])=>v!=='req'||k==='bmr'||sen||vis[k]==='req').map(([v,o])=>`<option value="${v}"${vis[k]===v?' selected':''}>${o}</option>`).join('')}</select></div>`).join('')}</div>
@@ -2458,19 +2512,21 @@ function stPanel(t){
   <section class="pf-grp"><h3>Blocked businesses</h3>${bl.length?`<div class="st-bl">${bl.map(([n,d])=>`<div class="st-card"><div class="st-rt"><b>${n}</b><span>${d}</span></div><span class="dh-ob st-ob" role="button" data-act="stUnblock" data-v="${n}">Unblock</span></div>`).join('')}</div>`:'<p class="st-empty">You haven’t blocked anyone.</p>'}</section>`;}
  // profile
  return`<section class="pf-grp"><h3>Profile</h3>
-  <div class="pf-logo">${pfAvatar(0)}<span class="pf-gh"><img src="${IMG.pfTrash}" alt="">Remove</span><span class="pf-chg" aria-label="Change logo"><img src="${IMG.pfPen}" alt=""></span></div>
+  <div class="pf-logo">${pfAvatar(0)}<div class="st-lg"><b>Business logo</b><span>Square PNG or JPG, at least 200 × 200 px</span><div><span class="dh-bs st-add" role="button">${I('camera',16)}Change logo</span><span class="pf-gh" role="button">Remove</span></div></div></div>
   ${stIn('Display name','name','Ratan Fabrics Pvt. Ltd.')}
   <div class="pf-about"><label for="pfAbout">About</label><textarea id="pfAbout" maxlength="305" rows="2" oninput="pfAboutInput(this)">${pfEsc(about)}</textarea><span id="pfCount">${pfCount(about)} / 300</span></div>
   ${stIn('Website','web','www.ratanfabrics.in')}</section>
- <section class="pf-grp"><div class="pf-gh2"><h3>Business details</h3><span>Non-editable</span></div>
-  <div class="pf-grid">${[['Organisation type','Private Limited'],['Incorporated','2017'],['Employees','50–100'],['Annual turnover','₹5–10 Cr'],['Exports goods','Yes'],['Location','Surat, Gujarat']].map(([l,v])=>pfField(l,v,1)).join('')}</div></section>
- <section class="pf-grp"><div class="pf-gh2"><h3>Business address</h3><span>Non-editable</span></div>
+ <section class="pf-grp"><div class="pf-gh2"><h3>Business details</h3>${stSrc('From Udyam and GST')}</div>
+  ${stKV([['Organisation type','Private Limited'],['Incorporated','2017'],['Employees','50–100'],['Annual turnover','₹5–10 Cr'],['Exports goods','Yes'],['Location','Surat, Gujarat']])}</section>
+ <section class="pf-grp"><div class="pf-gh2"><h3>Business address</h3>${stSrc('From Udyam and GST')}</div>
   <div class="st-addr">${[['As per Udyam','Plot 14, GIDC Sachin','Surat, Gujarat 394230'],['As per GSTIN','Unit 3, Ring Road Textile Market','Surat, Gujarat 395002']].map(([k,a,c])=>`<div class="st-card st-ad"><span>${k}</span><b>${a}</b><i>${c}</i></div>`).join('')}</div></section>
  <section class="pf-grp"><div class="pf-gh3"><h3>Contact details</h3>${stAdd('Add another contact')}</div>
   <div class="pf-card"><div class="pf-ct"><div class="pf-ctl"><span class="pf-ca">AS</span><div><div class="pf-cn"><b>Ankit Shah</b><span class="pf-bdg">Owner</span></div><span>+91 98765 43210 · ankit@ratanfabrics.in</span></div></div>
    ${pfOk()}<span class="pf-gh">Edit</span></div></div></section>
- <section class="pf-grp"><h3>Danger zone</h3>
-  <div class="pf-dz"><div><b>Delete Discovery Hub profile</b><span>Removes your listing and catalogue. Your OPL account stays.</span></div><span class="pf-del">Delete profile</span></div></section>`;}
+ <section class="pf-grp"><h3>Discovery Hub listing</h3>
+  <div class="st-card"><div class="st-rt"><b>${S.unlisted?'Your business is unlisted':'Listed on Discovery Hub'}</b><span>${S.unlisted?'Buyers and sellers can’t find your profile or catalogue. You can still browse Discovery Hub and message your connections.':'Unlisting hides your profile and catalogue from search and suggestions. You can still browse Discovery Hub, and relist any time.'}</span></div><span class="dh-ob st-ob" role="button" data-act="pfUnlist">${S.unlisted?'Relist business':'Unlist business'}</span></div></section>`;}
+function stSrc(t){return`<span class="st-src">${I('lock',12)}${t}</span>`;}
+function stKV(r){return`<dl class="st-kv">${r.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;}
 function pgMyBizEdit(){const t=S.stTab??'profile';
  return pfPage(`<div class="st-wrap"><div class="st-head"><span class="st-back" role="button" aria-label="Back to My business" data-act="pfCancel"><img src="${IMG.bpBack}" alt=""></span><h1>Edit profile</h1></div>
  <div class="st-cols"><nav class="st-nav" aria-label="Edit profile sections">${ST_NAV.map(([k,l])=>`<span class="st-ni${k===t?' st-on':''}" role="link" aria-current="${k===t?'page':'false'}" data-act="stTab" data-v="${k}">${l}</span>`).join('')}</nav>
@@ -2906,6 +2962,7 @@ Object.assign(A,{
  hbSortSet(v){S.hbSort=v;S.hbPop=null;mi('hb');render();},
  hbRm(v){const F={...(S.hbF??{})};delete F[v];S.hbF=F;mi('hb');render();},
  hbClear(){S.hbF={};mi('hb');render();},
+ pfUnlist(){const was=!!S.unlisted;S.unlisted=!was;toast(was?'Relisted on Discovery Hub':'Unlisted from Discovery Hub',()=>{S.unlisted=was;});render();},
  stOpen(v){stReset();S.stTab=v||'profile';S.stBlocked=S.stBlocked??null;A.go('mybizEdit');},
  stTab(v){if(v===(S.stTab??'profile'))return;S.stTab=v;mi('stTab');render();document.getElementById('stageWrap').scrollTop=0;},
  stPerson(v){if(v===(S.stPerson??'as'))return;S.stPerson=v;mi('stPerson');render();},
