@@ -1981,6 +1981,7 @@ textarea,input{caret-color:var(--pri)}
 .sr-flt .sr-fs{border-top:0;padding-top:10px;padding-bottom:12px}
 .sr-flt .sr-fs>b{font:500 13px/18px var(--ui);color:var(--ink)}
 .sr-flt{padding-bottom:10px}
+.dh-bdg,.dh-bdg.dh-grad{background:#BBF7D0!important;color:#065F46!important}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
@@ -2764,15 +2765,12 @@ function stPanel(t){
   <div class="st-list">${ST_GST.map(([g,d])=>`<div class="st-row"><div class="st-rt"><b>${g}</b><span>${d}</span></div>${pfOk()}</div>`).join('')}</div></section>`;
  if(t==='ind')return`<section class="pf-grp"><div class="pf-gh2"><h3>Industry</h3>${stSrc('From Udyam')}</div>
   ${stKV([['Enterprise type','Small'],['Industry','Textiles &amp; apparel'],['Sub-industry','Woven cotton fabrics']])}</section>
-  <section class="pf-grp"><div class="pf-gh3"><h3>HSN codes</h3>${stAdd('Add HSN code')}</div>
-  <div class="st-list">${ST_HSN.map(([c,d,p])=>`<div class="st-row"><div class="st-rt"><b>${c}</b><span>${d}</span></div>${p?pfOk('Primary').replace('<img src="'+IMG.pfDotG+'" alt="">',''):''}<span class="pf-ib pf-tmore" role="button" aria-label="More"><img src="${IMG.pfMore}" alt=""></span></div>`).join('')}</div></section>`;
+`;
  if(t==='people'){const sel=S.stPerson??'as',p=ST_PEOPLE.find(x=>x.id===sel),k=x=>p.id+'.'+x;
   return`<section class="pf-grp"><div class="pf-gh3"><h3>Key people</h3>${stAdd('Add person')}</div>
   <div class="st-list">${ST_PEOPLE.map(x=>`<div class="st-row${x.id===sel?' st-on':''}"><span class="st-ini">${x.i}</span><div class="st-rt"><b>${x.n}</b><span>${stVal(x.id+'.r',x.r)}</span></div><span class="pf-gh" role="button" data-act="stPerson" data-v="${x.id}">Edit</span></div>`).join('')}</div></section>
   <section class="pf-grp${S.mi==='stPerson'?' mi-fade':''}"><div class="st-ph"><h3>${p.n}</h3><span>Only visible to you</span></div>
-  <div class="pf-grid">${stIn('Full name',k('full'),p.full)}${stSel('Designation',k('r'),p.r,['Director','Partner','Proprietor','Authorised signatory'])}${pfField('Personal PAN',p.pan,1)}${stIn('Date of birth',k('dob'),p.dob)}</div></section>
-  <section class="pf-grp${S.mi==='stPerson'?' mi-fade':''}"><div class="st-ph"><h3>Scheme eligibility</h3><span>Used to match you to loans and subsidies. Not shown on your profile.</span></div>
-  <div class="pf-grid">${stSel('Social category',k('cat'),'General',['General','OBC','SC','ST'])}${stSel('Person with disability',k('pwd'),'No',['No','Yes'])}${stSel('Agniveer scheme beneficiary',k('agn'),'No',['No','Yes'])}${stSel('Minority community',k('min'),'No',['No','Yes'])}</div></section>`;}
+  <div class="pf-grid">${stIn('Full name',k('full'),p.full)}${stSel('Designation',k('r'),p.r,['Director','Partner','Proprietor','Authorised signatory'])}${pfField('Personal PAN',p.pan,1)}${stIn('Date of birth',k('dob'),p.dob)}</div></section>`;}
  if(t==='certs')return`<section class="pf-grp"><div class="pf-gh3"><h3>Certificates</h3>${stAdd('Add certificate')}</div><div class="pf-clist">${PF_CERTS.map(pfCert).join('')}</div></section>`;
  if(t==='privacy'){const priv=S.stPrivD??S.stPriv??false,bl=S.stBlocked??ST_BLOCK0;
   const listed=!S.unlisted;
@@ -3112,7 +3110,7 @@ function render(){const sc0=app.querySelector('.pscroll'),keep=sc0&&S._last===S.
  const ghosts=[];
  if(!S.sheet&&M.sheet)app.querySelectorAll(':scope>.shs,:scope>.sheet').forEach(n=>ghosts.push(n));
  if(M.toast&&S.toast!==M.toast){const t=app.querySelector(':scope>.toast');if(t)ghosts.push(t);}
- app.innerHTML=VIEW[S.screen]()+(['repeat','search','biz','bizSundar','bizPatel','mybiz'].includes(S.screen)?nwDock():'')+(S.toast?`<div class="toast" role="status">${S.toast.html}</div>`:'');S._last=S.screen;S.flashId=null;
+ app.innerHTML=VIEW[S.screen]()+(['repeat','search','biz','bizSundar','bizPatel','mybiz'].includes(S.screen)?nwDock():S.screen==='hub'?nwDock().replace(/data-act="[^"]*"/g,'data-act="openGate"'):'')+(S.toast?`<div class="toast" role="status">${S.toast.html}</div>`:'');S._last=S.screen;S.flashId=null;
  app.className=e.join(' ');
  ghosts.forEach(n=>{n.classList.add('leaving');n.setAttribute('aria-hidden','true');n.querySelectorAll('[data-act]').forEach(x=>x.removeAttribute('data-act'));app.appendChild(n);setTimeout(()=>n.remove(),260);});
  M.key=key;M.rail=S.rail;placeFloat();placeHbPop();app.querySelectorAll('[data-act]:not(input):not(select):not(textarea):not(button):not(a):not([tabindex])').forEach(e=>{e.tabIndex=0;});M.sheet=!!S.sheet;M.toast=S.toast;
@@ -3182,7 +3180,7 @@ const A={
  intent(v){S.intent[v]=!S.intent[v];render();},
  startFlow(){const n=flow().find(x=>!S.done[x.k]);go(n?n.k:'live');},
  openChat(v){const n=(v||'').replace(/&amp;/g,'&'),c=MS_CONVS.find(x=>x.n===n);if(c){S.msSel=c.id;S.msDraft='';S.msRead={...(S.msRead??{}),[c.id]:1};}go('messages');},
- go(v){if(v==='gate'){A.openGate();return;}if(v==='repeat')v=S.hubMode||'repeat';go(v);},
+ go(v){if(v==='gate'){A.openGate();return;}if(v==='repeat')v=(S.live||['mybiz','mybizEdit','network','messages','search','biz','bizSundar','bizPatel'].includes(S.screen))?'repeat':(S.hubMode||'repeat');go(v);},
  back(){if(S.screen==='s3'&&S.s3v==='review'){S.s3v='entry';render();return;}go(prevOf(S.screen));},
  saveExit(){go('hub');toast(`${I('check',14,'color:#047857')}Saved. Pick up where you left off any time.`);render();},
  next(v){S.done[v]=true;if(v==='s4')S.skipped4=false;go(nextOf(v));},
