@@ -2163,6 +2163,16 @@ textarea,input{caret-color:var(--pri)}
 .pvl li svg{flex:none;margin-top:2px;color:var(--ink2);stroke-width:1.5}
 .pvch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .form>.sec+.sec{border-top-color:#F2F2F2}
+.stw{position:relative;display:inline-flex}
+.stw>.dd{position:absolute;left:0;top:calc(100% + 6px);z-index:40;width:360px}
+.stw>.dd.up{top:auto;bottom:calc(100% + 6px)}
+.stw .ddp{margin:0;padding:12px;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.04)}
+.stw .ddo-list{margin:8px -4px 0;padding:0 4px;max-height:264px}
+.stw .ddo-list .ck{padding:10px 12px;gap:12px;border-radius:10px;border:0}
+.stw .ddo-list .ck:hover{background:#F7F7F7}
+.stw .ddo-list .ck b{font:500 14px/20px var(--ui)}
+.stw .ddo-list .ck small{font:400 12px/16px var(--ui);color:var(--ink2)}
+.stw .ddf{margin:8px 0 0;padding:12px 4px 0;border-top-color:#F2F2F2;font:400 12px/16px var(--ui)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
@@ -2636,7 +2646,7 @@ function qrCells(){let s='',seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/2
 
 /* ---------- step 2 ---------- */
 function stateChips(){const on=S.states.map((x,i)=>[x,i]).filter(([x])=>x[1]);
- return`<div class="chips ${S.panIndia?'off':''}">${on.map(([x,i])=>`<button class="chip on" data-act="stateT" data-v="${i}" aria-label="Remove ${x[0]}">${x[0]}${I('x',14)}</button>`).join('')}<button class="chip add" data-act="stDD" aria-expanded="${!!S.stOpen}">Add more${I('plus',14)}</button></div>${S.stOpen?`<div class="stpan">${stateDD().replace(/<button class="ddb[\s\S]*?<\/button>/,'')}</div>`:''}`;}
+ return`<div class="chips ${S.panIndia?'off':''}">${on.map(([x,i])=>`<button class="chip on" data-act="stateT" data-v="${i}" aria-label="Remove ${x[0]}">${x[0]}${I('x',14)}</button>`).join('')}<span class="stw"><button class="chip add" data-act="stDD" aria-expanded="${!!S.stOpen}" aria-haspopup="listbox">Add more${I('plus',14)}</button>${S.stOpen?stateDD().replace(/<button class="ddb[\s\S]*?<\/button>/,''):''}</span></div>`;}
 function stateDD(){const on=S.states.filter(x=>x[1]).map(x=>x[0]),q=S.stQ.trim().toLowerCase();
  const label=on.length?esc(on.slice(0,3).join(', '))+(on.length>3?` <span class="more">+${on.length-3} more</span>`:''):'<span class="ph">Pick the states you sell in</span>';
  const opts=S.states.map(([n,o],i)=>[n,o,i]).filter(([n])=>!q||n.toLowerCase().includes(q));
@@ -3321,7 +3331,7 @@ function render(){const sc0=app.querySelector('.pscroll'),keep=sc0&&S._last===S.
  app.innerHTML=VIEW[S.screen]()+(['repeat','search','biz','bizSundar','bizPatel','mybiz'].includes(S.screen)?nwDock():S.screen==='hub'?nwDock().replace(/data-act="[^"]*"/g,'data-act="openGate"'):'')+(S.toast?`<div class="toast" role="status">${S.toast.html}</div>`:'');S._last=S.screen;S.flashId=null;
  app.className=e.join(' ');
  ghosts.forEach(n=>{n.classList.add('leaving');n.setAttribute('aria-hidden','true');n.querySelectorAll('[data-act]').forEach(x=>x.removeAttribute('data-act'));app.appendChild(n);setTimeout(()=>n.remove(),260);});
- M.key=key;M.rail=S.rail;placeFloat();placeHbPop();app.querySelectorAll('[data-act]:not(input):not(select):not(textarea):not(button):not(a):not([tabindex])').forEach(e=>{e.tabIndex=0;});M.sheet=!!S.sheet;M.toast=S.toast;
+ M.key=key;M.rail=S.rail;placeFloat();placeHbPop();if(S.stOpen)placeSt();app.querySelectorAll('[data-act]:not(input):not(select):not(textarea):not(button):not(a):not([tabindex])').forEach(e=>{e.tabIndex=0;});M.sheet=!!S.sheet;M.toast=S.toast;
  const sc=app.querySelector('.pscroll');if(sc){sc.scrollTop=keep;sc.onscroll=spy;}
  document.getElementById('jump').value=S.screen;
  document.querySelectorAll('#railSw button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.rail));document.querySelectorAll('#trustSw button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.trustAt));
@@ -3580,6 +3590,7 @@ if(!window.msWired){window.msWired=true;
  document.addEventListener('keydown',e=>{if(e.target.id==='msIn'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();A.msSend();}});}
 
 document.addEventListener('click',e=>{
+ if(S.stOpen&&!e.target.closest('.stw')){S.stOpen=false;S.stQ='';if(!e.target.closest('[data-act]')){render();return;}}
  if(S.pkOpen&&!e.target.closest('.tokwrap')){S.pkOpen=null;if(!e.target.closest('[data-act]'))render();}
  const t=e.target.closest('[data-act]');
  if(t){const a=t.dataset.act;if(A[a]){if(t.tagName!=='INPUT')e.preventDefault();A[a](t.dataset.v,t,e);}return;}
@@ -3605,6 +3616,12 @@ function flash(){const s=+document.getElementById('stage').dataset.s||1,ar=app.g
 document.getElementById('jump').onchange=e=>{const v=e.target.value;if(['s3','s4'].includes(v)&&!flow().some(x=>x.k===v)){if(v==='s3')S.intent.buyers=true;else S.intent.suppliers=true;}if(['s1','s2','s3','s4','live'].includes(v))go(v);else{S.screen=v;render();}};
 if(document.getElementById('gstSw'))document.getElementById('gstSw').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.gst=b.dataset.v==='1';resetS3();S.intent.buyers=true;if(S.screen==='s3')render();else go('s3');};
 document.getElementById('nbtn').onclick=()=>{S.notes=!S.notes;render();};
+function placeSt(){const d=document.querySelector('.stw>.dd'),f=document.querySelector('.pfoot');if(!d||!f)return;
+ const over=()=>d.getBoundingClientRect().bottom-(f.getBoundingClientRect().top-12);
+ let sc=d.parentElement;while(sc&&sc!==document.body){const o=getComputedStyle(sc).overflowY;if((o==='auto'||o==='scroll')&&sc.scrollHeight>sc.clientHeight)break;sc=sc.parentElement;}
+ if(over()>0&&sc&&sc!==document.body)sc.scrollTop+=over();
+ if(over()>0)d.classList.add('up');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.stOpen){S.stOpen=false;S.stQ='';render();}});
 document.getElementById('restart').onclick=()=>{const r=S.rail,g=S.gst;S=fresh();S.rail=r;S.gst=g;S.sug=g?JSON.parse(JSON.stringify(SUG0)):[];render();};
 (()=>{const q=new URLSearchParams(location.search);if(q.get('gst')==='none'){S.gst=false;S.sug=[];}
  const sc=q.get('screen');if(sc&&VIEW[sc]){if(['s1','s2','s3','s4','live'].includes(sc))go(sc);else{S.screen=sc;render();}}else render();})();
