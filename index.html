@@ -2261,7 +2261,9 @@ textarea,input{caret-color:var(--pri)}
 .qt-rv{display:flex;flex-direction:column;gap:16px;animation:qtIn .22s cubic-bezier(.16,1,.3,1) both}
 .qt-sum.qt-rv{gap:8px}
 @keyframes qtIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.qt-go:disabled{background:linear-gradient(180deg,#263A59,#10151E);color:#fff;opacity:.3;box-shadow:none}
+.qt-go.off{opacity:.3;box-shadow:none}
+.qt-hint{margin:2px 0 0;font:400 12px/16px var(--ui);color:var(--ink2)}
+#qtRh:empty{display:none}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
@@ -3386,8 +3388,10 @@ function qtCalc(q){const p=QT_CAT.find(x=>x.id===q.prod),qty=qtNum(q.qty),rate=q
 function qtSumRows(c,intra){const d='—',v=x=>x==null?d:inr(x),half=c.g!=null?c.g/2:null;
  const tax=intra&&c.g!=null?`<div class="qt-r"><span>CGST (${half??'–'}%)</span><span>${c.tax==null?d:inr(c.tax/2)}</span></div><div class="qt-r"><span>SGST (${half??'–'}%)</span><span>${c.tax==null?d:inr(c.tax/2)}</span></div>`
   :`<div class="qt-r"><span>${c.g==null?'GST':`IGST (${c.g}%)`}</span><span>${v(c.tax)}</span></div>`;
- return`<div class="qt-r"><span>Subtotal (1 product)</span><span>${v(c.sub)}</span></div>${tax}<div class="qt-r qt-tot"><span>Total amount</span><span>${v(c.total)}</span></div>`;}
-function qtHelp(c){const p=c.p;if(!p)return'';const U=QT_U[p.u];return c.low?`${I('info',14)}Below your minimum order of ${p.moq.toLocaleString('en-IN')} ${U[0]}`:`Minimum order ${p.moq.toLocaleString('en-IN')} ${U[0]}`;}
+ const miss=qtMiss(c);return`<div class="qt-r"><span>Subtotal (1 product)</span><span>${v(c.sub)}</span></div>${tax}<div class="qt-r qt-tot"><span>Total amount</span><span>${v(c.total)}</span></div>${c.p&&miss.length?`<p class="qt-hint">Enter ${miss.join(' and ')} to see the total</p>`:''}`;}
+function qtMiss(c){const m=[];if(!(c.qty>0))m.push('quantity');if(!(c.rate>0))m.push('rate');return m;}
+function qtRateHelp(c,q){return q&&q.tried&&!(c.rate>0)?`${I('info',14)}Enter a rate`:'';}
+function qtHelp(c,q){const p=c.p;if(!p)return'';const U=QT_U[p.u];if(q&&q.tried&&!(c.qty>0))return`${I('info',14)}Enter a quantity`;return c.low?`${I('info',14)}Below your minimum order of ${p.moq.toLocaleString('en-IN')} ${U[0]}`:`Minimum order ${p.moq.toLocaleString('en-IN')} ${U[0]}`;}
 function qtModal(){const q=S.qt;if(!q)return'';
  const sel=S.msSel??'aarav',cur=MS_CONVS.find(x=>x.id===sel)||MS_CONVS[0],intra=QT_ST[sel]==='Gujarat',c=qtCalc(q),p=c.p,U=QT_U[c.u],dis=p?'':'disabled';
  const sub=x=>`HSN ${x.hsn} · Minimum order ${x.moq.toLocaleString('en-IN')} ${QT_U[x.u][0]}`;
@@ -3399,19 +3403,21 @@ function qtModal(){const q=S.qt;if(!q)return'';
   <div class="qt-hd"><b id="qtT">${q.rev?'Revise quotation':'Send quotation'}</b><button class="qt-x" data-act="qtX" aria-label="Close">${I('x',18)}</button></div>
   <div class="qt-form">
    <div class="qt-f"><span class="qt-l">Product</span><div class="qt-pk">${field}${dd}</div></div>
-   ${p?`<div class="qt-rv"><div class="qt-f"><label class="qt-l" for="qtQty">Quantity</label><div class="qt-in qt-qu${c.low?' err':''}" id="qtQtyW"><input id="qtQty" inputmode="decimal" placeholder="0" value="${esc(q.qty)}" oninput="qtIn(this,'qty')" ${dis}><span class="qt-us"><select id="qtUnit" aria-label="Unit" onchange="qtUnit(this)" ${dis}>${Object.entries(QT_U).map(([k,v])=>`<option value="${k}"${k===c.u?' selected':''}>${v[1]}</option>`).join('')}</select>${I('chevD',14)}</span></div><p class="qt-help${c.low?' err':''}" id="qtQh">${qtHelp(c)}</p></div>
+   ${p?`<div class="qt-rv"><div class="qt-f"><label class="qt-l" for="qtQty">Quantity</label><div class="qt-in qt-qu${c.low||(q.tried&&!(c.qty>0))?' err':''}" id="qtQtyW"><input id="qtQty" inputmode="decimal" placeholder="Enter quantity" value="${esc(q.qty)}" oninput="qtIn(this,'qty')" ${dis}><span class="qt-us"><select id="qtUnit" aria-label="Unit" onchange="qtUnit(this)" ${dis}>${Object.entries(QT_U).map(([k,v])=>`<option value="${k}"${k===c.u?' selected':''}>${v[1]}</option>`).join('')}</select>${I('chevD',14)}</span></div><p class="qt-help${c.low||(q.tried&&!(c.qty>0))?' err':''}" id="qtQh">${qtHelp(c,q)}</p></div>
    <div class="qt-2">
-    <div class="qt-f"><label class="qt-l" for="qtRate">Rate</label><div class="qt-in"><span>₹</span><input id="qtRate" inputmode="decimal" placeholder="0" value="${esc(q.rate)}" oninput="qtIn(this,'rate')" ${dis}><span class="qt-per">/ ${U[0]}</span></div></div>
+    <div class="qt-f"><label class="qt-l" for="qtRate">Rate</label><div class="qt-in${q.tried&&!(c.rate>0)?' err':''}" id="qtRateW"><span>₹</span><input id="qtRate" inputmode="decimal" placeholder="Enter rate" value="${esc(q.rate)}" oninput="qtIn(this,'rate')" ${dis}><span class="qt-per">/ ${U[0]}</span></div><p class="qt-help err" id="qtRh">${qtRateHelp(c,q)}</p></div>
     <div class="qt-f"><label class="qt-l" for="qtGst">GST rate</label><div class="qt-in qt-sw"><select id="qtGst" onchange="qtIn(this,'gst')" ${dis}>${p?'':'<option value="">—</option>'}${[0,5,12,18].map(g=>`<option value="${g}"${c.g===g?' selected':''}>${g}%</option>`).join('')}</select>${I('chevD',16)}</div><p class="qt-help">${p?`Suggested for HSN ${p.hsn}`:''}</p></div>
    </div></div>`:''}
   </div>
   ${p?`<div class="qt-sum qt-rv" id="qtSum">${qtSumRows(c,intra)}</div>
-  <button class="dh-bp qt-go" id="qtGo" data-act="qtSend" ${c.ok?'':'disabled'}>${q.rev?'Send revised quotation':`Send to ${msEsc(cur.n)}`}</button>`:''}
+  <button class="dh-bp qt-go${c.ok?'':' off'}" id="qtGo" data-act="qtSend" aria-disabled="${!c.ok}">${q.rev?'Send revised quotation':`Send to ${msEsc(cur.n)}`}</button>`:''}
  </div></div>`;}
 function qtIn(el,k){S.qt[k]=k==='gst'?+el.value:el.value;const c=qtCalc(S.qt),sel=S.msSel??'aarav';
  document.getElementById('qtSum').innerHTML=qtSumRows(c,QT_ST[sel]==='Gujarat');
- document.getElementById('qtGo').disabled=!c.ok;
- const w=document.getElementById('qtQtyW'),h=document.getElementById('qtQh');if(w)w.classList.toggle('err',c.low);if(h){h.classList.toggle('err',c.low);h.innerHTML=qtHelp(c);}}
+ const g=document.getElementById('qtGo');g.classList.toggle('off',!c.ok);g.setAttribute('aria-disabled',!c.ok);
+ const q=S.qt,qe=c.low||(q.tried&&!(c.qty>0)),re=q.tried&&!(c.rate>0);
+ const w=document.getElementById('qtQtyW'),h=document.getElementById('qtQh');if(w)w.classList.toggle('err',qe);if(h){h.classList.toggle('err',qe);h.innerHTML=qtHelp(c,q);}
+ const rw=document.getElementById('qtRateW'),rh=document.getElementById('qtRh');if(rw)rw.classList.toggle('err',re);if(rh)rh.innerHTML=qtRateHelp(c,q);}
 function qtUnit(el){S.qt.unit=el.value;render();const n=document.getElementById('qtQty');if(n)n.focus({preventScroll:true});}
 function qtFilter(el){const q=el.value.trim().toLowerCase();let n=0;app.querySelectorAll('.qt-op').forEach(o=>{const ok=!q||q.split(/\s+/).every(t=>o.dataset.n.includes(t));o.hidden=!ok;if(ok)n++;});const e=app.querySelector('.qt-none');if(e)e.hidden=n>0;}
 function qtOpenDD(){if(S.qt&&!S.qt.dd){S.qt.dd=true;render();const i=document.getElementById('qtQ');if(i)i.focus({preventScroll:true});}}
@@ -3740,7 +3746,7 @@ Object.assign(A,{
  qtX(){S.qt=null;render();},
  qtDD(){S.qt.dd=!S.qt.dd;render();const i=document.getElementById('qtQ');if(i)i.focus({preventScroll:true});},
  qtPick(v){const p=QT_CAT.find(x=>x.id===v),same=S.qt.prod===v;S.qt={...S.qt,prod:v,dd:false,gst:same?S.qt.gst:p.gst,unit:same?S.qt.unit:p.u};render();const n=document.getElementById(S.qt.qty?'qtRate':'qtQty');if(n)n.focus({preventScroll:true});},
- qtSend(){const q=S.qt,c=qtCalc(q);if(!c.ok)return;const sel=S.msSel??'aarav',o={...(S.msOut??{})},arr=[...(o[sel]||[])];
+ qtSend(){const q=S.qt,c=qtCalc(q);if(!c.ok){q.tried=true;render();const f=document.getElementById(!(c.qty>0)||c.low?'qtQty':'qtRate');if(f)f.focus({preventScroll:true});return;}const sel=S.msSel??'aarav',o={...(S.msOut??{})},arr=[...(o[sel]||[])];
   let no;if(q.rev){const i=arr.findIndex(x=>x&&x.q&&x.q.id===q.rev);if(i>-1){no=arr[i].q.no;arr[i]={q:{...arr[i].q,rep:true}};}}
   if(!no){S.qtNo=(S.qtNo??12);no='QT-'+String(S.qtNo).padStart(4,'0');S.qtNo++;}
   arr.push({q:{id:'q'+Date.now(),no,prod:q.prod,u:c.u,qty:c.qty,rate:c.rate,g:c.g,sub:c.sub,tax:c.tax,total:c.total,intra:QT_ST[sel]==='Gujarat',rev:!!q.rev,t:'Just now'}});
