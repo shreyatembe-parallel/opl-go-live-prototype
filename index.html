@@ -2173,6 +2173,95 @@ textarea,input{caret-color:var(--pri)}
 .stw .ddo-list .ck b{font:500 14px/20px var(--ui)}
 .stw .ddo-list .ck small{font:400 12px/16px var(--ui);color:var(--ink2)}
 .stw .ddf{margin:8px 0 0;padding:12px 4px 0;border-top-color:#F2F2F2;font:400 12px/16px var(--ui)}
+
+/* ---------- quotation (Figma 2041:155004) ---------- */
+.ms-qt{cursor:pointer;flex:none;transition:background-color .15s}
+.ms-qt:hover{background:#EDEDED}
+.ms-mw{position:relative;flex:none}
+.ms-menu{right:0;top:42px;width:220px}
+.qt-scrim{position:fixed}
+.modal.qt{width:480px;padding:20px;border-radius:24px;display:flex;flex-direction:column;gap:16px;overflow:visible;box-sizing:border-box}
+.qt-hd{display:flex;align-items:center;justify-content:space-between}
+.qt-hd b{font:500 18px/26px var(--ui);color:var(--ink)}
+.qt-x{width:36px;height:36px;border-radius:50%;background:#F5F5F5;display:grid;place-items:center;color:var(--ink);transition:background-color .15s}
+.qt-x:hover{background:#EBEBEB}
+.qt-form{background:#FAFAFA;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:16px}
+.qt-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.qt-f.off{opacity:.5}
+.qt-l{font:400 12px/16px var(--ui);color:var(--ink2)}
+.qt-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qt-in,.qt-srch,.qt-sel{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;background:#fff;border:1px solid #E5E5E5;border-radius:12px;box-sizing:border-box;transition:border-color .15s,box-shadow .15s}
+.qt-in:hover,.qt-srch:hover,.qt-sel:hover{border-color:#D4D4D4}
+.qt-in:focus-within,.qt-srch:focus-within{border-color:var(--pri);box-shadow:0 0 0 3px var(--pc)}
+.qt-in input,.qt-srch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 14px/20px var(--ui);color:var(--ink)}
+.qt-in input::placeholder,.qt-srch input::placeholder{color:#A3A3A3}
+.qt-in>span{font:400 14px/20px var(--ui);color:var(--ink2);flex:none}
+.qt-in.err{border-color:#D92D20}
+.qt-in.err:focus-within{box-shadow:0 0 0 3px #FDE8E7}
+.qt-help{margin:0;min-height:16px;font:400 12px/16px var(--ui);color:var(--ink2);display:flex;align-items:center;gap:4px}
+.qt-help.err{color:#B42318}
+.qt-srch{cursor:text;color:var(--ink2)}
+.qt-sel{height:64px;padding:0 12px 0 10px;gap:12px;text-align:left;width:100%;color:var(--ink2)}
+.qt-sel img,.qt-op img{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none}
+.qt-sel span,.qt-op span{flex:1;min-width:0;display:flex;flex-direction:column}
+.qt-sel b,.qt-op b{font:500 14px/20px var(--ui);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qt-sel small,.qt-op small{font:400 12px/16px var(--ui);color:var(--ink2)}
+.qt-pk{position:relative}
+.qt-dd{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;background:#fff;border:1px solid #E5E5E5;border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.04)}
+.qt-ddh{padding:6px 8px 8px;font:400 12px/16px var(--ui);color:var(--ink2)}
+.qt-ops{max-height:264px;overflow:auto}
+.qt-op{width:100%;display:flex;align-items:center;gap:12px;padding:8px;border-radius:10px;text-align:left;color:var(--onpc);transition:background-color .15s}
+.qt-op:hover,.qt-op.on{background:#F5F5F5}
+.qt-op[hidden]{display:none}
+.qt-op img{width:36px;height:36px}
+.qt-none{margin:0;padding:12px 8px;font:400 13px/18px var(--ui);color:var(--ink2)}
+.qt-sw{position:relative;padding:0}
+.qt-sw select{appearance:none;-webkit-appearance:none;flex:1;height:100%;border:0;outline:0;background:transparent;padding:0 38px 0 14px;font:400 14px/20px var(--ui);color:var(--ink);cursor:pointer}
+.qt-sw svg{position:absolute;right:12px;pointer-events:none;color:var(--ink2)}
+.qt-sum{background:#FAFAFA;border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.qt-r{display:flex;justify-content:space-between;font:400 13px/20px var(--ui);color:var(--ink2)}
+.qt-r span:last-child{color:var(--ink)}
+.qt-tot{border-top:1px solid #EFEFEF;padding-top:10px;margin-top:2px;font:500 14px/20px var(--ui);color:var(--ink)}
+.qt-tot span:last-child{font:500 18px/24px var(--ui)}
+.qt-go{width:100%;height:44px;border:0;cursor:pointer}
+.qt-go:disabled{background:#F0F0F0;color:#A3A3A3;box-shadow:none;cursor:not-allowed}
+.modal.qt-sm{width:400px;gap:8px}
+.qt-t2{font:500 18px/26px var(--ui)}
+.qt-p{margin:0;font:400 14px/20px var(--ui);color:var(--ink2)}
+.qt-act{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.qt-act button{border:0;cursor:pointer}
+.qt-danger{background:#B42318;box-shadow:none}
+/* quote card in the thread */
+.qc{width:320px;box-sizing:border-box;background:#fff;border:1px solid #F0F0F0;border-radius:14px 14px 4px 14px;padding:14px;display:flex;flex-direction:column;filter:drop-shadow(0 1px 1px rgba(12,20,22,.03))}
+.qc-h{display:flex;align-items:center;gap:6px;font:500 12px/16px var(--ui);color:var(--ink2)}
+.qc-h em{margin-left:auto;font:500 11px/16px var(--ui);font-style:normal;color:var(--ink2);background:#F5F5F5;border-radius:999px;padding:2px 8px}
+.qc-amt{font:300 24px/32px var(--head);color:var(--ink);margin-top:8px}
+.qc-tax{font:400 12px/16px var(--ui);color:var(--ink2)}
+.qc-li{display:flex;align-items:center;gap:10px;border-top:1px solid #F2F2F2;margin-top:12px;padding-top:12px}
+.qc-li img{width:36px;height:36px;border-radius:8px;object-fit:cover;flex:none}
+.qc-li div{flex:1;min-width:0;display:flex;flex-direction:column}
+.qc-li div b{font:500 13px/18px var(--ui);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qc-li div span{font:400 12px/16px var(--ui);color:var(--ink2)}
+.qc-li>b{font:500 13px/18px var(--ui);color:var(--ink)}
+.qc-ft{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.qc-ft span{font:500 11px/17px var(--ui);color:#A3A3A3}
+.qc-rev{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;background:#F5F5F5;font:500 12px/16px var(--ui);color:var(--ink);transition:background-color .15s}
+.qc-rev:hover{background:#EBEBEB}
+.qc-old{opacity:.55}
+.qc-old .qc-amt{text-decoration:line-through;text-decoration-thickness:1px}
+.qt-qu{padding-right:4px}
+.qt-us{position:relative;display:flex;align-items:center;flex:none;border-left:1px solid #EFEFEF;height:28px}
+.qt-us select{appearance:none;-webkit-appearance:none;border:0;outline:0;background:transparent;height:100%;padding:0 30px 0 12px;font:400 14px/20px var(--ui);color:var(--ink);cursor:pointer;border-radius:8px}
+.qt-us select:hover{background:#F7F7F7}
+.qt-us select:focus-visible{box-shadow:0 0 0 2px var(--pc)}
+.qt-us svg{position:absolute;right:10px;pointer-events:none;color:var(--ink2)}
+.qt-per{color:#A3A3A3!important}
+.qt-dd.inl{position:static;margin-top:8px;box-shadow:none;border-color:#EFEFEF}
+.qt-dd.inl .qt-ops{max-height:304px}
+.qt-rv{display:flex;flex-direction:column;gap:16px;animation:qtIn .22s cubic-bezier(.16,1,.3,1) both}
+.qt-sum.qt-rv{gap:8px}
+@keyframes qtIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.qt-go:disabled{background:linear-gradient(180deg,#263A59,#10151E);color:#fff;opacity:.3;box-shadow:none}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiT1" x1="8.58" y1="0" x2="8.58" y2="8.44" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient><linearGradient id="aiB1" x1="2.67" y1="0" x2="8.44" y2="4.22" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiB2" x1="10.13" y1="12.8" x2="4.36" y2="8.58" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7FE0"/><stop offset="1" stop-color="#3858E5"/></linearGradient><linearGradient id="aiT2" x1="4.22" y1="12.8" x2="4.22" y2="4.35" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD0BB"/><stop offset="1" stop-color="#077160"/></linearGradient></defs></svg><div id="bar"><div class="brand">OPL · Take your business live <span>· v2</span></div>
 <select class="sel" id="jump" aria-label="Jump to screen">
@@ -3271,19 +3360,80 @@ const MS_CONVS=[
 /* designed thread content exists only for Aarav Ethnic Wear */
 const MS_THREAD={aarav:{sys:'You accepted their request · 2 Dec',msgs:[
  {in:1,x:'We need cambric every month for our kurta sets. Can you share rates for 60s count?',t:'2 Dec, 4:15 pm'},
- {x:'Yes, we weave 60s cambric. ₹92 per metre, minimum 500 m. How much do you need each month?',t:'2 Dec, 4:22 pm'}]}};
+ {x:'Yes, we weave 60s cambric. ₹40 per metre, minimum 500 m. How much do you need each month?',t:'2 Dec, 4:22 pm'}]}};
 const msEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function msAv(c){
  const dot=c.on?`<img class="ms-dot" src="${IMG.msActive}" alt="">`:'';
  return c.img?`<span class="ms-av"><img class="ms-ph" src="${IMG[c.img]}" alt="">${dot}</span>`:`<span class="ms-av ms-ini">${c.i}${dot}</span>`;}
+/* ---------- Quotation (Figma 2041:155004 · EOD sync 10 Dec: one product per quote, simple) ---------- */
+const QT_CAT=[
+ {id:'cam60',n:'Cotton cambric 60s, white',hsn:'5208',u:'m',moq:500,ph:'racks',gst:5},
+ {id:'pop40',n:'Cotton poplin 40s, white',hsn:'5208',u:'m',moq:500,ph:'rolls',gst:5},
+ {id:'voile',n:'Cotton voile 60s',hsn:'5208',u:'m',moq:300,ph:'f2',gst:5},
+ {id:'shirt',n:'Shirting fabric',hsn:'5209',u:'m',moq:300,ph:'shirts',gst:5},
+ {id:'dobby',n:'Dobby check, navy',hsn:'5209',u:'m',moq:300,ph:'f1',gst:5},
+ {id:'yarn40',n:'Cotton yarn 40s',hsn:'5205',u:'kg',moq:200,ph:'g_yarn',gst:5}];
+/* unit: short, plural, per-unit label */
+const QT_U={m:['m','metres','metre'],yd:['yd','yards','yard'],kg:['kg','kg','kg'],pc:['pcs','pieces','piece']};
+/* buyer's state decides IGST (other state) or CGST + SGST (Gujarat, same as Ratan Fabrics) */
+const QT_ST={aarav:'Rajasthan',krishna:'Gujarat',nandini:'Maharashtra',desai:'Gujarat',patil:'Gujarat',ambica:'Gujarat',shreeji:'Gujarat'};
+const qtNum=v=>{const x=parseFloat(String(v??'').replace(/,/g,''));return isFinite(x)?x:0;};
+const inr=n=>{n=Number(n);return'₹'+n.toLocaleString('en-IN',n%1?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0});};
+const qtQty=(n,u)=>`${Number(n).toLocaleString('en-IN',{maximumFractionDigits:2})} ${QT_U[u][0]}`;
+function qtCalc(q){const p=QT_CAT.find(x=>x.id===q.prod),qty=qtNum(q.qty),rate=qtNum(q.rate),g=q.gst??(p?p.gst:null),u=q.unit||(p?p.u:'m');
+ const sub=p&&qty>0&&rate>0?Math.round(qty*rate*100)/100:null,tax=sub!=null&&g!=null?Math.round(sub*g)/100:null,low=!!(p&&u===p.u&&qty>0&&qty<p.moq);
+ return{p,u,qty,rate,g,sub,tax,total:sub!=null&&tax!=null?Math.round((sub+tax)*100)/100:null,low,ok:!!(p&&qty>0&&rate>0&&g!=null&&!low)};}
+function qtSumRows(c,intra){const d='—',v=x=>x==null?d:inr(x),half=c.g!=null?c.g/2:null;
+ const tax=intra&&c.g!=null?`<div class="qt-r"><span>CGST (${half??'–'}%)</span><span>${c.tax==null?d:inr(c.tax/2)}</span></div><div class="qt-r"><span>SGST (${half??'–'}%)</span><span>${c.tax==null?d:inr(c.tax/2)}</span></div>`
+  :`<div class="qt-r"><span>${c.g==null?'GST':`IGST (${c.g}%)`}</span><span>${v(c.tax)}</span></div>`;
+ return`<div class="qt-r"><span>Subtotal (1 product)</span><span>${v(c.sub)}</span></div>${tax}<div class="qt-r qt-tot"><span>Total amount</span><span>${v(c.total)}</span></div>`;}
+function qtHelp(c){const p=c.p;if(!p)return'';const U=QT_U[p.u];return c.low?`${I('info',14)}Below your minimum order of ${p.moq.toLocaleString('en-IN')} ${U[0]}`:`Minimum order ${p.moq.toLocaleString('en-IN')} ${U[0]}`;}
+function qtModal(){const q=S.qt;if(!q)return'';
+ const sel=S.msSel??'aarav',cur=MS_CONVS.find(x=>x.id===sel)||MS_CONVS[0],intra=QT_ST[sel]==='Gujarat',c=qtCalc(q),p=c.p,U=QT_U[c.u],dis=p?'':'disabled';
+ const sub=x=>`HSN ${x.hsn} · Minimum order ${x.moq.toLocaleString('en-IN')} ${QT_U[x.u][0]}`;
+ const opts=QT_CAT.map(x=>`<button class="qt-op${x.id===q.prod?' on':''}" role="option" aria-selected="${x.id===q.prod}" data-act="qtPick" data-v="${x.id}" data-n="${(x.n+' '+x.hsn).toLowerCase()}"><img src="${IMG[x.ph]}" alt=""><span><b>${x.n}</b><small>${sub(x)}</small></span>${x.id===q.prod?I('check',16):''}</button>`).join('');
+ const field=p&&!q.dd?`<button class="qt-sel" data-act="qtDD" aria-haspopup="listbox" aria-expanded="false" aria-label="Change product"><img src="${IMG[p.ph]}" alt=""><span><b>${p.n}</b><small>${sub(p)}</small></span>${I('chevD',16)}</button>`
+  :`<label class="qt-srch">${I('search',16)}<input id="qtQ" placeholder="Search your catalogue" autocomplete="off" aria-label="Search your catalogue" aria-expanded="${!!q.dd}" oninput="qtFilter(this)" onfocus="qtOpenDD()"></label>`;
+ const dd=q.dd?`<div class="qt-dd${p?'':' inl'}" role="listbox" aria-label="Your catalogue"><div class="qt-ddh">Your catalogue · ${QT_CAT.length} products</div><div class="qt-ops">${opts}</div><p class="qt-none" hidden>No product matches that.</p></div>`:'';
+ return`<div class="scrim qt-scrim"><div class="modal qt" role="dialog" aria-modal="true" aria-labelledby="qtT">
+  <div class="qt-hd"><b id="qtT">${q.rev?'Revise quotation':'Send quotation'}</b><button class="qt-x" data-act="qtX" aria-label="Close">${I('x',18)}</button></div>
+  <div class="qt-form">
+   <div class="qt-f"><span class="qt-l">Product</span><div class="qt-pk">${field}${dd}</div></div>
+   ${p?`<div class="qt-rv"><div class="qt-f"><label class="qt-l" for="qtQty">Quantity</label><div class="qt-in qt-qu${c.low?' err':''}" id="qtQtyW"><input id="qtQty" inputmode="decimal" placeholder="0" value="${esc(q.qty)}" oninput="qtIn(this,'qty')" ${dis}><span class="qt-us"><select id="qtUnit" aria-label="Unit" onchange="qtUnit(this)" ${dis}>${Object.entries(QT_U).map(([k,v])=>`<option value="${k}"${k===c.u?' selected':''}>${v[1]}</option>`).join('')}</select>${I('chevD',14)}</span></div><p class="qt-help${c.low?' err':''}" id="qtQh">${qtHelp(c)}</p></div>
+   <div class="qt-2">
+    <div class="qt-f"><label class="qt-l" for="qtRate">Rate</label><div class="qt-in"><span>₹</span><input id="qtRate" inputmode="decimal" placeholder="0" value="${esc(q.rate)}" oninput="qtIn(this,'rate')" ${dis}><span class="qt-per">/ ${U[0]}</span></div></div>
+    <div class="qt-f"><label class="qt-l" for="qtGst">GST rate</label><div class="qt-in qt-sw"><select id="qtGst" onchange="qtIn(this,'gst')" ${dis}>${p?'':'<option value="">—</option>'}${[0,5,12,18].map(g=>`<option value="${g}"${c.g===g?' selected':''}>${g}%</option>`).join('')}</select>${I('chevD',16)}</div><p class="qt-help">${p?`Suggested for HSN ${p.hsn}`:''}</p></div>
+   </div></div>`:''}
+  </div>
+  ${p?`<div class="qt-sum qt-rv" id="qtSum">${qtSumRows(c,intra)}</div>
+  <button class="dh-bp qt-go" id="qtGo" data-act="qtSend" ${c.ok?'':'disabled'}>${q.rev?'Send revised quotation':`Send to ${msEsc(cur.n)}`}</button>`:''}
+ </div></div>`;}
+function qtIn(el,k){S.qt[k]=k==='gst'?+el.value:el.value;const c=qtCalc(S.qt),sel=S.msSel??'aarav';
+ document.getElementById('qtSum').innerHTML=qtSumRows(c,QT_ST[sel]==='Gujarat');
+ document.getElementById('qtGo').disabled=!c.ok;
+ const w=document.getElementById('qtQtyW'),h=document.getElementById('qtQh');if(w)w.classList.toggle('err',c.low);if(h){h.classList.toggle('err',c.low);h.innerHTML=qtHelp(c);}}
+function qtUnit(el){S.qt.unit=el.value;render();const n=document.getElementById('qtQty');if(n)n.focus({preventScroll:true});}
+function qtFilter(el){const q=el.value.trim().toLowerCase();let n=0;app.querySelectorAll('.qt-op').forEach(o=>{const ok=!q||q.split(/\s+/).every(t=>o.dataset.n.includes(t));o.hidden=!ok;if(ok)n++;});const e=app.querySelector('.qt-none');if(e)e.hidden=n>0;}
+function qtOpenDD(){if(S.qt&&!S.qt.dd){S.qt.dd=true;render();const i=document.getElementById('qtQ');if(i)i.focus({preventScroll:true});}}
+function qtCard(q){const p=QT_CAT.find(x=>x.id===q.prod);
+ return`<div class="ms-line ms-mine"><div class="qc${q.rep?' qc-old':''}">
+  <div class="qc-h">${I('file',14)}<span>${q.rev?'Revised quotation':'Quotation'} · ${q.no}</span>${q.rep?'<em>Replaced</em>':''}</div>
+  <div class="qc-amt">${inr(q.total)}</div><div class="qc-tax">Incl. ${inr(q.tax)} ${q.intra?'CGST + SGST':'IGST'} (${q.g}%)</div>
+  <div class="qc-li"><img src="${IMG[p.ph]}" alt=""><div><b>${p.n}</b><span>${qtQty(q.qty,q.u||p.u)} × ${inr(q.rate)}</span></div><b>${inr(q.sub)}</b></div>
+  <div class="qc-ft"><span>${q.t}</span>${q.rep?'':`<button class="qc-rev" data-act="qtRev" data-v="${q.id}">${I('edit',14)}Revise</button>`}</div></div></div>`;}
+function msDelModal(){if(!S.msDelAsk)return'';const cur=MS_CONVS.find(x=>x.id===(S.msSel??'aarav'));
+ return`<div class="scrim qt-scrim"><div class="modal qt qt-sm" role="alertdialog" aria-modal="true" aria-labelledby="mdT"><b id="mdT" class="qt-t2">Delete this chat?</b><p class="qt-p">Your messages with ${msEsc(cur.n)} will be removed from your inbox.</p><div class="qt-act"><button class="dh-bs" data-act="msDelX">Cancel</button><button class="dh-bp qt-danger" data-act="msDelGo">Delete chat</button></div></div></div>`;}
 function pgMessages(){
+ const gone=S.msGone??[],convs=MS_CONVS.filter(c=>!gone.includes(c.id));
+ if(gone.includes(S.msSel??'aarav'))S.msSel=convs[0]?convs[0].id:null;
  const sel=S.msSel??'aarav',read=S.msRead??{},out=(S.msOut??{})[sel]||[],draft=S.msDraft??'';
- const cur=MS_CONVS.find(c=>c.id===sel)||MS_CONVS[0],th=MS_THREAD[sel];
- const panel=(S.msPanel??true)&&sel==='aarav';
- const row=c=>{const on=c.id===sel,u=read[c.id]?0:(c.u||0);
+ const cur=convs.find(c=>c.id===sel)||convs[0]||MS_CONVS[0],th=MS_THREAD[sel];
+ const last=id=>{const o=(S.msOut??{})[id];return o&&o.length?o[o.length-1]:null;};
+ const panel=false;
+ const row=c=>{const on=c.id===sel,u=read[c.id]?0:(c.u||0),l=last(c.id),sn=l?(l.q?`You: Quotation ${l.q.no} · ${inr(l.q.total)}`:`You: ${l}`):c.s;
   return`<div class="ms-row${on?' ms-on':''}${on||u?' ms-dk':''}" data-act="msSel" data-v="${c.id}" role="button" aria-pressed="${on}">${msAv(c)}
-   <div class="ms-tx"><b>${msEsc(c.n)}</b><span>${msEsc(c.s)}</span></div>
-   <div class="ms-meta"><span>${c.t}</span>${u?`<i>${u}</i>`:''}</div></div>`;};
+   <div class="ms-tx"><b>${msEsc(c.n)}</b><span>${msEsc(sn)}</span></div>
+   <div class="ms-meta"><span>${l?'Now':c.t}</span>${u?`<i>${u}</i>`:''}</div></div>`;};
  const bub=m=>m.in?`<div class="ms-line"><div class="ms-bub ms-inb"><p>${msEsc(m.x)}</p><span>${m.t}</span></div></div>`
   :`<div class="ms-line ms-mine"><div class="ms-bub ms-outb"><p>${msEsc(m.x)}</p><span>${m.t}</span></div></div>`;
  const rank=`<span class="dh-rk"><img src="${IMG.jRank}" style="inset:2.5%;width:95%;height:95%" alt=""><img src="${IMG.jRankStar}" style="left:5.5px;top:5.5px;width:7px;height:7px" alt=""><img src="${IMG.jRankRef}" style="left:2px;top:1px;width:14px;height:15px" alt=""></span>`;
@@ -3292,14 +3442,16 @@ function pgMessages(){
  <div class="ms-cols"><div class="ms-chat">
   <div class="ms-list">
    <div class="ms-sw"><div class="ms-srch q-fld"><img src="${IMG.msSearch}" alt=""><input value="" placeholder="Search messages" autocomplete="off" aria-label="Search messages" oninput="msSearch(this)" onkeydown="if(event.key==='Escape'){this.value='';msSearch(this);}"></div></div>
-   ${MS_CONVS.map(row).join('')}
+   ${convs.map(row).join('')}
   </div>
   <div class="ms-open">
    <div class="ms-ch">${msAv(cur)}<div class="ms-who"><b>${msEsc(cur.n)}</b>${cur.on?'<span>Active now</span>':''}</div>
-    <span class="ms-ib${panel?' ms-ibon':''}" data-act="msPanel" role="button" aria-label="${panel?'Hide':'Show'} business details" title="${panel?'Hide':'Show'} business details"><img src="${IMG.msMore}" alt=""></span></div>
+    <span class="dh-bs ms-qt" role="button" data-act="qtOpen">Send quotation</span>
+    <span class="ms-mw"><span class="ms-ib${S.menu==='ms'?' ms-ibon':''}" data-act="msMenu" role="button" aria-label="More options" aria-haspopup="menu" aria-expanded="${S.menu==='ms'}"><img src="${IMG.msMore}" alt=""></span>
+    ${S.menu==='ms'?`<div class="pop cmenu ms-menu" role="menu"><button class="crw" role="menuitem" data-act="msReport">${I('info',16)}Report</button><button class="crw del" role="menuitem" data-act="msDel">${I('trash',16)}Delete chat</button></div>`:''}</span></div>
    <div class="ms-thread" id="msThread"><div class="ms-flow">
     ${th?`<div class="ms-sysw"><span class="ms-sys">${th.sys}</span></div>${th.msgs.map(bub).join('')}`:''}
-    ${out.map(x=>bub({x,t:'Just now'})).join('')}
+    ${out.map(x=>x&&x.q?qtCard(x.q):bub({x,t:'Just now'})).join('')}
    </div></div>
    <div class="ms-comp"><span class="ms-plus">+</span><input class="ms-in" id="msIn" type="text" placeholder="Reply to ${msEsc(cur.n)}…" value="${msEsc(draft)}" aria-label="Reply to ${msEsc(cur.n)}" autocomplete="off"><span class="ms-send" data-act="msSend" role="button">Send</span></div>
   </div>
@@ -3312,7 +3464,7 @@ function pgMessages(){
     <span class="ms-vfp" role="button" data-act="bizOpen" data-v="${bizReg({n:'Aarav Ethnic Wear',loc:'Jaipur, Rajasthan',img:'msAarav',f:['09 years','Small','Ethnic wear'],ph:'none',foot:'>Message<'})}">View full profile</span></div>
   </div></aside>`:''}
  </div></div>
- </div></main></div>`;}
+ </div></main></div>${qtModal()}${msDelModal()}`;}
 
 const VIEW={biz:pgBiz,hub:hubFirst,gate:()=>`<div style="height:1024px;overflow:hidden">${hubFirst()}</div>`+gate(),s1,s2,s3,s4,s5,live:liveScreen,repeat:hubRepeat,mybiz:pgMyBiz,mybizEdit:pgMyBizEdit,bizSundar:pgBizSundar,bizPatel:pgBizPatel,network:pgNetwork,messages:pgMessages,search:pgSearch,};
 const app=document.getElementById('app');
@@ -3579,7 +3731,22 @@ Object.assign(A,{
  msSel(v){const f=document.activeElement&&document.activeElement.id==='msIn';
   if(v!==(S.msSel??'aarav')){S.msSel=v;S.msDraft='';}
   S.msRead={...(S.msRead??{}),[v]:1};render();msAfter(f);},
- msPanel(){const f=document.activeElement&&document.activeElement.id==='msIn';S.msPanel=!(S.msPanel??true);render();msAfter(f);},
+ msPanel(){const f=document.activeElement&&document.activeElement.id==='msIn';S.msPanel=!(S.msPanel??true);S.menu=null;render();msAfter(f);},
+ msMenu(){S.menu=S.menu==='ms'?null:'ms';render();},
+ msReport(){S.menu=null;toast(`${I('check',14,'color:#047857')}Reported. OPL will review this chat.`);render();},
+ msDel(){S.menu=null;S.msDelAsk=true;render();},msDelX(){S.msDelAsk=false;render();},
+ msDelGo(){const id=S.msSel??'aarav';S.msGone=[...(S.msGone??[]),id];const o={...(S.msOut??{})};delete o[id];S.msOut=o;S.msDelAsk=false;S.msSel=null;render();toast('Chat deleted');},
+ qtOpen(){S.menu=null;S.qt={prod:null,qty:'',rate:'',gst:null,dd:true};render();const i=document.getElementById('qtQ');if(i)i.focus({preventScroll:true});},
+ qtX(){S.qt=null;render();},
+ qtDD(){S.qt.dd=!S.qt.dd;render();const i=document.getElementById('qtQ');if(i)i.focus({preventScroll:true});},
+ qtPick(v){const p=QT_CAT.find(x=>x.id===v),same=S.qt.prod===v;S.qt={...S.qt,prod:v,dd:false,gst:same?S.qt.gst:p.gst,unit:same?S.qt.unit:p.u};render();const n=document.getElementById(S.qt.qty?'qtRate':'qtQty');if(n)n.focus({preventScroll:true});},
+ qtSend(){const q=S.qt,c=qtCalc(q);if(!c.ok)return;const sel=S.msSel??'aarav',o={...(S.msOut??{})},arr=[...(o[sel]||[])];
+  let no;if(q.rev){const i=arr.findIndex(x=>x&&x.q&&x.q.id===q.rev);if(i>-1){no=arr[i].q.no;arr[i]={q:{...arr[i].q,rep:true}};}}
+  if(!no){S.qtNo=(S.qtNo??12);no='QT-'+String(S.qtNo).padStart(4,'0');S.qtNo++;}
+  arr.push({q:{id:'q'+Date.now(),no,prod:q.prod,u:c.u,qty:c.qty,rate:c.rate,g:c.g,sub:c.sub,tax:c.tax,total:c.total,intra:QT_ST[sel]==='Gujarat',rev:!!q.rev,t:'Just now'}});
+  o[sel]=arr;S.msOut=o;S.qt=null;render();const t=document.getElementById('msThread');if(t)t.scrollTop=t.scrollHeight;},
+ qtRev(v){const sel=S.msSel??'aarav',x=((S.msOut??{})[sel]||[]).find(m=>m&&m.q&&m.q.id===v);if(!x)return;const q=x.q;
+  S.qt={prod:q.prod,qty:String(q.qty),rate:String(q.rate),gst:q.g,unit:q.u,dd:false,rev:v};render();const n=document.getElementById('qtRate');if(n){n.focus({preventScroll:true});n.select();}},
  msSend(){const n=document.getElementById('msIn'),f=document.activeElement===n,x=((n?n.value:S.msDraft)??'').trim();
   if(!x){if(n)n.focus({preventScroll:true});return;}
   const sel=S.msSel??'aarav',o={...(S.msOut??{})};o[sel]=[...(o[sel]||[]),x];S.msOut=o;S.msDraft='';
@@ -3590,12 +3757,14 @@ if(!window.msWired){window.msWired=true;
  document.addEventListener('keydown',e=>{if(e.target.id==='msIn'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();A.msSend();}});}
 
 document.addEventListener('click',e=>{
+ if((S.qt||S.msDelAsk)&&e.target.classList&&e.target.classList.contains('qt-scrim')){S.qt=null;S.msDelAsk=false;render();return;}
+ if(S.qt&&S.qt.dd&&S.qt.prod&&!e.target.closest('.qt-pk')){S.qt.dd=false;if(!e.target.closest('[data-act]')){render();return;}}
  if(S.stOpen&&!e.target.closest('.stw')){S.stOpen=false;S.stQ='';if(!e.target.closest('[data-act]')){render();return;}}
  if(S.pkOpen&&!e.target.closest('.tokwrap')){S.pkOpen=null;if(!e.target.closest('[data-act]'))render();}
  const t=e.target.closest('[data-act]');
  if(t){const a=t.dataset.act;if(A[a]){if(t.tagName!=='INPUT')e.preventDefault();A[a](t.dataset.v,t,e);}return;}
  const sx=e.target.closest('[data-sec]');if(sx)setSec(sx.id);
- if(e.target.closest('#app')&&!e.target.closest('input,textarea,select,label,[data-sec],.sheet')){
+ if(e.target.closest('#app')&&!e.target.closest('input,textarea,select,label,[data-sec],.sheet,.qt-scrim')){
   if(S.menu||S.pop){S.menu=null;S.pop=null;render();return;}flash();}
 });
 document.addEventListener('focusin',e=>{const sx=e.target.closest&&e.target.closest('[data-sec]');if(sx)setSec(sx.id);});
@@ -3621,7 +3790,7 @@ function placeSt(){const d=document.querySelector('.stw>.dd'),f=document.querySe
  let sc=d.parentElement;while(sc&&sc!==document.body){const o=getComputedStyle(sc).overflowY;if((o==='auto'||o==='scroll')&&sc.scrollHeight>sc.clientHeight)break;sc=sc.parentElement;}
  if(over()>0&&sc&&sc!==document.body)sc.scrollTop+=over();
  if(over()>0)d.classList.add('up');}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.stOpen){S.stOpen=false;S.stQ='';render();}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(S.qt&&S.qt.dd){S.qt.dd=false;render();return;}if(S.qt||S.msDelAsk){S.qt=null;S.msDelAsk=false;render();return;}if(S.stOpen){S.stOpen=false;S.stQ='';render();}});
 document.getElementById('restart').onclick=()=>{const r=S.rail,g=S.gst;S=fresh();S.rail=r;S.gst=g;S.sug=g?JSON.parse(JSON.stringify(SUG0)):[];render();};
 (()=>{const q=new URLSearchParams(location.search);if(q.get('gst')==='none'){S.gst=false;S.sug=[];}
  const sc=q.get('screen');if(sc&&VIEW[sc]){if(['s1','s2','s3','s4','live'].includes(sc))go(sc);else{S.screen=sc;render();}}else render();})();
